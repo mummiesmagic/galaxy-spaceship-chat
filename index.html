@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — v41</title>
+  <title>Galaxy Spaceship — v42</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -308,7 +308,6 @@
     }
     .nav-circle-btn.left { left: 12px; }
 
-    /* Top-right ( W ) Weather Button & Below It ( I ) Planet Locator Button */
     .weather-top-btn {
       position: absolute;
       top: 10px;
@@ -378,7 +377,6 @@
       border-color: #140c00;
     }
 
-    /* Single-click Delete button beside selected planet decoration */
     .deco-del-btn {
       display: none;
       position: absolute;
@@ -394,7 +392,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
-    /* Invite Banner (Incoming YES/NO or Rejected Invite notice) */
     .invite-banner-box {
       display: none;
       position: absolute;
@@ -414,7 +411,6 @@
       max-width: 90%;
     }
 
-    /* Small (+) Decoration Button on Planet Surface */
     .plus-deco-btn {
       position: absolute;
       right: 12px;
@@ -586,7 +582,7 @@
       user-select: text;
       -webkit-user-select: text;
     }
-    .theme-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .theme-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
     .theme-chip {
       padding: 4px 10px;
       border-radius: 999px;
@@ -598,6 +594,22 @@
       cursor: pointer;
     }
     .theme-chip.active { background: #ffcc00; color: #140c00; border-color: #140c00; }
+    .sound-toggle-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      border: 1.5px solid #140c00;
+      cursor: pointer;
+    }
+    .sound-toggle-chip.on {
+      background: #40c057;
+      color: #fff;
+    }
+    .sound-toggle-chip.off {
+      background: #fa5252;
+      color: #fff;
+    }
     .profile-frame-box {
       position: relative;
       width: 100%;
@@ -754,16 +766,16 @@
           <button type="button" class="mf-circle-btn" onclick="stopMusicPlayback()" title="Stop Song">CM</button>
           <button type="button" class="mf-circle-btn" onclick="openFriendsListModal()" title="Saved Friends List">F</button>
         </div>
-        <div class="hud-pill" id="statusPill">v41 • Red Suit (1/9)</div>
+        <div class="hud-pill" id="statusPill">v42 • Red Suit (1/9)</div>
         <button type="button" class="profile-top-btn" onclick="openProfileModal(userAccount.name || 'My Profile', true)">👤 Profile & Friends</button>
         <input type="file" id="musicFileInput" accept="audio/*" style="display:none;" onchange="handleMusicFile(event)" />
 
-        <img src="layer1.png?v=41" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=42" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=41" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=42" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=41" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=42" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
 
@@ -781,7 +793,7 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=41" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=42" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" onclick="window.goScene(1)" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" onclick="window.goScene(3)" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
@@ -790,17 +802,17 @@
 
       <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=41" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=42" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" onclick="window.goScene(2)" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">v41 • Tap Any Planet to Fly & Zoom Inside!</div>
+        <div class="top-pill" id="spaceHint">v42 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=41" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=42" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" onclick="window.goScene(3)" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">v41 • Rocket Landing on Planet Surface...</div>
+        <div class="top-pill" id="surfaceHint">v42 • Rocket Landing on Planet Surface...</div>
 
         <button type="button" class="weather-top-btn" id="weatherTopBtn" onclick="toggleWeatherMenu()">W</button>
         <button type="button" class="planet-info-i-btn" id="planetInfoIBtn" onclick="openPlanetLocatorModal()">I</button>
@@ -883,7 +895,7 @@
       <div class="theme-strip" id="themeStrip"></div>
 
       <div class="profile-frame-box">
-        <img id="profileThemeBg" src="profile_easter.png?v=41" alt="Profile Layout" class="profile-bg-preview" />
+        <img id="profileThemeBg" src="profile_easter.png?v=42" alt="Profile Layout" class="profile-bg-preview" />
         <div class="profile-content">
           <div class="avatar-pick-box" onclick="document.getElementById('galleryFileInput').click()">
             <img id="profileAvatarImg" style="display:none;" alt="Avatar" />
@@ -1042,7 +1054,7 @@
         var im = new Image();
         var ent = { img: im, loaded: false };
         im.onload = function () { ent.loaded = true; };
-        im.src = dc.file + "?v=41";
+        im.src = dc.file + "?v=42";
         decoSprites[dc.id] = ent;
       })(DECORATIONS[di]);
     }
@@ -1068,6 +1080,7 @@
       gmail: "",
       apiKeyUrl: "",
       themeId: "easter",
+      profileSoundOn: true,
       avatarDataUrl: "",
       name: "",
       age: "",
@@ -1098,6 +1111,9 @@
           }
         }
       }
+      if (typeof userAccount.profileSoundOn !== "boolean") {
+        userAccount.profileSoundOn = true;
+      }
       if (!userAccount.favorites || typeof userAccount.favorites !== "object") {
         userAccount.favorites = {};
       }
@@ -1124,7 +1140,6 @@
       if (savedDms) privateMessagesMap = JSON.parse(savedDms) || {};
     } catch (e) {}
 
-    // Live presence map { lowerUsername: { online: bool, planetIndex: number, lastSeen: number } }
     var livePresenceMap = {};
     try {
       var savedPres = localStorage.getItem("galaxy_live_presence");
@@ -1139,11 +1154,23 @@
     bgAudio.loop = true;
 
     function playSavedSong(srcUrl) {
-      if (!srcUrl) return;
+      if (!srcUrl || !userAccount.profileSoundOn) return;
       if (bgAudio.src !== srcUrl) {
         bgAudio.src = srcUrl;
       }
       bgAudio.play().catch(function () {});
+    }
+
+    function toggleProfileSound() {
+      userAccount.profileSoundOn = !userAccount.profileSoundOn;
+      persistAccount();
+      if (userAccount.profileSoundOn) {
+        var songToPlay = (!isViewingOwnProfile && userAccount.partnerSongDataUrl) ? userAccount.partnerSongDataUrl : userAccount.songDataUrl;
+        if (songToPlay) playSavedSong(songToPlay);
+      } else {
+        bgAudio.pause();
+      }
+      renderProfileModalUI();
     }
 
     function openMusicPicker() {
@@ -1151,8 +1178,11 @@
     }
 
     function stopMusicPlayback() {
+      userAccount.profileSoundOn = false;
+      persistAccount();
       bgAudio.pause();
       bgAudio.currentTime = 0;
+      renderProfileModalUI();
     }
 
     function handleMusicFile(ev) {
@@ -1162,6 +1192,7 @@
       reader.onload = function (e) {
         userAccount.songName = file.name;
         userAccount.songDataUrl = e.target.result;
+        userAccount.profileSoundOn = true;
         persistAccount();
         playSavedSong(userAccount.songDataUrl);
       };
@@ -1249,7 +1280,6 @@
         })
         .catch(function () {});
 
-      // Check outgoing invite response (rejected)
       Object.keys(livePresenceMap).forEach(function (fk) {
         fetch(base + "/invites/" + encodeURIComponent(fk) + ".json")
           .then(function (r) { return r.json(); })
@@ -1352,7 +1382,6 @@
         }).catch(function () {});
       }
 
-      // Also show interactive incoming YES/NO banner so flow can be tested immediately on device
       showIncomingInvitePrompt(myName, currentPlanetIndex);
     }
 
@@ -1496,10 +1525,12 @@
       document.getElementById("profileModal").style.display = "flex";
       renderProfileModalUI();
 
-      if (!isViewingOwnProfile && userAccount.partnerSongDataUrl) {
-        playSavedSong(userAccount.partnerSongDataUrl);
-      } else if (userAccount.songDataUrl) {
-        playSavedSong(userAccount.songDataUrl);
+      if (userAccount.profileSoundOn) {
+        if (!isViewingOwnProfile && userAccount.partnerSongDataUrl) {
+          playSavedSong(userAccount.partnerSongDataUrl);
+        } else if (userAccount.songDataUrl) {
+          playSavedSong(userAccount.songDataUrl);
+        }
       }
     }
 
@@ -1636,11 +1667,20 @@
         })(PROFILE_THEMES[i]);
       }
 
+      // ON / OFF profile sound button right after New Year
+      var soundBtn = document.createElement("button");
+      soundBtn.type = "button";
+      var isSoundOn = !!userAccount.profileSoundOn;
+      soundBtn.className = "sound-toggle-chip " + (isSoundOn ? "on" : "off");
+      soundBtn.textContent = isSoundOn ? "Sound: ON" : "Sound: OFF";
+      soundBtn.onclick = toggleProfileSound;
+      strip.appendChild(soundBtn);
+
       var curTheme = PROFILE_THEMES[0];
       for (var tIdx = 0; tIdx < PROFILE_THEMES.length; tIdx++) {
         if (PROFILE_THEMES[tIdx].id === userAccount.themeId) curTheme = PROFILE_THEMES[tIdx];
       }
-      document.getElementById("profileThemeBg").src = curTheme.file + "?v=41";
+      document.getElementById("profileThemeBg").src = curTheme.file + "?v=42";
 
       var avImg = document.getElementById("profileAvatarImg");
       var avPh = document.getElementById("profileAvatarPlaceholder");
@@ -1837,7 +1877,6 @@
         relation: rel
       });
 
-      // Seed default presence entry so user immediately appears in list with live toggle capability
       if (!livePresenceMap[regKey]) {
         livePresenceMap[regKey] = {
           online: true,
@@ -1915,10 +1954,10 @@
     pngLayers.rocket.img.onload = function () { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = function () { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=41";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=41";
-    pngLayers.rocket.img.src = "rocket_body.png?v=41";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=41";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=42";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=42";
+    pngLayers.rocket.img.src = "rocket_body.png?v=42";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=42";
 
     var planetSprites = {};
     for (var pi = 0; pi < PLANETS.length; pi++) {
@@ -1926,7 +1965,7 @@
         var im = new Image();
         var entry = { img: im, loaded: false };
         im.onload = function () { entry.loaded = true; };
-        im.src = pl.file + "?v=41";
+        im.src = pl.file + "?v=42";
         planetSprites[pl.id] = entry;
       })(PLANETS[pi]);
     }
@@ -1948,7 +1987,7 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = "v41 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
+      statusPill.textContent = "v42 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
     }
 
     danceCanvas.addEventListener("pointerdown", function (e) {
@@ -2131,7 +2170,7 @@
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "v41 • Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v42 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -2286,7 +2325,7 @@
 
     function resetSurfaceState() {
       var planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = planet.surface + "?v=41";
+      surfaceBgImg.src = planet.surface + "?v=42";
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
@@ -2453,7 +2492,6 @@
         return;
       }
 
-      // Single click on locked planet decoration -> immediately show Delete button beside it
       var pid = PLANETS[currentPlanetIndex].id;
       var decList = lockedPlanetDecos[pid] || [];
       for (var di = decList.length - 1; di >= 0; di--) {
@@ -2555,7 +2593,6 @@
       var x = decoObj.nx * w;
       var y = decoObj.ny * h;
       var baseUnit = Math.min(w / 1280, h / 720);
-      // Christmas tree matches rocket height; other decorations stay compact & resizable
       var size = (decoObj.id === "tree" ? h * 0.44 : 86 * baseUnit * 1.45) * (decoObj.scale || 1);
 
       ctx.save();
@@ -3453,31 +3490,4 @@
       var rect = stage.getBoundingClientRect();
 
       if (activeScene === 1) {
-        dCtx.clearRect(0, 0, rect.width, rect.height);
-        for (var i = 0; i < SUITS.length; i++) {
-          drawDancingAstronaut(SUITS[i], i, rect.width, rect.height, t);
-        }
-      } else if (activeScene === 2) {
-        lCtx.clearRect(0, 0, rect.width, rect.height);
-        renderScene2(rect.width, rect.height, dt, t);
-      } else if (activeScene === 3 && !scene4Transitioned) {
-        sCtx.clearRect(0, 0, rect.width, rect.height);
-        renderScene3(rect.width, rect.height, dt, t);
-      } else if (activeScene === 4) {
-        pCtx.clearRect(0, 0, rect.width, rect.height);
-        renderScene4(rect.width, rect.height, dt, t);
-      }
-      requestAnimationFrame(mainLoop);
-    }
-
-    updateGmailButtonUI();
-    publishMyPresence();
-    applySceneVisibility();
-    updateStatus();
-    if (userAccount.songDataUrl) {
-      playSavedSong(userAccount.songDataUrl);
-    }
-    requestAnimationFrame(mainLoop);
-  </script>
-</body>
-</html>
+        dCtx.clearRect(0, 0
