@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Dance Crew v18</title>
+  <title>Galaxy Spaceship — Launchpad v20</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -31,6 +31,19 @@
       max-height: 56.25vw;
       overflow: hidden;
       background: #07112b;
+    }
+
+    /* SCENE 1: CREW SELECTION */
+    #scene1 {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+    #scene1.zoom-out {
+      opacity: 0;
+      transform: scale(1.65);
+      pointer-events: none;
     }
     .layer-1 {
       position: absolute;
@@ -97,8 +110,6 @@
       touch-action: manipulation;
       cursor: pointer;
     }
-
-    /* Custom Cartoon Glossy Yellow Start Journey Button (No PNG Required) */
     .start-btn-zone {
       position: absolute;
       left: 50%;
@@ -152,7 +163,6 @@
         0 2px 0 #140c00,
         0 5px 12px rgba(0, 0, 0, 0.45);
     }
-
     .hud-pill {
       position: absolute;
       top: 8px;
@@ -169,33 +179,114 @@
       white-space: nowrap;
       pointer-events: none;
     }
+
+    /* SCENE 2: PNG LAYERED 360 LAUNCHPAD */
+    #scene2 {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    #scene2.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .launch-sky-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+    #launchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .back-btn {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 12;
+      width: clamp(34px, 4.2vw, 46px);
+      height: clamp(34px, 4.2vw, 46px);
+      border-radius: 50%;
+      background: #0b2459;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .back-btn:active {
+      transform: scale(0.92);
+    }
+    .launch-hint {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      background: rgba(7, 17, 43, 0.84);
+      color: #ffe652;
+      border: 1.5px solid rgba(255, 230, 82, 0.65);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <div class="viewport">
     <div class="stage" id="stage">
-      <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=18" alt="Space Background" class="layer-1" />
-      <div class="earth-wrap">
-        <img src="layer2.png?v=18" alt="Rotating Earth" class="layer-2-earth" />
+      <!-- SCENE 1: CREW SELECTION -->
+      <div id="scene1">
+        <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
+        <img src="layer1.png?v=20" alt="Space Background" class="layer-1" />
+        <div class="earth-wrap">
+          <img src="layer2.png?v=20" alt="Rotating Earth" class="layer-2-earth" />
+        </div>
+        <div class="title-wrap">
+          <img src="layer3.png?v=20" alt="Galaxy Spaceship" class="layer-3-logo" />
+        </div>
+        <div class="crew-stage" id="crewStage">
+          <canvas id="danceCanvas"></canvas>
+          <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
+            <span>Start Journey</span>
+            <span class="play-tri"></span>
+          </button>
+        </div>
       </div>
-      <div class="title-wrap">
-        <img src="layer3.png?v=18" alt="Galaxy Spaceship" class="layer-3-logo" />
-      </div>
-      <div class="crew-stage" id="crewStage">
-        <canvas id="danceCanvas"></canvas>
-        <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
-          <span>Start Journey</span>
-          <span class="play-tri"></span>
-        </button>
+
+      <!-- SCENE 2: PNG LAYERS (launch_sky.png, earth_dome.png, launchpad_pad.png, rocket_body.png) -->
+      <div id="scene2">
+        <img src="launch_sky.png?v=20" alt="Launch Sky" class="launch-sky-img" />
+        <button class="back-btn" id="backToCrewBtn" aria-label="Back">❮</button>
+        <div class="launch-hint" id="launchHint">Tap the Rocket to Board & Launch!</div>
+        <canvas id="launchCanvas"></canvas>
       </div>
     </div>
   </div>
 
   <script>
-    if (!window.location.search.includes("v=18")) {
+    if (!window.location.search.includes("v=20")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "18");
+      url.searchParams.set("v", "20");
       window.location.replace(url.toString());
     }
 
@@ -212,28 +303,56 @@
     ];
 
     let selectedIndex = 0;
-    const canvas = document.getElementById("danceCanvas");
-    const ctx = canvas.getContext("2d");
+    let activeScene = 1;
+
     const stage = document.getElementById("stage");
+    const scene1 = document.getElementById("scene1");
+    const scene2 = document.getElementById("scene2");
     const statusPill = document.getElementById("statusPill");
     const startBtn = document.getElementById("startJourneyBtn");
+    const backBtn = document.getElementById("backToCrewBtn");
+    const launchHint = document.getElementById("launchHint");
 
-    function resizeCanvas() {
+    const danceCanvas = document.getElementById("danceCanvas");
+    const dCtx = danceCanvas.getContext("2d");
+
+    const launchCanvas = document.getElementById("launchCanvas");
+    const lCtx = launchCanvas.getContext("2d");
+
+    // Load user's PNG layers for Scene 2
+    const pngLayers = {
+      earthDome: { img: new Image(), loaded: false },
+      pad:       { img: new Image(), loaded: false },
+      rocket:    { img: new Image(), loaded: false }
+    };
+    pngLayers.earthDome.img.onload = () => { pngLayers.earthDome.loaded = true; };
+    pngLayers.pad.img.onload = () => { pngLayers.pad.loaded = true; };
+    pngLayers.rocket.img.onload = () => { pngLayers.rocket.loaded = true; };
+
+    pngLayers.earthDome.img.src = "earth_dome.png?v=20";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=20";
+    pngLayers.rocket.img.src = "rocket_body.png?v=20";
+
+    function resizeAll() {
       const rect = stage.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      [danceCanvas, launchCanvas].forEach((c) => {
+        c.width = Math.max(1, Math.floor(rect.width * dpr));
+        c.height = Math.max(1, Math.floor(rect.height * dpr));
+      });
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+    window.addEventListener("resize", resizeAll);
+    resizeAll();
 
     function updateStatus() {
       statusPill.textContent = `Selected: ${SUITS[selectedIndex].name} (${selectedIndex + 1}/9)`;
     }
 
-    canvas.addEventListener("pointerdown", (e) => {
-      const rect = canvas.getBoundingClientRect();
+    danceCanvas.addEventListener("pointerdown", (e) => {
+      if (activeScene !== 1) return;
+      const rect = danceCanvas.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
 
@@ -254,10 +373,107 @@
       }
     });
 
+    const launchState = {
+      orbitAngle: 0,
+      phase: "idle", // idle | boarding | countdown | liftoff | space
+      phaseTimer: 0,
+      countdownVal: 10,
+      lastSpoken: null,
+      rocketY: 0,
+      rocketVy: 0,
+      astronautProgress: 0,
+      smoke: [],
+      flames: []
+    };
+
+    function resetLaunchState() {
+      launchState.phase = "idle";
+      launchState.phaseTimer = 0;
+      launchState.countdownVal = 10;
+      launchState.lastSpoken = null;
+      launchState.rocketY = 0;
+      launchState.rocketVy = 0;
+      launchState.astronautProgress = 0;
+      launchState.smoke = [];
+      launchState.flames = [];
+      launchHint.textContent = `Tap Rocket to Launch (${SUITS[selectedIndex].name})`;
+    }
+
+    function speakText(txt) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(String(txt));
+          u.rate = 1.18;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (err) {}
+    }
+
+    let audioCtx = null;
+    function playRumblingBoost(durationSec) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const bufferSize = Math.floor(audioCtx.sampleRate * durationSec);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.85));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(160, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(420, audioCtx.currentTime + durationSec * 0.5);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationSec);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
     startBtn.addEventListener("click", () => {
       const chosen = SUITS[selectedIndex];
       localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: chosen.name }));
-      statusPill.textContent = `Launching with ${chosen.name}!`;
+      resetLaunchState();
+      scene1.classList.add("zoom-out");
+      setTimeout(() => {
+        activeScene = 2;
+        scene2.classList.add("active");
+      }, 320);
+    });
+
+    backBtn.addEventListener("click", () => {
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      activeScene = 1;
+      scene2.classList.remove("active");
+      scene1.classList.remove("zoom-out");
+    });
+
+    launchCanvas.addEventListener("pointerdown", (e) => {
+      if (activeScene !== 2 || launchState.phase !== "idle") return;
+      const rect = launchCanvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+
+      if (nx >= 0.35 && nx <= 0.65 && ny >= 0.12 && ny <= 0.78) {
+        launchState.phase = "boarding";
+        launchState.phaseTimer = 0;
+        launchHint.textContent = `${SUITS[selectedIndex].name} Boarding Rocket...`;
+      }
     });
 
     function drawDancingAstronaut(c, idx, w, h, t) {
@@ -273,148 +489,418 @@
       const swayX = sway * (isSelected ? 5 : 2.5) * scale;
       const bodyTilt = sway * (isSelected ? 0.11 : 0.06);
 
-      ctx.save();
-      ctx.translate(c.cx * w + swayX, groundY + hopY);
-      ctx.scale(scale, scale);
-      ctx.rotate(bodyTilt);
+      dCtx.save();
+      dCtx.translate(c.cx * w + swayX, groundY + hopY);
+      dCtx.scale(scale, scale);
+      dCtx.rotate(bodyTilt);
 
       // Left Leg
-      ctx.save();
-      ctx.translate(-9, -28);
-      ctx.rotate(beat * (isSelected ? 0.42 : 0.24));
-      ctx.fillStyle = c.shade;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.roundRect(-5.5, 0, 11, 22, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = c.suit;
-      ctx.beginPath();
-      ctx.roundRect(-7, 17, 14, 8, 4);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+      dCtx.save();
+      dCtx.translate(-9, -28);
+      dCtx.rotate(beat * (isSelected ? 0.42 : 0.24));
+      dCtx.fillStyle = c.shade;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.roundRect(-5.5, 0, 11, 22, 5);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.fillStyle = c.suit;
+      dCtx.beginPath();
+      dCtx.roundRect(-7, 17, 14, 8, 4);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.restore();
 
       // Right Leg
-      ctx.save();
-      ctx.translate(9, -28);
-      ctx.rotate(-beat * (isSelected ? 0.42 : 0.24));
-      ctx.fillStyle = c.shade;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.roundRect(-5.5, 0, 11, 22, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = c.suit;
-      ctx.beginPath();
-      ctx.roundRect(-7, 17, 14, 8, 4);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+      dCtx.save();
+      dCtx.translate(9, -28);
+      dCtx.rotate(-beat * (isSelected ? 0.42 : 0.24));
+      dCtx.fillStyle = c.shade;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.roundRect(-5.5, 0, 11, 22, 5);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.fillStyle = c.suit;
+      dCtx.beginPath();
+      dCtx.roundRect(-7, 17, 14, 8, 4);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.restore();
 
-      // Jetpack / Backpack
-      ctx.fillStyle = c.shade;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.roundRect(-19, -58, 9, 26, 4);
-      ctx.fill();
-      ctx.stroke();
+      // Backpack
+      dCtx.fillStyle = c.shade;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.roundRect(-19, -58, 9, 26, 4);
+      dCtx.fill();
+      dCtx.stroke();
 
       // Left Arm
-      ctx.save();
-      ctx.translate(-15, -53);
-      ctx.rotate((isSelected ? -0.7 : -0.28) + beat * (isSelected ? 0.68 : 0.36));
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.roundRect(-13, -4, 14, 9, 4.5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = c.shade;
-      ctx.beginPath();
-      ctx.arc(-14.5, 0.5, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+      dCtx.save();
+      dCtx.translate(-15, -53);
+      dCtx.rotate((isSelected ? -0.7 : -0.28) + beat * (isSelected ? 0.68 : 0.36));
+      dCtx.fillStyle = c.suit;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.roundRect(-13, -4, 14, 9, 4.5);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.fillStyle = c.shade;
+      dCtx.beginPath();
+      dCtx.arc(-14.5, 0.5, 5, 0, Math.PI * 2);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.restore();
 
       // Right Arm
-      ctx.save();
-      ctx.translate(15, -53);
-      ctx.rotate((isSelected ? 0.7 : 0.28) - beat * (isSelected ? 0.68 : 0.36));
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.roundRect(-1, -4, 14, 9, 4.5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = c.shade;
-      ctx.beginPath();
-      ctx.arc(14.5, 0.5, 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+      dCtx.save();
+      dCtx.translate(15, -53);
+      dCtx.rotate((isSelected ? 0.7 : 0.28) - beat * (isSelected ? 0.68 : 0.36));
+      dCtx.fillStyle = c.suit;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.roundRect(-1, -4, 14, 9, 4.5);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.fillStyle = c.shade;
+      dCtx.beginPath();
+      dCtx.arc(14.5, 0.5, 5, 0, Math.PI * 2);
+      dCtx.fill();
+      dCtx.stroke();
+      dCtx.restore();
 
       // Torso
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
+      dCtx.fillStyle = c.suit;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.roundRect(-14, -60, 28, 34, 10);
+      dCtx.fill();
+      dCtx.stroke();
+
+      // Head & Helmet
+      dCtx.save();
+      dCtx.translate(0, -80);
+      dCtx.rotate(beat * (isSelected ? 0.2 : 0.11));
+      dCtx.translate(0, beat * (isSelected ? 2.5 : 1.2));
+
+      dCtx.fillStyle = c.suit;
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 2.6;
+      dCtx.beginPath();
+      dCtx.arc(0, 0, 18.5, 0, Math.PI * 2);
+      dCtx.fill();
+      dCtx.stroke();
+
+      dCtx.fillStyle = "#f7c7a3";
+      dCtx.beginPath();
+      dCtx.ellipse(0, 1, 13, 11.5, 0, 0, Math.PI * 2);
+      dCtx.fill();
+      dCtx.stroke();
+
+      dCtx.fillStyle = "#121212";
+      dCtx.beginPath();
+      dCtx.arc(-4.8, -1, 2.2, 0, Math.PI * 2);
+      dCtx.arc(4.8, -1, 2.2, 0, Math.PI * 2);
+      dCtx.fill();
+
+      dCtx.strokeStyle = "#121212";
+      dCtx.lineWidth = 1.9;
+      dCtx.lineCap = "round";
+      dCtx.beginPath();
+      dCtx.arc(0, 4, 4.8, 0.15 * Math.PI, 0.85 * Math.PI);
+      dCtx.stroke();
+
+      dCtx.restore();
+      dCtx.restore();
+    }
+
+    function spawnSmoke(x, y, intensity) {
+      const count = Math.ceil(intensity * 5);
+      for (let i = 0; i < count; i++) {
+        launchState.smoke.push({
+          x: x + (Math.random() - 0.5) * 65,
+          y: y + (Math.random() - 0.3) * 18,
+          vx: (Math.random() - 0.5) * (105 + intensity * 140),
+          vy: -14 - Math.random() * 36,
+          r: 14 + Math.random() * 22 * intensity,
+          alpha: 0.78,
+          life: 1.0
+        });
+      }
+    }
+
+    function spawnFlame(x, y, power) {
+      for (let i = 0; i < 5; i++) {
+        launchState.flames.push({
+          x: x + (Math.random() - 0.5) * 34,
+          y: y,
+          vx: (Math.random() - 0.5) * 50,
+          vy: 120 + Math.random() * 170 * power,
+          r: 12 + Math.random() * 16 * power,
+          life: 1.0
+        });
+      }
+    }
+
+    function drawMiniCrewBoarder(ctx, suitObj, x, y, scale, t, walking) {
+      const step = walking ? Math.sin(t * 16) * 0.45 : Math.sin(t * 4) * 0.08;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = suitObj.shade;
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 2.2;
+      ctx.save();
+      ctx.translate(-5, -14);
+      ctx.rotate(step);
+      ctx.fillRect(-3, 0, 6, 14);
+      ctx.strokeRect(-3, 0, 6, 14);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(5, -14);
+      ctx.rotate(-step);
+      ctx.fillRect(-3, 0, 6, 14);
+      ctx.strokeRect(-3, 0, 6, 14);
+      ctx.restore();
+
+      ctx.fillStyle = suitObj.suit;
       ctx.beginPath();
-      ctx.roundRect(-14, -60, 28, 34, 10);
+      ctx.roundRect(-9, -32, 18, 20, 6);
       ctx.fill();
       ctx.stroke();
 
-      // Head & Helmet
-      ctx.save();
-      ctx.translate(0, -80);
-      ctx.rotate(beat * (isSelected ? 0.2 : 0.11));
-      ctx.translate(0, beat * (isSelected ? 2.5 : 1.2));
-
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(0, 0, 18.5, 0, Math.PI * 2);
+      ctx.arc(0, -42, 11, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = "#f7c7a3";
       ctx.beginPath();
-      ctx.ellipse(0, 1, 13, 11.5, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#121212";
-      ctx.beginPath();
-      ctx.arc(-4.8, -1, 2.2, 0, Math.PI * 2);
-      ctx.arc(4.8, -1, 2.2, 0, Math.PI * 2);
+      ctx.arc(0, -41, 7.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = "#121212";
-      ctx.lineWidth = 1.9;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.arc(0, 4, 4.8, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-
-      ctx.restore();
       ctx.restore();
     }
 
-    function render(now) {
+    function renderScene2(w, h, dt, t) {
+      const st = launchState;
+
+      const orbitSpeed = st.phase === "liftoff" || st.phase === "space" ? 0.14 : 0.45;
+      st.orbitAngle = (st.orbitAngle + dt * orbitSpeed) % (Math.PI * 2);
+
+      if (st.phase === "boarding") {
+        st.phaseTimer += dt;
+        st.astronautProgress = Math.min(1, st.phaseTimer / 1.0);
+        if (st.phaseTimer >= 1.35) {
+          st.phase = "countdown";
+          st.phaseTimer = 0;
+          st.countdownVal = 10;
+          st.lastSpoken = null;
+        }
+      } else if (st.phase === "countdown") {
+        st.phaseTimer += dt;
+        const remaining = 10 - Math.floor(st.phaseTimer);
+        if (remaining >= 1) {
+          st.countdownVal = remaining;
+          launchHint.textContent = `Launching in ${remaining}...`;
+          if (st.lastSpoken !== remaining) {
+            st.lastSpoken = remaining;
+            speakText(remaining);
+          }
+          if (remaining <= 4) {
+            const intensity = (5 - remaining) / 4;
+            spawnSmoke(w * 0.5, h * 0.65, intensity * 0.75);
+            if (remaining <= 2) spawnFlame(w * 0.5, h * 0.64, intensity * 0.7);
+          }
+        } else {
+          st.countdownVal = 0;
+          if (st.lastSpoken !== 0) {
+            st.lastSpoken = 0;
+            speakText("Go!");
+            playRumblingBoost(4.5);
+          }
+          launchHint.textContent = "GO! Liftoff!";
+          st.phase = "liftoff";
+          st.phaseTimer = 0;
+        }
+      } else if (st.phase === "liftoff") {
+        st.phaseTimer += dt;
+        st.rocketVy += h * 0.25 * dt;
+        st.rocketY += st.rocketVy * dt;
+
+        const screenRocketBaseY = h * 0.67 - st.rocketY;
+        if (st.rocketY < h * 0.45) {
+          spawnSmoke(w * 0.5, h * 0.66, 1.4);
+        }
+        spawnFlame(w * 0.5, screenRocketBaseY, 1.35);
+
+        if (screenRocketBaseY < -h * 0.22) {
+          st.phase = "space";
+          st.phaseTimer = 0;
+          launchHint.textContent = `${SUITS[selectedIndex].name} Entered Deep Space!`;
+        }
+      } else if (st.phase === "space") {
+        st.phaseTimer += dt;
+        if (st.phaseTimer > 2.2) {
+          resetLaunchState();
+        }
+      }
+
+      // 360° camera parallax offset for earth_dome & launchpad_pad
+      const camX = Math.sin(st.orbitAngle) * w * 0.032;
+      const camY = Math.cos(st.orbitAngle) * h * 0.012;
+      const earthDropY = Math.min(h * 0.55, st.rocketY * 0.42);
+
+      // 1. earth_dome.png layer
+      if (pngLayers.earthDome.loaded) {
+        lCtx.save();
+        lCtx.globalCompositeOperation = "multiply";
+        const domeW = w * 1.12;
+        const domeH = h * 0.86;
+        const domeX = (w - domeW) * 0.5 + camX;
+        const domeY = h * 0.24 + camY + earthDropY;
+        lCtx.drawImage(pngLayers.earthDome.img, domeX, domeY, domeW, domeH);
+        lCtx.restore();
+      }
+
+      // 2. launchpad_pad.png layer
+      const padCenterX = w * 0.5 + camX * 1.15;
+      const padCenterY = h * 0.67 + camY * 1.15 + earthDropY;
+
+      if (pngLayers.pad.loaded) {
+        lCtx.save();
+        lCtx.globalCompositeOperation = "multiply";
+        const padW = w * 0.34;
+        const padH = padW * (pngLayers.pad.img.naturalHeight / Math.max(1, pngLayers.pad.img.naturalWidth));
+        const tiltScaleX = 1 + Math.sin(st.orbitAngle) * 0.04;
+        const tiltScaleY = 1 + Math.cos(st.orbitAngle) * 0.04;
+        lCtx.translate(padCenterX, padCenterY);
+        lCtx.scale(tiltScaleX, tiltScaleY);
+        lCtx.drawImage(pngLayers.pad.img, -padW * 0.5, -padH * 0.5, padW, padH);
+        lCtx.restore();
+      }
+
+      // 3. Exhaust Flames under Rocket
+      for (let i = st.flames.length - 1; i >= 0; i--) {
+        const f = st.flames[i];
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        f.life -= dt * 2.8;
+        if (f.life <= 0) {
+          st.flames.splice(i, 1);
+          continue;
+        }
+        const fGrad = lCtx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.r);
+        fGrad.addColorStop(0, `rgba(255, 255, 210, ${f.life})`);
+        fGrad.addColorStop(0.45, `rgba(255, 165, 0, ${f.life * 0.9})`);
+        fGrad.addColorStop(1, "rgba(230, 35, 0, 0)");
+        lCtx.fillStyle = fGrad;
+        lCtx.beginPath();
+        lCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        lCtx.fill();
+      }
+
+      // 4. rocket_body.png layer with 360° perspective & liftoff motion
+      const shakeX =
+        st.phase === "countdown" && st.countdownVal <= 3
+          ? (Math.random() - 0.5) * 7
+          : st.phase === "liftoff"
+          ? (Math.random() - 0.5) * 5
+          : 0;
+      const rocketBaseY = padCenterY - st.rocketY;
+      const rocketScaleX = 0.94 + Math.cos(st.orbitAngle) * 0.06;
+
+      if (pngLayers.rocket.loaded) {
+        lCtx.save();
+        lCtx.globalCompositeOperation = "multiply";
+        const rH = h * 0.54;
+        const rW = rH * (pngLayers.rocket.img.naturalWidth / Math.max(1, pngLayers.rocket.img.naturalHeight));
+        lCtx.translate(padCenterX + shakeX, rocketBaseY);
+        lCtx.scale(rocketScaleX, 1);
+        lCtx.drawImage(pngLayers.rocket.img, -rW * 0.5, -rH * 0.88, rW, rH);
+        lCtx.restore();
+      }
+
+      // Selected Astronaut Boarding Animation
+      if (st.astronautProgress < 1 && st.phase !== "liftoff" && st.phase !== "space") {
+        const scale = Math.min(w / 1280, h / 720) * 1.1;
+        const startX = padCenterX + w * 0.055;
+        const startY = padCenterY + h * 0.025;
+        const targetX = padCenterX;
+        const targetY = padCenterY - h * 0.055;
+        const p = st.astronautProgress;
+        const ax = startX + (targetX - startX) * p;
+        const ay = startY + (targetY - startY) * p;
+        drawMiniCrewBoarder(lCtx, SUITS[selectedIndex], ax, ay, scale * (1 - p * 0.35), t, st.phase === "boarding");
+      }
+
+      // 5. Smoke Particles
+      for (let i = st.smoke.length - 1; i >= 0; i--) {
+        const sm = st.smoke[i];
+        sm.x += sm.vx * dt;
+        sm.y += sm.vy * dt;
+        sm.r += 24 * dt;
+        sm.life -= dt * 0.72;
+        if (sm.life <= 0) {
+          st.smoke.splice(i, 1);
+          continue;
+        }
+        lCtx.fillStyle = `rgba(242, 246, 255, ${(sm.life * sm.alpha).toFixed(2)})`;
+        lCtx.beginPath();
+        lCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+        lCtx.fill();
+      }
+
+      // 6. Countdown Numbers beside Rocket (10 .. 1, GO!)
+      if (st.phase === "countdown" || (st.phase === "liftoff" && st.phaseTimer < 0.9)) {
+        const label = st.phase === "liftoff" ? "GO!" : String(st.countdownVal);
+        const pulse = 1 + 0.18 * Math.sin((st.phaseTimer % 1) * Math.PI);
+        const numX = padCenterX + Math.min(w * 0.19, 175);
+        const numY = rocketBaseY - h * 0.24;
+
+        lCtx.save();
+        lCtx.translate(numX, numY);
+        lCtx.scale(pulse, pulse);
+        lCtx.font = `900 ${Math.round(Math.min(w, h) * 0.11)}px system-ui, sans-serif`;
+        lCtx.textAlign = "center";
+        lCtx.textBaseline = "middle";
+        lCtx.lineWidth = 7;
+        lCtx.strokeStyle = "#140c00";
+        lCtx.strokeText(label, 0, 0);
+        lCtx.fillStyle = label === "GO!" ? "#51cf66" : "#ffe652";
+        lCtx.fillText(label, 0, 0);
+        lCtx.restore();
+      }
+    }
+
+    let prevTime = performance.now();
+    function mainLoop(now) {
+      const dt = Math.min(0.05, (now - prevTime) / 1000);
+      prevTime = now;
       const t = now * 0.001;
       const rect = stage.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      SUITS.forEach((suit, idx) => drawDancingAstronaut(suit, idx, rect.width, rect.height, t));
-      requestAnimationFrame(render);
+
+      if (activeScene === 1) {
+        dCtx.clearRect(0, 0, rect.width, rect.height);
+        SUITS.forEach((suit, idx) => drawDancingAstronaut(suit, idx, rect.width, rect.height, t));
+      } else {
+        lCtx.clearRect(0, 0, rect.width, rect.height);
+        renderScene2(rect.width, rect.height, dt, t);
+      }
+      requestAnimationFrame(mainLoop);
     }
 
     updateStatus();
-    requestAnimationFrame(render);
+    requestAnimationFrame(mainLoop);
   </script>
 </body>
 </html>
