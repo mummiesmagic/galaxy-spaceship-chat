@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Galaxy Spaceship — Dance Crew v5</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Galaxy Spaceship — Clean Dance v6</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -133,12 +134,12 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=6" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=6" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=6" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
@@ -148,6 +149,13 @@
   </div>
 
   <script>
+    // Ensure fresh query param so mobile browser cache never serves stale version
+    if (!window.location.search.includes("v=6")) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("v", "6");
+      window.location.replace(url.toString());
+    }
+
     const SUITS = [
       { name: "Red Suit",    cx: 0.148 },
       { name: "Blue Suit",   cx: 0.237 },
@@ -169,32 +177,34 @@
 
     const spriteImg = new Image();
     spriteImg.crossOrigin = "anonymous";
-    spriteImg.src = "layer4.png?v=dance5";
+    spriteImg.src = "layer4.png?v=6";
 
-    const bgCanvas = document.createElement("canvas");
-    const bgCtx = bgCanvas.getContext("2d");
+    // Offscreen layer with static characters erased so NO double character ever shows behind dancers
+    const cleanBgCanvas = document.createElement("canvas");
+    const cleanBgCtx = cleanBgCanvas.getContext("2d");
     let spriteReady = false;
 
-    function rebuildFloorWithoutStaticChars(w, h) {
+    function buildCleanFloor(w, h) {
       if (!spriteReady || w < 1 || h < 1) return;
-      bgCanvas.width = w;
-      bgCanvas.height = h;
-      bgCtx.clearRect(0, 0, w, h);
-      bgCtx.drawImage(spriteImg, 0, 0, w, h);
+      cleanBgCanvas.width = w;
+      cleanBgCanvas.height = h;
+      cleanBgCtx.clearRect(0, 0, w, h);
+      cleanBgCtx.drawImage(spriteImg, 0, 0, w, h);
 
+      // Erase static character silhouettes cleanly
       SUITS.forEach((s) => {
         const px = s.cx * w;
-        const boxW = w * 0.086;
-        const topY = h * 0.505;
-        const botY = h * 0.818;
-        bgCtx.clearRect(px - boxW * 0.5, topY, boxW, botY - topY);
+        const boxW = w * 0.088;
+        const topY = h * 0.50;
+        const botY = h * 0.82;
+        cleanBgCtx.clearRect(px - boxW * 0.5, topY, boxW, botY - topY);
       });
     }
 
     spriteImg.onload = () => {
       spriteReady = true;
       const rect = stage.getBoundingClientRect();
-      rebuildFloorWithoutStaticChars(rect.width, rect.height);
+      buildCleanFloor(rect.width, rect.height);
     };
 
     function resizeCanvas() {
@@ -203,7 +213,7 @@
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rebuildFloorWithoutStaticChars(rect.width, rect.height);
+      buildCleanFloor(rect.width, rect.height);
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
@@ -263,7 +273,6 @@
       const dstX = suit.cx * w;
       const dstY = h * 0.814;
 
-      // Dance bounce, sway, and body tilt
       const hopY = -Math.abs(beat) * (isSelected ? 14 : 7) * (h / 720);
       const swayX = groove * (isSelected ? 7 : 3.5) * (w / 1280);
       const bodyTilt = groove * (isSelected ? 0.13 : 0.07);
@@ -276,7 +285,7 @@
       const legH = dstH * 0.34;
       const halfLegW = dstW * 0.23;
 
-      // 1. Left leg dance swing
+      // Left leg
       ctx.save();
       ctx.translate(-dstW * 0.14, legSplitY);
       ctx.rotate(beat * (isSelected ? 0.45 : 0.25));
@@ -287,7 +296,7 @@
       );
       ctx.restore();
 
-      // 2. Right leg dance swing
+      // Right leg
       ctx.save();
       ctx.translate(dstW * 0.14, legSplitY);
       ctx.rotate(-beat * (isSelected ? 0.45 : 0.25));
@@ -298,14 +307,14 @@
       );
       ctx.restore();
 
-      // 3. Torso (middle body)
+      // Torso
       ctx.drawImage(
         spriteImg,
         srcCenterX - srcW * 0.5, srcTop + srcH * 0.34, srcW, srcH * 0.34,
         -dstW * 0.5, -dstH * 0.68, dstW, dstH * 0.34
       );
 
-      // 4. Animated Head (tilts & nods independently)
+      // Head nod & tilt
       ctx.save();
       ctx.translate(0, -dstH * 0.68);
       ctx.rotate(beat * (isSelected ? 0.22 : 0.12));
@@ -317,7 +326,7 @@
       );
       ctx.restore();
 
-      // 5. Left arm dance wave
+      // Left arm
       const shoulderY = -dstH * 0.56;
       const armW = dstW * 0.25;
       const armH = dstH * 0.32;
@@ -332,7 +341,7 @@
       );
       ctx.restore();
 
-      // 6. Right arm dance wave
+      // Right arm
       ctx.save();
       ctx.translate(dstW * 0.29, shoulderY);
       ctx.rotate((isSelected ? 0.75 : 0.3) - beat * (isSelected ? 0.72 : 0.38));
@@ -351,8 +360,8 @@
       const rect = stage.getBoundingClientRect();
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      if (spriteReady && bgCanvas.width > 0) {
-        ctx.drawImage(bgCanvas, 0, 0, rect.width, rect.height);
+      if (spriteReady && cleanBgCanvas.width > 0) {
+        ctx.drawImage(cleanBgCanvas, 0, 0, rect.width, rect.height);
       }
 
       SUITS.forEach((suit, idx) => drawDancingCharacter(suit, idx, rect.width, rect.height, t));
