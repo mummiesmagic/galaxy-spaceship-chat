@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Galaxy Spaceship — Dance Crew v4</title>
+  <title>Galaxy Spaceship — Dance Crew v5</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -87,14 +87,6 @@
       inset: 0;
       z-index: 4;
     }
-    .layer-4-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      pointer-events: none;
-    }
     #danceCanvas {
       position: absolute;
       inset: 0;
@@ -149,7 +141,6 @@
         <img src="layer3.png" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
-        <img src="layer4.png" alt="Stage Floor and Start Journey" class="layer-4-bg" id="layer4Img" />
         <canvas id="danceCanvas"></canvas>
         <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey"></button>
       </div>
@@ -175,13 +166,11 @@
     const stage = document.getElementById("stage");
     const statusPill = document.getElementById("statusPill");
     const startBtn = document.getElementById("startJourneyBtn");
-    const layer4Img = document.getElementById("layer4Img");
 
     const spriteImg = new Image();
     spriteImg.crossOrigin = "anonymous";
-    spriteImg.src = "layer4.png?v=dance4";
+    spriteImg.src = "layer4.png?v=dance5";
 
-    // Offscreen canvas to erase static characters from base floor so animated dancers don't double-draw
     const bgCanvas = document.createElement("canvas");
     const bgCtx = bgCanvas.getContext("2d");
     let spriteReady = false;
@@ -193,12 +182,11 @@
       bgCtx.clearRect(0, 0, w, h);
       bgCtx.drawImage(spriteImg, 0, 0, w, h);
 
-      // Erase the 9 static character regions from layer4 so animated limbs/bodies appear cleanly
       SUITS.forEach((s) => {
         const px = s.cx * w;
-        const boxW = w * 0.082;
-        const topY = h * 0.51;
-        const botY = h * 0.815;
+        const boxW = w * 0.086;
+        const topY = h * 0.505;
+        const botY = h * 0.818;
         bgCtx.clearRect(px - boxW * 0.5, topY, boxW, botY - topY);
       });
     }
@@ -256,97 +244,102 @@
       if (!spriteReady) return;
 
       const isSelected = idx === selectedIndex;
-      const tempo = isSelected ? 9.5 : 5.8;
-      const phase = idx * 0.72;
+      const tempo = isSelected ? 10.5 : 6.4;
+      const phase = idx * 0.78;
       const beat = Math.sin(t * tempo + phase);
       const groove = Math.cos(t * tempo * 0.5 + phase);
 
       const iw = spriteImg.naturalWidth;
       const ih = spriteImg.naturalHeight;
 
-      // Source crop in layer4.png for this astronaut
       const srcCenterX = suit.cx * iw;
-      const srcW = iw * 0.082;
-      const srcTop = ih * 0.515;
-      const srcBot = ih * 0.812;
+      const srcW = iw * 0.084;
+      const srcTop = ih * 0.512;
+      const srcBot = ih * 0.814;
       const srcH = srcBot - srcTop;
 
-      const dstW = w * 0.082;
-      const dstH = h * (0.812 - 0.515);
+      const dstW = w * 0.084;
+      const dstH = h * (0.814 - 0.512);
       const dstX = suit.cx * w;
-      const dstY = h * 0.812;
+      const dstY = h * 0.814;
 
-      // Dance bounce & sway
-      const hopY = -Math.abs(beat) * (isSelected ? 12 : 6) * (h / 720);
-      const swayX = groove * (isSelected ? 6 : 3) * (w / 1280);
-      const bodyTilt = groove * (isSelected ? 0.11 : 0.06);
+      // Dance bounce, sway, and body tilt
+      const hopY = -Math.abs(beat) * (isSelected ? 14 : 7) * (h / 720);
+      const swayX = groove * (isSelected ? 7 : 3.5) * (w / 1280);
+      const bodyTilt = groove * (isSelected ? 0.13 : 0.07);
 
       ctx.save();
       ctx.translate(dstX + swayX, dstY + hopY);
       ctx.rotate(bodyTilt);
 
-      // 1. Left & Right Animated Legs (lower 34% of character slice)
       const legSplitY = -dstH * 0.34;
       const legH = dstH * 0.34;
-      const halfLegW = dstW * 0.22;
+      const halfLegW = dstW * 0.23;
 
-      // Left leg swing
+      // 1. Left leg dance swing
       ctx.save();
       ctx.translate(-dstW * 0.14, legSplitY);
-      ctx.rotate(beat * (isSelected ? 0.38 : 0.22));
+      ctx.rotate(beat * (isSelected ? 0.45 : 0.25));
       ctx.drawImage(
         spriteImg,
-        srcCenterX - srcW * 0.44, srcTop + srcH * 0.66, srcW * 0.44, srcH * 0.34,
-        -halfLegW * 0.8, 0, halfLegW, legH
+        srcCenterX - srcW * 0.45, srcTop + srcH * 0.66, srcW * 0.45, srcH * 0.34,
+        -halfLegW * 0.85, 0, halfLegW, legH
       );
       ctx.restore();
 
-      // Right leg swing (opposite phase)
+      // 2. Right leg dance swing
       ctx.save();
       ctx.translate(dstW * 0.14, legSplitY);
-      ctx.rotate(-beat * (isSelected ? 0.38 : 0.22));
+      ctx.rotate(-beat * (isSelected ? 0.45 : 0.25));
       ctx.drawImage(
         spriteImg,
-        srcCenterX, srcTop + srcH * 0.66, srcW * 0.44, srcH * 0.34,
-        -halfLegW * 0.2, 0, halfLegW, legH
+        srcCenterX, srcTop + srcH * 0.66, srcW * 0.45, srcH * 0.34,
+        -halfLegW * 0.15, 0, halfLegW, legH
       );
       ctx.restore();
 
-      // 2. Head & Torso (upper 68% of character slice)
+      // 3. Torso (middle body)
+      ctx.drawImage(
+        spriteImg,
+        srcCenterX - srcW * 0.5, srcTop + srcH * 0.34, srcW, srcH * 0.34,
+        -dstW * 0.5, -dstH * 0.68, dstW, dstH * 0.34
+      );
+
+      // 4. Animated Head (tilts & nods independently)
       ctx.save();
-      ctx.translate(0, -legH);
-      ctx.rotate(-bodyTilt * 0.5);
+      ctx.translate(0, -dstH * 0.68);
+      ctx.rotate(beat * (isSelected ? 0.22 : 0.12));
+      ctx.translate(0, beat * (isSelected ? 3 : 1.5) * (h / 720));
       ctx.drawImage(
         spriteImg,
-        srcCenterX - srcW * 0.5, srcTop, srcW, srcH * 0.68,
-        -dstW * 0.5, -dstH * 0.68, dstW, dstH * 0.68
+        srcCenterX - srcW * 0.5, srcTop, srcW, srcH * 0.36,
+        -dstW * 0.5, -dstH * 0.36, dstW, dstH * 0.36
       );
       ctx.restore();
 
-      // 3. Left & Right Animated Arms (waving/dancing on sides)
-      const shoulderY = -dstH * 0.54;
-      const armW = dstW * 0.24;
+      // 5. Left arm dance wave
+      const shoulderY = -dstH * 0.56;
+      const armW = dstW * 0.25;
       const armH = dstH * 0.32;
 
-      // Left arm
       ctx.save();
-      ctx.translate(-dstW * 0.28, shoulderY);
-      ctx.rotate((isSelected ? -0.65 : -0.25) + beat * (isSelected ? 0.65 : 0.35));
+      ctx.translate(-dstW * 0.29, shoulderY);
+      ctx.rotate((isSelected ? -0.75 : -0.3) + beat * (isSelected ? 0.72 : 0.38));
       ctx.drawImage(
         spriteImg,
-        srcCenterX - srcW * 0.5, srcTop + srcH * 0.42, srcW * 0.24, srcH * 0.32,
-        -armW * 0.7, -armH * 0.15, armW, armH
+        srcCenterX - srcW * 0.5, srcTop + srcH * 0.40, srcW * 0.25, srcH * 0.32,
+        -armW * 0.75, -armH * 0.15, armW, armH
       );
       ctx.restore();
 
-      // Right arm
+      // 6. Right arm dance wave
       ctx.save();
-      ctx.translate(dstW * 0.28, shoulderY);
-      ctx.rotate((isSelected ? 0.65 : 0.25) - beat * (isSelected ? 0.65 : 0.35));
+      ctx.translate(dstW * 0.29, shoulderY);
+      ctx.rotate((isSelected ? 0.75 : 0.3) - beat * (isSelected ? 0.72 : 0.38));
       ctx.drawImage(
         spriteImg,
-        srcCenterX + srcW * 0.26, srcTop + srcH * 0.42, srcW * 0.24, srcH * 0.32,
-        -armW * 0.3, -armH * 0.15, armW, armH
+        srcCenterX + srcW * 0.25, srcTop + srcH * 0.40, srcW * 0.25, srcH * 0.32,
+        -armW * 0.25, -armH * 0.15, armW, armH
       );
       ctx.restore();
 
