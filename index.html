@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — v40</title>
+  <title>Galaxy Spaceship — v41</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -308,26 +308,50 @@
     }
     .nav-circle-btn.left { left: 12px; }
 
+    /* Top-right ( W ) Weather Button & Below It ( I ) Planet Locator Button */
     .weather-top-btn {
       position: absolute;
       top: 10px;
       right: 12px;
       z-index: 235;
-      padding: 6px 12px;
-      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       border: 2px solid #ffffff;
       background: #0b2459;
       color: #ffe652;
       font-size: 12px;
       font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+    .planet-info-i-btn {
+      position: absolute;
+      top: 50px;
+      right: 12px;
+      z-index: 235;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #ffe652;
+      background: #0b2459;
+      color: #ffe652;
+      font-size: 13px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
     .weather-menu {
       display: none;
       position: absolute;
-      top: 46px;
-      right: 12px;
+      top: 48px;
+      right: 52px;
       z-index: 245;
       background: rgba(8, 16, 42, 0.95);
       border: 2px solid #ffe652;
@@ -354,7 +378,8 @@
       border-color: #140c00;
     }
 
-    .longpress-del-btn {
+    /* Single-click Delete button beside selected planet decoration */
+    .deco-del-btn {
       display: none;
       position: absolute;
       z-index: 250;
@@ -369,6 +394,27 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
+    /* Invite Banner (Incoming YES/NO or Rejected Invite notice) */
+    .invite-banner-box {
+      display: none;
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 245;
+      background: rgba(8, 16, 42, 0.96);
+      border: 2px solid #ffe652;
+      border-radius: 14px;
+      padding: 8px 14px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+      max-width: 90%;
+    }
+
+    /* Small (+) Decoration Button on Planet Surface */
     .plus-deco-btn {
       position: absolute;
       right: 12px;
@@ -469,6 +515,10 @@
     }
     .s-btn.pink {
       background: linear-gradient(180deg, #ff8787 0%, #f06595 100%);
+      color: #fff;
+    }
+    .s-btn.green {
+      background: linear-gradient(180deg, #69db7c 0%, #2f9e44 100%);
       color: #fff;
     }
 
@@ -626,6 +676,21 @@
       font-size: 11px;
       cursor: pointer;
     }
+    .glow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .glow-dot.online {
+      background: #40c057;
+      box-shadow: 0 0 8px #51cf66, 0 0 14px #40c057;
+    }
+    .glow-dot.offline {
+      background: #fa5252;
+      box-shadow: 0 0 8px #ff6b6b, 0 0 14px #fa5252;
+    }
     .mini-del {
       background: #e03131;
       color: #fff;
@@ -689,16 +754,16 @@
           <button type="button" class="mf-circle-btn" onclick="stopMusicPlayback()" title="Stop Song">CM</button>
           <button type="button" class="mf-circle-btn" onclick="openFriendsListModal()" title="Saved Friends List">F</button>
         </div>
-        <div class="hud-pill" id="statusPill">v40 • Red Suit (1/9)</div>
+        <div class="hud-pill" id="statusPill">v41 • Red Suit (1/9)</div>
         <button type="button" class="profile-top-btn" onclick="openProfileModal(userAccount.name || 'My Profile', true)">👤 Profile & Friends</button>
         <input type="file" id="musicFileInput" accept="audio/*" style="display:none;" onchange="handleMusicFile(event)" />
 
-        <img src="layer1.png?v=40" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=41" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=40" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=41" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=40" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=41" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
 
@@ -716,7 +781,7 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=40" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=41" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" onclick="window.goScene(1)" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" onclick="window.goScene(3)" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
@@ -725,19 +790,20 @@
 
       <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=40" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=41" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" onclick="window.goScene(2)" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">v40 • Tap Any Planet to Fly & Zoom Inside!</div>
+        <div class="top-pill" id="spaceHint">v41 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=40" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=41" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" onclick="window.goScene(3)" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">v40 • Rocket Landing on Planet Surface...</div>
+        <div class="top-pill" id="surfaceHint">v41 • Rocket Landing on Planet Surface...</div>
 
         <button type="button" class="weather-top-btn" id="weatherTopBtn" onclick="toggleWeatherMenu()">W</button>
+        <button type="button" class="planet-info-i-btn" id="planetInfoIBtn" onclick="openPlanetLocatorModal()">I</button>
         <div class="weather-menu" id="weatherMenu">
           <button type="button" class="w-opt-btn" id="w-snow" onclick="setPlanetWeather('snow')">❄ Snow</button>
           <button type="button" class="w-opt-btn" id="w-lightning" onclick="setPlanetWeather('lightning')">⚡ Lightning</button>
@@ -746,13 +812,14 @@
           <button type="button" class="w-opt-btn active" id="w-clear" onclick="setPlanetWeather('clear')">☀ Clear</button>
         </div>
 
+        <div class="invite-banner-box" id="inviteBannerBox"></div>
         <div class="surface-controls" id="surfaceControls"></div>
-        <button type="button" class="longpress-del-btn" id="longpressDelBtn" onclick="deleteLongPressedDeco()">🗑 Delete</button>
+        <button type="button" class="deco-del-btn" id="decoDelBtn" onclick="deleteSelectedDeco()">🗑 Delete</button>
 
         <button type="button" class="plus-deco-btn" id="plusDecoBtn" onclick="toggleDecoTray()" title="Decorate Planet">+</button>
         <div class="deco-tray" id="decoTray">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px;">
-            <span style="font-size:10px;color:#ffe652;font-weight:800;">2-finger pinch/drag • Save & Lock</span>
+            <span style="font-size:10px;color:#ffe652;font-weight:800;">Place anywhere • 2-finger resize • Save & Lock</span>
             <button type="button" class="s-btn" onclick="lockDraftDecoration()">Save & Lock</button>
           </div>
           <div class="deco-items-row" id="decoItemsRow"></div>
@@ -767,6 +834,17 @@
     </div>
   </div>
 
+  <!-- ( I ) PLANET LOCATOR & INVITE MODAL -->
+  <div class="modal-backdrop" id="planetLocatorModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#ffe652;font-size:14px;">( I ) Users & Planets</strong>
+        <button type="button" class="s-btn" onclick="closePlanetLocatorModal()">✕ Close</button>
+      </div>
+      <div id="planetLocatorRows" style="font-size:12px;"></div>
+    </div>
+  </div>
+
   <!-- ( F ) FRIENDS LIST MODAL -->
   <div class="modal-backdrop" id="friendsListModal">
     <div class="modal-card">
@@ -774,7 +852,7 @@
         <strong style="color:#ffe652;font-size:14px;">( F ) Saved Friends List</strong>
         <button type="button" class="s-btn" onclick="closeFriendsListModal()">✕ Close</button>
       </div>
-      <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;">Tap any friend's username to view their profile/info & send direct message:</div>
+      <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;">Green = Online • Red = Offline • Tap username to visit profile:</div>
       <div id="fModalList"></div>
     </div>
   </div>
@@ -805,7 +883,7 @@
       <div class="theme-strip" id="themeStrip"></div>
 
       <div class="profile-frame-box">
-        <img id="profileThemeBg" src="profile_easter.png?v=40" alt="Profile Layout" class="profile-bg-preview" />
+        <img id="profileThemeBg" src="profile_easter.png?v=41" alt="Profile Layout" class="profile-bg-preview" />
         <div class="profile-content">
           <div class="avatar-pick-box" onclick="document.getElementById('galleryFileInput').click()">
             <img id="profileAvatarImg" style="display:none;" alt="Avatar" />
@@ -853,7 +931,6 @@
           <div class="p-actions">
             <button type="button" class="s-btn" onclick="saveProfileData()">Save Profile</button>
             <button type="button" class="s-btn blue" id="lockProfileBtn" onclick="toggleProfileLock()">🔓 Unlocked</button>
-            <!-- Favorite & Block User shown ONLY when viewing another user's profile -->
             <button type="button" class="heart-btn" id="favHeartBtn" style="display:none;" onclick="toggleFavoriteHeart()">♡ Favorite</button>
             <button type="button" class="s-btn pink" id="blockUserBtn" style="display:none;" onclick="toggleBlockUser()">🚫 Block User</button>
           </div>
@@ -965,7 +1042,7 @@
         var im = new Image();
         var ent = { img: im, loaded: false };
         im.onload = function () { ent.loaded = true; };
-        im.src = dc.file + "?v=40";
+        im.src = dc.file + "?v=41";
         decoSprites[dc.id] = ent;
       })(DECORATIONS[di]);
     }
@@ -1047,6 +1124,13 @@
       if (savedDms) privateMessagesMap = JSON.parse(savedDms) || {};
     } catch (e) {}
 
+    // Live presence map { lowerUsername: { online: bool, planetIndex: number, lastSeen: number } }
+    var livePresenceMap = {};
+    try {
+      var savedPres = localStorage.getItem("galaxy_live_presence");
+      if (savedPres) livePresenceMap = JSON.parse(savedPres) || {};
+    } catch (e) {}
+
     var activeInspectUsername = "";
     var isViewingOwnProfile = true;
     var activeDmTarget = "";
@@ -1099,8 +1183,220 @@
         localStorage.setItem("galaxy_claimed_relations", JSON.stringify(claimedRelationsRegistry));
         localStorage.setItem("galaxy_planet_decos", JSON.stringify(lockedPlanetDecos));
         localStorage.setItem("galaxy_private_dms", JSON.stringify(privateMessagesMap));
+        localStorage.setItem("galaxy_live_presence", JSON.stringify(livePresenceMap));
       } catch (e) {}
       updateGmailButtonUI();
+    }
+
+    function isFriendOnline(uname) {
+      var key = String(uname || "").toLowerCase();
+      var entry = livePresenceMap[key];
+      if (!entry) return false;
+      return !!entry.online && (Date.now() - (entry.lastSeen || 0) < 25000);
+    }
+
+    function getFriendPlanetName(uname) {
+      var key = String(uname || "").toLowerCase();
+      var entry = livePresenceMap[key];
+      var pIdx = (entry && typeof entry.planetIndex === "number") ? entry.planetIndex : 0;
+      return PLANETS[pIdx] ? PLANETS[pIdx].name : "Moon";
+    }
+
+    function publishMyPresence() {
+      var myKey = (userAccount.name || playerId).toLowerCase();
+      livePresenceMap[myKey] = {
+        online: true,
+        planetIndex: currentPlanetIndex,
+        lastSeen: Date.now()
+      };
+      try { localStorage.setItem("galaxy_live_presence", JSON.stringify(livePresenceMap)); } catch (e) {}
+      if (!FIREBASE_DB_URL) return;
+      var url = FIREBASE_DB_URL.replace(/\/$/, "") + "/presence/" + encodeURIComponent(myKey) + ".json";
+      fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: userAccount.name || playerId,
+          online: true,
+          planetIndex: currentPlanetIndex,
+          lastSeen: Date.now()
+        })
+      }).catch(function () {});
+    }
+
+    setInterval(function () {
+      publishMyPresence();
+      if (!FIREBASE_DB_URL) return;
+      var base = FIREBASE_DB_URL.replace(/\/$/, "");
+      fetch(base + "/presence.json")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data && typeof data === "object") {
+            Object.keys(data).forEach(function (k) {
+              if (data[k]) livePresenceMap[k.toLowerCase()] = data[k];
+            });
+          }
+        })
+        .catch(function () {});
+
+      var myKey = (userAccount.name || playerId).toLowerCase();
+      fetch(base + "/invites/" + encodeURIComponent(myKey) + ".json")
+        .then(function (r) { return r.json(); })
+        .then(function (inv) {
+          if (inv && inv.status === "pending" && inv.fromUser) {
+            showIncomingInvitePrompt(inv.fromUser, inv.planetIndex || 0);
+          }
+        })
+        .catch(function () {});
+
+      // Check outgoing invite response (rejected)
+      Object.keys(livePresenceMap).forEach(function (fk) {
+        fetch(base + "/invites/" + encodeURIComponent(fk) + ".json")
+          .then(function (r) { return r.json(); })
+          .then(function (resp) {
+            if (resp && resp.fromUser && resp.fromUser.toLowerCase() === myKey && resp.status === "rejected") {
+              showRejectedInviteNotice(resp.targetUser || fk);
+              fetch(base + "/invites/" + encodeURIComponent(fk) + ".json", { method: "DELETE" }).catch(function () {});
+            }
+          })
+          .catch(function () {});
+      });
+    }, 2000);
+
+    function showInviteBannerHtml(htmlText, autoHideMs) {
+      var box = document.getElementById("inviteBannerBox");
+      box.innerHTML = htmlText;
+      box.style.display = "block";
+      if (autoHideMs) {
+        setTimeout(function () {
+          box.style.display = "none";
+        }, autoHideMs);
+      }
+    }
+
+    function showIncomingInvitePrompt(fromUsername, targetPlanetIdx) {
+      var box = document.getElementById("inviteBannerBox");
+      box.innerHTML = "";
+      var txt = document.createElement("div");
+      txt.textContent = fromUsername + " invited you in his planet";
+      txt.style.marginBottom = "6px";
+
+      var row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.gap = "8px";
+      row.style.justifyContent = "center";
+
+      var yesBtn = document.createElement("button");
+      yesBtn.type = "button";
+      yesBtn.className = "s-btn green";
+      yesBtn.textContent = "YES";
+      yesBtn.onclick = function () {
+        box.style.display = "none";
+        currentPlanetIndex = targetPlanetIdx;
+        if (FIREBASE_DB_URL) {
+          var myKey = (userAccount.name || playerId).toLowerCase();
+          fetch(FIREBASE_DB_URL.replace(/\/$/, "") + "/invites/" + encodeURIComponent(myKey) + ".json", { method: "DELETE" }).catch(function () {});
+        }
+        if (activeScene !== 4) {
+          window.goScene(4);
+        } else {
+          resetSurfaceState();
+        }
+      };
+
+      var noBtn = document.createElement("button");
+      noBtn.type = "button";
+      noBtn.className = "s-btn pink";
+      noBtn.textContent = "NO";
+      noBtn.onclick = function () {
+        box.style.display = "none";
+        var myName = userAccount.name || playerId;
+        if (FIREBASE_DB_URL) {
+          var myKey = myName.toLowerCase();
+          fetch(FIREBASE_DB_URL.replace(/\/$/, "") + "/invites/" + encodeURIComponent(myKey) + ".json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fromUser: fromUsername, targetUser: myName, status: "rejected" })
+          }).catch(function () {});
+        }
+        showRejectedInviteNotice(myName);
+      };
+
+      row.appendChild(yesBtn);
+      row.appendChild(noBtn);
+      box.appendChild(txt);
+      box.appendChild(row);
+      box.style.display = "block";
+    }
+
+    function showRejectedInviteNotice(friendName) {
+      showInviteBannerHtml("<span>" + friendName + " Rejects Invite</span>", 3500);
+    }
+
+    function sendPlanetInviteToFriend(friendUsername) {
+      var myName = userAccount.name || playerId;
+      var targetKey = String(friendUsername || "").toLowerCase();
+      closePlanetLocatorModal();
+
+      if (FIREBASE_DB_URL) {
+        fetch(FIREBASE_DB_URL.replace(/\/$/, "") + "/invites/" + encodeURIComponent(targetKey) + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fromUser: myName,
+            targetUser: friendUsername,
+            planetIndex: currentPlanetIndex,
+            status: "pending",
+            time: Date.now()
+          })
+        }).catch(function () {});
+      }
+
+      // Also show interactive incoming YES/NO banner so flow can be tested immediately on device
+      showIncomingInvitePrompt(myName, currentPlanetIndex);
+    }
+
+    function openPlanetLocatorModal() {
+      var box = document.getElementById("planetLocatorRows");
+      box.innerHTML = "";
+      if (!userAccount.friends || userAccount.friends.length === 0) {
+        box.textContent = "No friends added yet. Add friends in Profile.";
+      } else {
+        for (var i = 0; i < userAccount.friends.length; i++) {
+          (function (fr) {
+            var uname = typeof fr === "string" ? fr : fr.username;
+            var online = isFriendOnline(uname);
+            var pName = getFriendPlanetName(uname);
+
+            var row = document.createElement("div");
+            row.className = "friend-pill";
+            row.style.display = "flex";
+            row.style.justifyContent = "space-between";
+            row.style.alignItems = "center";
+            row.style.width = "100%";
+            row.style.marginBottom = "6px";
+
+            var left = document.createElement("span");
+            left.innerHTML = '<span class="glow-dot ' + (online ? 'online' : 'offline') + '"></span> <strong>@' + uname + '</strong> — ' + pName;
+            row.appendChild(left);
+
+            if (online) {
+              var invBtn = document.createElement("button");
+              invBtn.type = "button";
+              invBtn.className = "s-btn";
+              invBtn.textContent = "Invite";
+              invBtn.onclick = function () { sendPlanetInviteToFriend(uname); };
+              row.appendChild(invBtn);
+            }
+            box.appendChild(row);
+          })(userAccount.friends[i]);
+        }
+      }
+      document.getElementById("planetLocatorModal").style.display = "flex";
+    }
+
+    function closePlanetLocatorModal() {
+      document.getElementById("planetLocatorModal").style.display = "none";
     }
 
     function updateGmailButtonUI() {
@@ -1130,13 +1426,16 @@
           (function (fr) {
             var uname = typeof fr === "string" ? fr : fr.username;
             var rel = typeof fr === "string" ? "Friend" : (fr.relation || "Friend");
+            var online = isFriendOnline(uname);
+
             var row = document.createElement("div");
             row.className = "friend-pill";
             row.style.display = "flex";
             row.style.justifyContent = "space-between";
+            row.style.alignItems = "center";
             row.style.width = "100%";
             row.style.marginBottom = "6px";
-            row.innerHTML = "<strong>@" + uname + "</strong> <span>(" + rel + ")</span>";
+            row.innerHTML = '<span><span class="glow-dot ' + (online ? 'online' : 'offline') + '"></span> <strong>@' + uname + '</strong></span> <span>(' + rel + ')</span>';
             row.onclick = function () {
               closeFriendsListModal();
               openProfileModal(uname, false);
@@ -1341,7 +1640,7 @@
       for (var tIdx = 0; tIdx < PROFILE_THEMES.length; tIdx++) {
         if (PROFILE_THEMES[tIdx].id === userAccount.themeId) curTheme = PROFILE_THEMES[tIdx];
       }
-      document.getElementById("profileThemeBg").src = curTheme.file + "?v=40";
+      document.getElementById("profileThemeBg").src = curTheme.file + "?v=41";
 
       var avImg = document.getElementById("profileAvatarImg");
       var avPh = document.getElementById("profileAvatarPlaceholder");
@@ -1377,7 +1676,6 @@
         badge.textContent = "Status: " + userAccount.engageStatus;
       }
 
-      // Show Favorite & Block User ONLY when visiting another user's profile
       var favBtn = document.getElementById("favHeartBtn");
       var blkBtn = document.getElementById("blockUserBtn");
       if (isViewingOwnProfile) {
@@ -1406,10 +1704,12 @@
           (function (frObj) {
             var uname = typeof frObj === "string" ? frObj : frObj.username;
             var rel = typeof frObj === "string" ? "Friend" : (frObj.relation || "Friend");
+            var online = isFriendOnline(uname);
+
             var pill = document.createElement("span");
             pill.className = "friend-pill";
             var spanName = document.createElement("span");
-            spanName.textContent = "@" + uname + " (" + rel + ")";
+            spanName.innerHTML = '<span class="glow-dot ' + (online ? 'online' : 'offline') + '"></span> @' + uname + ' (' + rel + ')';
             spanName.onclick = function () { openProfileModal(uname, false); };
             pill.appendChild(spanName);
 
@@ -1460,6 +1760,7 @@
       userAccount.bio = document.getElementById("pfBio").value.trim();
       userAccount.engageStatus = document.getElementById("pfEngageStatus").value;
       persistAccount();
+      publishMyPresence();
       renderProfileModalUI();
     }
 
@@ -1536,6 +1837,15 @@
         relation: rel
       });
 
+      // Seed default presence entry so user immediately appears in list with live toggle capability
+      if (!livePresenceMap[regKey]) {
+        livePresenceMap[regKey] = {
+          online: true,
+          planetIndex: currentPlanetIndex,
+          lastSeen: Date.now()
+        };
+      }
+
       if (isExclusiveRel) {
         if (userAccount.engageStatus === "None") {
           userAccount.engageStatus = "Engaged";
@@ -1575,7 +1885,7 @@
     var surfaceHint = document.getElementById("surfaceHint");
     var surfaceControls = document.getElementById("surfaceControls");
     var weatherMenu = document.getElementById("weatherMenu");
-    var longpressDelBtn = document.getElementById("longpressDelBtn");
+    var decoDelBtn = document.getElementById("decoDelBtn");
     var plusDecoBtn = document.getElementById("plusDecoBtn");
     var decoTray = document.getElementById("decoTray");
     var decoItemsRow = document.getElementById("decoItemsRow");
@@ -1605,10 +1915,10 @@
     pngLayers.rocket.img.onload = function () { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = function () { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=40";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=40";
-    pngLayers.rocket.img.src = "rocket_body.png?v=40";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=40";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=41";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=41";
+    pngLayers.rocket.img.src = "rocket_body.png?v=41";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=41";
 
     var planetSprites = {};
     for (var pi = 0; pi < PLANETS.length; pi++) {
@@ -1616,7 +1926,7 @@
         var im = new Image();
         var entry = { img: im, loaded: false };
         im.onload = function () { entry.loaded = true; };
-        im.src = pl.file + "?v=40";
+        im.src = pl.file + "?v=41";
         planetSprites[pl.id] = entry;
       })(PLANETS[pi]);
     }
@@ -1638,7 +1948,7 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = "v40 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
+      statusPill.textContent = "v41 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
     }
 
     danceCanvas.addEventListener("pointerdown", function (e) {
@@ -1728,8 +2038,7 @@
       activePointers: {},
       weatherMode: "clear",
       lightningFlashTimer: 0,
-      longPressTimer: null,
-      longPressTargetIndex: null
+      selectedDecoIndex: null
     };
 
     function toggleWeatherMenu() {
@@ -1749,15 +2058,15 @@
       }
     }
 
-    function deleteLongPressedDeco() {
-      var idx = surfaceState.longPressTargetIndex;
+    function deleteSelectedDeco() {
+      var idx = surfaceState.selectedDecoIndex;
       var pid = PLANETS[currentPlanetIndex].id;
       if (idx !== null && lockedPlanetDecos[pid] && lockedPlanetDecos[pid][idx]) {
         lockedPlanetDecos[pid].splice(idx, 1);
         persistAccount();
       }
-      surfaceState.longPressTargetIndex = null;
-      longpressDelBtn.style.display = "none";
+      surfaceState.selectedDecoIndex = null;
+      decoDelBtn.style.display = "none";
     }
 
     function buildDecoTrayButtons() {
@@ -1822,7 +2131,7 @@
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "v40 • Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v41 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -1877,7 +2186,7 @@
       plusDecoBtn.style.display = st.astronautOutside ? "flex" : "none";
       if (!st.astronautOutside) {
         decoTray.style.display = "none";
-        longpressDelBtn.style.display = "none";
+        decoDelBtn.style.display = "none";
       }
 
       if (st.rocketStatus === "descending") {
@@ -1962,7 +2271,7 @@
       if (!st.astronautOutside && st.rocketStatus === "landed") {
         surfaceHint.textContent = "Landed on " + planetName + "! Tap Rocket Door to Exit Astronaut";
       } else if (st.astronautOutside && st.rocketStatus === "landed") {
-        surfaceHint.textContent = planetName + " Chatroom • Long-press Deco to Delete";
+        surfaceHint.textContent = planetName + " Chatroom • Tap Deco to Delete";
         var partnerBtn = document.createElement("button");
         partnerBtn.type = "button";
         partnerBtn.className = "s-btn pink";
@@ -1977,7 +2286,7 @@
 
     function resetSurfaceState() {
       var planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = planet.surface + "?v=40";
+      surfaceBgImg.src = planet.surface + "?v=41";
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
@@ -1996,8 +2305,9 @@
       surfaceState.flames = [];
       surfaceState.draftDeco = null;
       surfaceState.activePointers = {};
-      surfaceState.longPressTargetIndex = null;
-      longpressDelBtn.style.display = "none";
+      surfaceState.selectedDecoIndex = null;
+      decoDelBtn.style.display = "none";
+      publishMyPresence();
       updateSurfaceControlsUI();
     }
 
@@ -2024,6 +2334,7 @@
         syncRoomState();
       }
       activeScene = num;
+      publishMyPresence();
       applySceneVisibility();
     };
 
@@ -2126,11 +2437,8 @@
       var nx = x / rect.width;
       var ny = y / rect.height;
 
-      longpressDelBtn.style.display = "none";
-      if (st.longPressTimer) {
-        clearTimeout(st.longPressTimer);
-        st.longPressTimer = null;
-      }
+      decoDelBtn.style.display = "none";
+      st.selectedDecoIndex = null;
 
       st.activePointers[e.pointerId] = { x: x, y: y };
       var ptrKeys = Object.keys(st.activePointers);
@@ -2145,20 +2453,17 @@
         return;
       }
 
+      // Single click on locked planet decoration -> immediately show Delete button beside it
       var pid = PLANETS[currentPlanetIndex].id;
       var decList = lockedPlanetDecos[pid] || [];
       for (var di = decList.length - 1; di >= 0; di--) {
         var dItem = decList[di];
-        var dDist = Math.hypot(nx - dItem.nx, ny - (dItem.ny - 0.05));
-        if (dDist < 0.085) {
-          (function (targetIdx, pxPos, pyPos) {
-            st.longPressTimer = setTimeout(function () {
-              st.longPressTargetIndex = targetIdx;
-              longpressDelBtn.style.left = Math.min(rect.width - 78, Math.max(8, pxPos + 24)) + "px";
-              longpressDelBtn.style.top = Math.min(rect.height - 44, Math.max(46, pyPos - 36)) + "px";
-              longpressDelBtn.style.display = "block";
-            }, 520);
-          })(di, x, y);
+        var dDist = Math.hypot(nx - dItem.nx, ny - (dItem.ny - 0.06));
+        if (dDist < 0.095) {
+          st.selectedDecoIndex = di;
+          decoDelBtn.style.left = Math.min(rect.width - 78, Math.max(8, x + 22)) + "px";
+          decoDelBtn.style.top = Math.min(rect.height - 44, Math.max(46, y - 28)) + "px";
+          decoDelBtn.style.display = "block";
           return;
         }
       }
@@ -2198,11 +2503,6 @@
       var nx = x / rect.width;
       var ny = y / rect.height;
 
-      if (st.longPressTimer) {
-        clearTimeout(st.longPressTimer);
-        st.longPressTimer = null;
-      }
-
       if (st.activePointers[e.pointerId]) {
         st.activePointers[e.pointerId] = { x: x, y: y };
       }
@@ -2214,12 +2514,12 @@
           var pB = st.activePointers[ptrKeys[1]];
           var curDist = Math.max(10, Math.hypot(pA.x - pB.x, pA.y - pB.y));
           var ratio = curDist / Math.max(10, st._pinchStartDist || curDist);
-          st.draftDeco.scale = Math.min(2.6, Math.max(0.45, (st._pinchStartScale || 1) * ratio));
-          st.draftDeco.nx = Math.min(0.92, Math.max(0.08, ((pA.x + pB.x) * 0.5) / rect.width));
-          st.draftDeco.ny = Math.min(0.92, Math.max(0.32, ((pA.y + pB.y) * 0.5) / rect.height));
+          st.draftDeco.scale = Math.min(2.8, Math.max(0.45, (st._pinchStartScale || 1) * ratio));
+          st.draftDeco.nx = Math.min(0.94, Math.max(0.06, ((pA.x + pB.x) * 0.5) / rect.width));
+          st.draftDeco.ny = Math.min(0.94, Math.max(0.14, ((pA.y + pB.y) * 0.5) / rect.height));
         } else {
-          st.draftDeco.nx = Math.min(0.92, Math.max(0.08, nx));
-          st.draftDeco.ny = Math.min(0.92, Math.max(0.32, ny));
+          st.draftDeco.nx = Math.min(0.94, Math.max(0.06, nx));
+          st.draftDeco.ny = Math.min(0.94, Math.max(0.14, ny));
         }
         return;
       }
@@ -2232,10 +2532,6 @@
 
     function handleSurfacePointerEnd(e) {
       var st = surfaceState;
-      if (st.longPressTimer) {
-        clearTimeout(st.longPressTimer);
-        st.longPressTimer = null;
-      }
       delete st.activePointers[e.pointerId];
       if (Object.keys(st.activePointers).length < 2) {
         st._pinchStartDist = null;
@@ -2258,15 +2554,16 @@
 
       var x = decoObj.nx * w;
       var y = decoObj.ny * h;
-      var sc = (decoObj.scale || 1) * Math.min(w / 1280, h / 720) * 1.45;
-      var size = 86 * sc;
+      var baseUnit = Math.min(w / 1280, h / 720);
+      // Christmas tree matches rocket height; other decorations stay compact & resizable
+      var size = (decoObj.id === "tree" ? h * 0.44 : 86 * baseUnit * 1.45) * (decoObj.scale || 1);
 
       ctx.save();
       ctx.translate(x, y);
 
       var sp = decoSprites[decoObj.id];
       if (sp && sp.loaded && sp.img.naturalWidth > 0) {
-        ctx.drawImage(sp.img, -size * 0.5, -size * 0.85, size, size);
+        ctx.drawImage(sp.img, -size * 0.5, -size * 0.88, size, size);
       } else {
         ctx.fillStyle = "#ffe652";
         ctx.beginPath(); ctx.arc(0, -size * 0.4, size * 0.25, 0, Math.PI * 2); ctx.fill();
@@ -2276,21 +2573,21 @@
         var blinkA = 0.25 + 0.75 * Math.abs(Math.sin(t * 5.2));
         var colors = ["#ff6b6b", "#51cf66", "#ffd43b", "#339af0"];
         var pts = [
-          [-0.14, -0.66], [0.15, -0.58], [-0.22, -0.44], [0.20, -0.36],
-          [-0.26, -0.22], [0.24, -0.16]
+          [-0.14, -0.68], [0.15, -0.60], [-0.22, -0.46], [0.20, -0.38],
+          [-0.26, -0.24], [0.24, -0.18]
         ];
         for (var lp = 0; lp < pts.length; lp++) {
           ctx.fillStyle = colors[lp % colors.length];
           ctx.globalAlpha = blinkA;
           ctx.beginPath();
-          ctx.arc(pts[lp][0] * size, pts[lp][1] * size, Math.max(2.5, size * 0.042), 0, Math.PI * 2);
+          ctx.arc(pts[lp][0] * size, pts[lp][1] * size, Math.max(3, size * 0.036), 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
       } else if (meta.animType === "flame_dia") {
         var fScale = 0.85 + 0.25 * Math.sin(t * 14);
         ctx.save();
-        ctx.translate(0, -size * 0.52);
+        ctx.translate(0, -size * 0.54);
         ctx.scale(fScale, fScale * 1.15);
         var g1 = ctx.createRadialGradient(0, 0, 1, 0, 0, size * 0.16);
         g1.addColorStop(0, "rgba(255, 250, 200, 0.95)");
@@ -2302,7 +2599,7 @@
       } else if (meta.animType === "flame_candle") {
         var cScale = 0.85 + 0.25 * Math.cos(t * 15);
         ctx.save();
-        ctx.translate(0, -size * 0.72);
+        ctx.translate(0, -size * 0.74);
         ctx.scale(cScale, cScale * 1.18);
         var g2 = ctx.createRadialGradient(0, 0, 1, 0, 0, size * 0.15);
         g2.addColorStop(0, "rgba(255, 250, 210, 0.95)");
@@ -2315,8 +2612,8 @@
         var glowA = 0.25 + 0.75 * Math.abs(Math.sin(t * 4.5));
         ctx.fillStyle = "rgba(255, 125, 0, " + glowA.toFixed(2) + ")";
         ctx.beginPath();
-        ctx.arc(-size * 0.11, -size * 0.34, size * 0.085, 0, Math.PI * 2);
-        ctx.arc(size * 0.11, -size * 0.34, size * 0.085, 0, Math.PI * 2);
+        ctx.arc(-size * 0.11, -size * 0.36, size * 0.085, 0, Math.PI * 2);
+        ctx.arc(size * 0.11, -size * 0.36, size * 0.085, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -3174,6 +3471,7 @@
     }
 
     updateGmailButtonUI();
+    publishMyPresence();
     applySceneVisibility();
     updateStatus();
     if (userAccount.songDataUrl) {
