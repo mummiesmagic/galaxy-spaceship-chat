@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Clean Dance v6</title>
+  <title>Galaxy Spaceship — Dance Crew v7</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -134,12 +134,12 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=6" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=7" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=6" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=7" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=6" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=7" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
@@ -149,10 +149,9 @@
   </div>
 
   <script>
-    // Ensure fresh query param so mobile browser cache never serves stale version
-    if (!window.location.search.includes("v=6")) {
+    if (!window.location.search.includes("v=7")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "6");
+      url.searchParams.set("v", "7");
       window.location.replace(url.toString());
     }
 
@@ -177,9 +176,8 @@
 
     const spriteImg = new Image();
     spriteImg.crossOrigin = "anonymous";
-    spriteImg.src = "layer4.png?v=6";
+    spriteImg.src = "layer4.png?v=7";
 
-    // Offscreen layer with static characters erased so NO double character ever shows behind dancers
     const cleanBgCanvas = document.createElement("canvas");
     const cleanBgCtx = cleanBgCanvas.getContext("2d");
     let spriteReady = false;
@@ -191,13 +189,23 @@
       cleanBgCtx.clearRect(0, 0, w, h);
       cleanBgCtx.drawImage(spriteImg, 0, 0, w, h);
 
-      // Erase static character silhouettes cleanly
+      // Paint over static characters using horizontal floor strips beside each character so no static avatar shows behind
       SUITS.forEach((s) => {
         const px = s.cx * w;
         const boxW = w * 0.088;
-        const topY = h * 0.50;
-        const botY = h * 0.82;
-        cleanBgCtx.clearRect(px - boxW * 0.5, topY, boxW, botY - topY);
+        const topY = h * 0.505;
+        const botY = h * 0.818;
+        const leftSampleX = Math.max(0, px - boxW * 0.65);
+        const rightSampleX = Math.min(w - 2, px + boxW * 0.65);
+
+        // Upper space/earth area behind head & torso
+        const midY = h * 0.66;
+        cleanBgCtx.drawImage(spriteImg, leftSampleX, topY, 2, midY - topY, px - boxW * 0.5, topY, boxW * 0.5, midY - topY);
+        cleanBgCtx.drawImage(spriteImg, rightSampleX, topY, 2, midY - topY, px, topY, boxW * 0.5, midY - topY);
+
+        // Lower floor area behind legs & feet
+        cleanBgCtx.drawImage(spriteImg, leftSampleX, midY, 2, botY - midY, px - boxW * 0.5, midY, boxW * 0.5, botY - midY);
+        cleanBgCtx.drawImage(spriteImg, rightSampleX, midY, 2, botY - midY, px, midY, boxW * 0.5, botY - midY);
       });
     }
 
