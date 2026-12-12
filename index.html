@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Galaxy Spaceship</title>
+  <title>Galaxy Spaceship — Dance Crew v4</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -87,7 +87,7 @@
       inset: 0;
       z-index: 4;
     }
-    .layer-4-base {
+    .layer-4-bg {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -95,7 +95,7 @@
       object-fit: fill;
       pointer-events: none;
     }
-    #animCanvas {
+    #danceCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -149,8 +149,8 @@
         <img src="layer3.png" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
-        <img src="layer4.png" alt="9 Astronauts and Start Journey" class="layer-4-base" />
-        <canvas id="animCanvas"></canvas>
+        <img src="layer4.png" alt="Stage Floor and Start Journey" class="layer-4-bg" id="layer4Img" />
+        <canvas id="danceCanvas"></canvas>
         <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey"></button>
       </div>
     </div>
@@ -158,34 +158,56 @@
 
   <script>
     const SUITS = [
-      { name: "Red Suit",   suit: "#e62429", dark: "#9e1116", cx: 0.148 },
-      { name: "Blue Suit",  suit: "#1668e3", dark: "#0c4299", cx: 0.237 },
-      { name: "Green Suit", suit: "#24a83b", dark: "#146e23", cx: 0.326 },
-      { name: "White Suit", suit: "#f2f4f8", dark: "#b6bec9", cx: 0.415 },
-      { name: "Purple Suit",suit: "#7d2ae8", dark: "#4e149c", cx: 0.504 },
-      { name: "Pink Suit",  suit: "#f05ba8", dark: "#ad2b6e", cx: 0.593 },
-      { name: "Yellow Suit",suit: "#f7c616", dark: "#b88d04", cx: 0.682 },
-      { name: "Orange Suit",suit: "#f26b1d", dark: "#a84107", cx: 0.771 },
-      { name: "Cyan Suit",  suit: "#1bc5e8", dark: "#0c829c", cx: 0.860 }
+      { name: "Red Suit",    cx: 0.148 },
+      { name: "Blue Suit",   cx: 0.237 },
+      { name: "Green Suit",  cx: 0.326 },
+      { name: "White Suit",  cx: 0.415 },
+      { name: "Purple Suit", cx: 0.504 },
+      { name: "Pink Suit",   cx: 0.593 },
+      { name: "Yellow Suit", cx: 0.682 },
+      { name: "Orange Suit", cx: 0.771 },
+      { name: "Cyan Suit",   cx: 0.860 }
     ];
 
-    // 0: laugh, 1: angry, 2: sleep, 3: curious, 4: shock, 5: wink, 6: shy, 7: cool, 8: happy
-    const EMOTION_COUNT = 9;
     let selectedIndex = 0;
-
-    const chars = SUITS.map((s, i) => ({
-      ...s,
-      index: i,
-      emotion: i % EMOTION_COUNT,
-      phase: i * 0.75,
-      hitTimer: 0
-    }));
-
-    const canvas = document.getElementById("animCanvas");
+    const canvas = document.getElementById("danceCanvas");
     const ctx = canvas.getContext("2d");
     const stage = document.getElementById("stage");
     const statusPill = document.getElementById("statusPill");
     const startBtn = document.getElementById("startJourneyBtn");
+    const layer4Img = document.getElementById("layer4Img");
+
+    const spriteImg = new Image();
+    spriteImg.crossOrigin = "anonymous";
+    spriteImg.src = "layer4.png?v=dance4";
+
+    // Offscreen canvas to erase static characters from base floor so animated dancers don't double-draw
+    const bgCanvas = document.createElement("canvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    let spriteReady = false;
+
+    function rebuildFloorWithoutStaticChars(w, h) {
+      if (!spriteReady || w < 1 || h < 1) return;
+      bgCanvas.width = w;
+      bgCanvas.height = h;
+      bgCtx.clearRect(0, 0, w, h);
+      bgCtx.drawImage(spriteImg, 0, 0, w, h);
+
+      // Erase the 9 static character regions from layer4 so animated limbs/bodies appear cleanly
+      SUITS.forEach((s) => {
+        const px = s.cx * w;
+        const boxW = w * 0.082;
+        const topY = h * 0.51;
+        const botY = h * 0.815;
+        bgCtx.clearRect(px - boxW * 0.5, topY, boxW, botY - topY);
+      });
+    }
+
+    spriteImg.onload = () => {
+      spriteReady = true;
+      const rect = stage.getBoundingClientRect();
+      rebuildFloorWithoutStaticChars(rect.width, rect.height);
+    };
 
     function resizeCanvas() {
       const rect = stage.getBoundingClientRect();
@@ -193,33 +215,25 @@
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rebuildFloorWithoutStaticChars(rect.width, rect.height);
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
 
     function updateStatus() {
-      statusPill.textContent = `Selected: ${chars[selectedIndex].name} (${selectedIndex + 1}/9)`;
-    }
-
-    function pickRandomEmotion(excludeIdx) {
-      let next = Math.floor(Math.random() * EMOTION_COUNT);
-      if (next === excludeIdx) next = (next + 1) % EMOTION_COUNT;
-      return next;
+      statusPill.textContent = `Selected: ${SUITS[selectedIndex].name} (${selectedIndex + 1}/9)`;
     }
 
     canvas.addEventListener("pointerdown", (e) => {
       const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const nx = x / rect.width;
-      const ny = y / rect.height;
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
 
-      // Characters occupy roughly y: 0.46 to 0.82
-      if (ny >= 0.44 && ny <= 0.84) {
+      if (ny >= 0.49 && ny <= 0.83) {
         let closest = 0;
         let minDist = Infinity;
-        chars.forEach((c, idx) => {
-          const d = Math.abs(nx - c.cx);
+        SUITS.forEach((s, idx) => {
+          const d = Math.abs(nx - s.cx);
           if (d < minDist) {
             minDist = d;
             closest = idx;
@@ -227,255 +241,115 @@
         });
         if (minDist < 0.052) {
           selectedIndex = closest;
-          chars[closest].emotion = pickRandomEmotion(chars[closest].emotion);
-          chars[closest].hitTimer = 1.0;
           updateStatus();
         }
       }
     });
 
-    setInterval(() => {
-      chars.forEach((c) => {
-        if (Math.random() < 0.35) {
-          c.emotion = pickRandomEmotion(c.emotion);
-        }
-      });
-    }, 2100);
-
     startBtn.addEventListener("click", () => {
-      const chosen = chars[selectedIndex];
+      const chosen = SUITS[selectedIndex];
       localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: chosen.name }));
       statusPill.textContent = `Launching with ${chosen.name}!`;
     });
 
-    function drawCartoonCharacter(c, w, h, t) {
-      const isSelected = c.index === selectedIndex;
-      const speed = isSelected ? 6.5 : 3.6;
-      const wave = Math.sin(t * speed + c.phase);
-      const wave2 = Math.cos(t * speed + c.phase);
+    function drawDancingCharacter(suit, idx, w, h, t) {
+      if (!spriteReady) return;
 
-      const baseX = c.cx * w;
-      const groundY = h * 0.805;
-      const scale = Math.min(w / 1280, h / 720);
-      const bounceY = (isSelected ? -6 : -2.5) * Math.abs(wave) * scale;
+      const isSelected = idx === selectedIndex;
+      const tempo = isSelected ? 9.5 : 5.8;
+      const phase = idx * 0.72;
+      const beat = Math.sin(t * tempo + phase);
+      const groove = Math.cos(t * tempo * 0.5 + phase);
+
+      const iw = spriteImg.naturalWidth;
+      const ih = spriteImg.naturalHeight;
+
+      // Source crop in layer4.png for this astronaut
+      const srcCenterX = suit.cx * iw;
+      const srcW = iw * 0.082;
+      const srcTop = ih * 0.515;
+      const srcBot = ih * 0.812;
+      const srcH = srcBot - srcTop;
+
+      const dstW = w * 0.082;
+      const dstH = h * (0.812 - 0.515);
+      const dstX = suit.cx * w;
+      const dstY = h * 0.812;
+
+      // Dance bounce & sway
+      const hopY = -Math.abs(beat) * (isSelected ? 12 : 6) * (h / 720);
+      const swayX = groove * (isSelected ? 6 : 3) * (w / 1280);
+      const bodyTilt = groove * (isSelected ? 0.11 : 0.06);
 
       ctx.save();
-      ctx.translate(baseX, groundY + bounceY);
-      ctx.scale(scale, scale);
+      ctx.translate(dstX + swayX, dstY + hopY);
+      ctx.rotate(bodyTilt);
 
-      // Animated Legs (cartoon walk/hop motion)
-      const leftLegSwing = wave * 7;
-      const rightLegSwing = -wave * 7;
-      const leftLegLift = Math.max(0, -wave) * 7;
-      const rightLegLift = Math.max(0, wave) * 7;
+      // 1. Left & Right Animated Legs (lower 34% of character slice)
+      const legSplitY = -dstH * 0.34;
+      const legH = dstH * 0.34;
+      const halfLegW = dstW * 0.22;
 
-      // Left leg
+      // Left leg swing
       ctx.save();
-      ctx.translate(-12, -36);
-      ctx.rotate((leftLegSwing * Math.PI) / 180);
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(-8, -leftLegLift, 16, 30, 7);
-      ctx.fill();
-      ctx.stroke();
+      ctx.translate(-dstW * 0.14, legSplitY);
+      ctx.rotate(beat * (isSelected ? 0.38 : 0.22));
+      ctx.drawImage(
+        spriteImg,
+        srcCenterX - srcW * 0.44, srcTop + srcH * 0.66, srcW * 0.44, srcH * 0.34,
+        -halfLegW * 0.8, 0, halfLegW, legH
+      );
       ctx.restore();
 
-      // Right leg
+      // Right leg swing (opposite phase)
       ctx.save();
-      ctx.translate(12, -36);
-      ctx.rotate((rightLegSwing * Math.PI) / 180);
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(-8, -rightLegLift, 16, 30, 7);
-      ctx.fill();
-      ctx.stroke();
+      ctx.translate(dstW * 0.14, legSplitY);
+      ctx.rotate(-beat * (isSelected ? 0.38 : 0.22));
+      ctx.drawImage(
+        spriteImg,
+        srcCenterX, srcTop + srcH * 0.66, srcW * 0.44, srcH * 0.34,
+        -halfLegW * 0.2, 0, halfLegW, legH
+      );
       ctx.restore();
 
-      // Torso / Suit Body
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(-20, -76, 40, 44, 14);
-      ctx.fill();
-      ctx.stroke();
+      // 2. Head & Torso (upper 68% of character slice)
+      ctx.save();
+      ctx.translate(0, -legH);
+      ctx.rotate(-bodyTilt * 0.5);
+      ctx.drawImage(
+        spriteImg,
+        srcCenterX - srcW * 0.5, srcTop, srcW, srcH * 0.68,
+        -dstW * 0.5, -dstH * 0.68, dstW, dstH * 0.68
+      );
+      ctx.restore();
 
-      // Animated Arms (cartoon waving/swinging)
-      const leftArmAngle = (isSelected ? -0.95 + wave * 0.45 : -0.35 + wave * 0.28);
-      const rightArmAngle = (isSelected ? 0.95 - wave2 * 0.45 : 0.35 - wave2 * 0.28);
+      // 3. Left & Right Animated Arms (waving/dancing on sides)
+      const shoulderY = -dstH * 0.54;
+      const armW = dstW * 0.24;
+      const armH = dstH * 0.32;
 
       // Left arm
       ctx.save();
-      ctx.translate(-21, -68);
-      ctx.rotate(leftArmAngle);
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(-16, -5, 18, 12, 6);
-      ctx.fill();
-      ctx.stroke();
-      // Glove
-      ctx.fillStyle = c.dark;
-      ctx.beginPath();
-      ctx.arc(-18, 1, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      ctx.translate(-dstW * 0.28, shoulderY);
+      ctx.rotate((isSelected ? -0.65 : -0.25) + beat * (isSelected ? 0.65 : 0.35));
+      ctx.drawImage(
+        spriteImg,
+        srcCenterX - srcW * 0.5, srcTop + srcH * 0.42, srcW * 0.24, srcH * 0.32,
+        -armW * 0.7, -armH * 0.15, armW, armH
+      );
       ctx.restore();
 
       // Right arm
       ctx.save();
-      ctx.translate(21, -68);
-      ctx.rotate(rightArmAngle);
-      ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#111";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(-2, -5, 18, 12, 6);
-      ctx.fill();
-      ctx.stroke();
-      // Glove
-      ctx.fillStyle = c.dark;
-      ctx.beginPath();
-      ctx.arc(18, 1, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      ctx.translate(dstW * 0.28, shoulderY);
+      ctx.rotate((isSelected ? 0.65 : 0.25) - beat * (isSelected ? 0.65 : 0.35));
+      ctx.drawImage(
+        spriteImg,
+        srcCenterX + srcW * 0.26, srcTop + srcH * 0.42, srcW * 0.24, srcH * 0.32,
+        -armW * 0.3, -armH * 0.15, armW, armH
+      );
       ctx.restore();
 
-      // Head & Face Expression Overlay directly on character face
-      const headTilt = wave * 0.05;
-      ctx.save();
-      ctx.translate(0, -104);
-      ctx.rotate(headTilt);
-
-      // Face skin patch inside visor area
-      ctx.fillStyle = "#f7c59f";
-      ctx.beginPath();
-      ctx.ellipse(0, 2, 18, 16, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Hair tuft
-      ctx.fillStyle = "#2b1d14";
-      ctx.beginPath();
-      ctx.arc(-4, -13, 6, 0, Math.PI * 2);
-      ctx.arc(4, -12, 5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Facial expressions (eyes, brows, mouth)
-      ctx.strokeStyle = "#141414";
-      ctx.fillStyle = "#141414";
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-
-      const em = c.emotion;
-
-      if (em === 1) {
-        // Angry brows + scowl
-        ctx.beginPath();
-        ctx.moveTo(-12, -7); ctx.lineTo(-3, -2);
-        ctx.moveTo(12, -7); ctx.lineTo(3, -2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(-7, 0, 3.2, 0, Math.PI * 2);
-        ctx.arc(7, 0, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 12, 6, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
-      } else if (em === 2) {
-        // Sleeping closed eyes + open o mouth
-        ctx.beginPath();
-        ctx.moveTo(-11, -1); ctx.quadraticCurveTo(-7, 3, -3, -1);
-        ctx.moveTo(3, -1); ctx.quadraticCurveTo(7, 3, 11, -1);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(0, 9, 3.5, 4.5, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (em === 3) {
-        // Curious one raised brow + tilted mouth
-        ctx.beginPath();
-        ctx.arc(-7, -7, 4, Math.PI * 1.1, Math.PI * 1.9);
-        ctx.moveTo(3, -3); ctx.lineTo(11, -3);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(-7, 0, 3.2, 0, Math.PI * 2);
-        ctx.arc(7, 0, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(-5, 9); ctx.quadraticCurveTo(2, 6, 7, 10);
-        ctx.stroke();
-      } else if (em === 4) {
-        // Surprised wide eyes + round mouth
-        ctx.beginPath();
-        ctx.arc(-7, 0, 4.5, 0, Math.PI * 2);
-        ctx.arc(7, 0, 4.5, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(-7, 0, 2, 0, Math.PI * 2);
-        ctx.arc(7, 0, 2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 10, 4.5, 0, Math.PI * 2);
-        ctx.stroke();
-      } else if (em === 5) {
-        // Winking right eye + grin
-        ctx.beginPath();
-        ctx.arc(-7, 0, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(3, 0); ctx.quadraticCurveTo(7, -3, 11, 0);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, 7, 7, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
-      } else if (em === 6) {
-        // Shy blush + small smile
-        ctx.fillStyle = "rgba(255, 95, 130, 0.55)";
-        ctx.beginPath();
-        ctx.ellipse(-11, 5, 4.5, 2.5, 0, 0, Math.PI * 2);
-        ctx.ellipse(11, 5, 4.5, 2.5, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#141414";
-        ctx.beginPath();
-        ctx.arc(-7, 0, 3, 0, Math.PI * 2);
-        ctx.arc(7, 0, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 7, 5, 0.2 * Math.PI, 0.8 * Math.PI);
-        ctx.stroke();
-      } else if (em === 7) {
-        // Cool sunglasses + smirk
-        ctx.fillStyle = "#111";
-        ctx.fillRect(-13, -4, 11, 7);
-        ctx.fillRect(2, -4, 11, 7);
-        ctx.fillRect(-2, -2, 4, 2);
-        ctx.beginPath();
-        ctx.moveTo(-6, 9); ctx.quadraticCurveTo(2, 11, 8, 7);
-        ctx.stroke();
-      } else {
-        // Laughing / happy big smile
-        ctx.beginPath();
-        ctx.arc(-7, 0, 3.2, 0, Math.PI * 2);
-        ctx.arc(7, 0, 3.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = em === 0 ? "#d93848" : "#141414";
-        ctx.beginPath();
-        if (em === 0) {
-          ctx.arc(0, 6, 8, 0.1 * Math.PI, 0.9 * Math.PI);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else {
-          ctx.arc(0, 6.5, 6.5, 0.15 * Math.PI, 0.85 * Math.PI);
-          ctx.stroke();
-        }
-      }
-
-      ctx.restore();
       ctx.restore();
     }
 
@@ -483,7 +357,12 @@
       const t = now * 0.001;
       const rect = stage.getBoundingClientRect();
       ctx.clearRect(0, 0, rect.width, rect.height);
-      chars.forEach((c) => drawCartoonCharacter(c, rect.width, rect.height, t));
+
+      if (spriteReady && bgCanvas.width > 0) {
+        ctx.drawImage(bgCanvas, 0, 0, rect.width, rect.height);
+      }
+
+      SUITS.forEach((suit, idx) => drawDancingCharacter(suit, idx, rect.width, rect.height, t));
       requestAnimationFrame(render);
     }
 
