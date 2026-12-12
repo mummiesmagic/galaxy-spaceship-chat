@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Planet Surface & Chatroom v30</title>
+  <title>Galaxy Spaceship — Planet Surface & Chatroom v31</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -273,7 +273,6 @@
       pointer-events: none;
     }
 
-    /* Rocket Door & Destination Buttons: ( O ), ( OO ), [ Earth ], [ Space ] */
     .surface-controls {
       position: absolute;
       top: 44px;
@@ -311,7 +310,6 @@
       box-shadow: 0 1px 0 #140c00;
     }
 
-    /* Bottom Chatroom Bar on Planet Surface */
     .chat-bar {
       position: absolute;
       left: 50%;
@@ -354,15 +352,15 @@
 <body>
   <div class="viewport">
     <div class="stage" id="stage">
-      <!-- SCENE 1: CREW SELECTION (EARTH HOMEPAGE) -->
+      <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
         <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-        <img src="layer1.png?v=30" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=31" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=30" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=31" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=30" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=31" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
         <button type="button" class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
@@ -373,7 +371,7 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=30" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=31" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
@@ -382,7 +380,7 @@
 
       <!-- SCENE 3: SPACE ARC & 7 PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=30" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=31" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" aria-label="Back to Launchpad">❮</button>
         <div class="top-pill" id="spaceHint">Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
@@ -390,7 +388,7 @@
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=30" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=31" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" aria-label="Back to Orbit">❮</button>
         <div class="top-pill" id="surfaceHint">Rocket Landing on Planet Surface...</div>
         <div class="surface-controls" id="surfaceControls"></div>
@@ -404,14 +402,6 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=30")) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("v", "30");
-      window.location.replace(url.toString());
-    }
-
-    // Optional: Paste your Firebase Realtime Database URL here (e.g. "https://your-project-default-rtdb.firebaseio.com")
-    // to sync live positions & chat bubbles between Mrinmoy's phone and Mahak's phone!
     const FIREBASE_DB_URL = "";
 
     const SUITS = [
@@ -436,7 +426,6 @@
       { id: "gold",    name: "Gold Planet",    file: "planet_gold.png",    surface: "surface_gold.png",    color: "#ffd43b" }
     ];
 
-    // Unique per-device player ID so Mrinmoy & Mahak each see their own rocket behind themselves only
     let playerId = "";
     try {
       playerId = localStorage.getItem("galaxy_player_id") || ("astro_" + Math.random().toString(36).slice(2, 9));
@@ -493,17 +482,17 @@
     pngLayers.rocket.img.onload = () => { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = () => { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=30";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=30";
-    pngLayers.rocket.img.src = "rocket_body.png?v=30";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=30";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=31";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=31";
+    pngLayers.rocket.img.src = "rocket_body.png?v=31";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=31";
 
     const planetSprites = {};
     PLANETS.forEach((p) => {
       const im = new Image();
       const entry = { img: im, loaded: false };
       im.onload = () => { entry.loaded = true; };
-      im.src = `${p.file}?v=30`;
+      im.src = `${p.file}?v=31`;
       planetSprites[p.id] = entry;
     });
 
@@ -578,14 +567,13 @@
       }))
     };
 
-    // Scene 4 State: Rocket descending from top-side with smoke & fire -> lands -> door click exits astronaut -> drag & chat
     const surfaceState = {
-      rocketStatus: "descending", // "descending" | "landed" | "flying_away" | "away" | "returning" | "departing_earth" | "departing_space"
-      descentProgress: 0,         // 0 -> 1 angled entry from top-left to landing spot
+      rocketStatus: "descending",
+      descentProgress: 0,
       rocketOffsetY: 0,
       astronautOutside: false,
       astronautExitAnim: 0,
-      astroNx: 0.52,
+      astroNx: 0.54,
       astroNy: 0.78,
       isDraggingAstro: false,
       doorMenuOpen: false,
@@ -594,7 +582,7 @@
       myMessageTimer: 0,
       smoke: [],
       flames: [],
-      remotePlayers: {}, // { id: { suitIndex, nx, ny, msg, updatedAt } }
+      remotePlayers: {},
       demoPartnerActive: false,
       demoPartnerMsg: "Hi! Main bhi pahunch gayi!"
     };
@@ -676,12 +664,11 @@
       }
 
       if (st.rocketStatus === "away") {
-        surfaceHint.textContent = `${planetName} — Rocket in Orbit (Tap ( OO ) to Call Back)`;
+        surfaceHint.textContent = `${planetName} — Tap ( OO ) to Call Rocket`;
         const recallBtn = document.createElement("button");
         recallBtn.type = "button";
         recallBtn.className = "s-btn";
         recallBtn.textContent = "( OO )";
-        recallBtn.title = "Call Rocket Back";
         recallBtn.onclick = () => {
           st.rocketStatus = "returning";
           st.rocketOffsetY = 460;
@@ -692,7 +679,7 @@
       }
 
       if (st.boardedChoiceOpen && !st.astronautOutside && st.rocketStatus === "landed") {
-        surfaceHint.textContent = `${SUITS[selectedIndex].name} Inside Rocket — Choose Destination:`;
+        surfaceHint.textContent = `${SUITS[selectedIndex].name} Inside — Choose Destination:`;
         const earthBtn = document.createElement("button");
         earthBtn.type = "button";
         earthBtn.className = "s-btn";
@@ -724,7 +711,6 @@
         sendAwayBtn.type = "button";
         sendAwayBtn.className = "s-btn";
         sendAwayBtn.textContent = "( O )";
-        sendAwayBtn.title = "Send Rocket Away";
         sendAwayBtn.onclick = () => {
           st.doorMenuOpen = false;
           st.rocketStatus = "flying_away";
@@ -769,7 +755,7 @@
 
     function resetSurfaceState() {
       const planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = `${planet.surface}?v=30`;
+      surfaceBgImg.src = `${planet.surface}?v=31`;
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
@@ -808,11 +794,13 @@
         syncRoomState();
       }
       activeScene = num;
-      if (hashTag && window.location.hash !== hashTag) {
-        window.location.hash = hashTag.replace("#", "");
-      } else if (!hashTag && window.location.hash) {
-        window.location.hash = "";
-      }
+      try {
+        if (hashTag && window.location.hash !== hashTag) {
+          window.location.hash = hashTag.replace("#", "");
+        } else if (!hashTag && window.location.hash) {
+          window.location.hash = "";
+        }
+      } catch (err) {}
       applySceneVisibility();
     }
 
@@ -939,7 +927,6 @@
       }
     });
 
-    // Scene 4 Pointer Events: Drag Astronaut OR Tap Rocket Door
     surfaceCanvas.addEventListener("pointerdown", (e) => {
       if (activeScene !== 4) return;
       const st = surfaceState;
@@ -947,7 +934,6 @@
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
 
-      // 1. Check if user grabbed their floating astronaut to drag anywhere on surface
       if (st.astronautOutside) {
         const distAstro = Math.hypot(nx - st.astroNx, ny - (st.astroNy - 0.06));
         if (distAstro < 0.09) {
@@ -956,13 +942,10 @@
         }
       }
 
-      // 2. Check if user clicked on the Rocket / Rocket Door when landed
       if (st.rocketStatus === "landed") {
-        // Rocket sits behind astronaut (around astroNx - 0.14 or default 0.38)
         const rCenterNx = st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40;
         if (Math.abs(nx - rCenterNx) <= 0.12 && ny >= 0.25 && ny <= 0.85) {
           if (!st.astronautOutside && !st.boardedChoiceOpen) {
-            // Rocket door clicked -> Astronaut exits rocket!
             st.astronautOutside = true;
             st.astronautExitAnim = 0.01;
             st.astroNx = rCenterNx + 0.14;
@@ -971,7 +954,6 @@
             syncRoomState();
             updateSurfaceControlsUI();
           } else if (st.astronautOutside) {
-            // Clicking rocket door toggles ( O ) Send Away / Enter Door menu
             st.doorMenuOpen = !st.doorMenuOpen;
             updateSurfaceControlsUI();
           }
@@ -1172,7 +1154,6 @@
       ctx.translate(x, y + hoverY);
       ctx.scale(scale, scale);
 
-      // Soft ground shadow underneath floating astronaut
       ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
       ctx.beginPath();
       ctx.ellipse(0, 6 - hoverY * 0.6, 18, 5.5, 0, 0, Math.PI * 2);
@@ -1268,7 +1249,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Bubble pointer triangle
       ctx.beginPath();
       ctx.moveTo(x - 6, by + boxH);
       ctx.lineTo(x + 6, by + boxH);
@@ -1610,7 +1590,7 @@
 
       if (sp.targetPlanetIndex !== null) {
         if (sp.flyProgress < 1) {
-          sp.flyProgress = Math.min(1, sp.flyProgress + dt * 1.2);
+          sp.flyProgress = Math.min(1, sp.flyProgress + dt * 1.35);
           const ease = 1 - Math.pow(1 - sp.flyProgress, 2);
           rx = idleRx + (targetX - idleRx) * ease;
           ry = idleRy + (targetY - idleRy) * ease;
@@ -1619,7 +1599,7 @@
           boostFactor = 1.35;
           rocketScale = 1 - sp.flyProgress * 0.25;
         } else {
-          sp.zoomProgress = Math.min(1, sp.zoomProgress + dt * 1.05);
+          sp.zoomProgress = Math.min(1, sp.zoomProgress + dt * 1.25);
           rx = targetX;
           ry = targetY;
           const angleToTarget = Math.atan2(targetY - idleRy, targetX - idleRx);
@@ -1628,8 +1608,7 @@
           rocketScale = Math.max(0.05, 0.75 * (1 - sp.zoomProgress));
           rocketAlpha = Math.max(0, 1 - sp.zoomProgress * 1.15);
 
-          if (sp.zoomProgress >= 1) {
-            // Rocket entered planet -> transition into Scene 4 (Planet Surface)!
+          if (sp.zoomProgress >= 0.85) {
             openScene(4, "#surface");
             return;
           }
@@ -1656,7 +1635,6 @@
       }
     }
 
-    // Scene 4: Planet Surface Landing (angled entry with smoke & fire) -> Astronaut Exit -> Drag & Chat
     function renderScene4(w, h, dt, t) {
       const st = surfaceState;
 
@@ -1668,7 +1646,6 @@
         }
       }
 
-      // Rocket vertical/angled motion state machine
       if (st.rocketStatus === "descending") {
         st.descentProgress = Math.min(1, st.descentProgress + dt * 0.62);
         const landingX = w * 0.40;
@@ -1728,7 +1705,6 @@
         st.astronautExitAnim = Math.min(1, st.astronautExitAnim + dt * 1.6);
       }
 
-      // 1. Render thruster flames behind rocket
       for (let i = st.flames.length - 1; i >= 0; i--) {
         const f = st.flames[i];
         f.x += f.vx * dt;
@@ -1748,7 +1724,6 @@
         pCtx.fill();
       }
 
-      // 2. Draw Your Personal Rocket Behind You ONLY (never 2 rockets at once)
       const landingY = h * 0.80;
       let rocketX = (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w;
       let rocketY = landingY - st.rocketOffsetY;
@@ -1758,7 +1733,7 @@
         const ease = 1 - Math.pow(1 - st.descentProgress, 2.2);
         rocketX = (w * 0.22) + (w * 0.40 - w * 0.22) * ease;
         rocketY = (-h * 0.12) + (landingY - (-h * 0.12)) * ease;
-        rocketTilt = (1 - ease) * 0.22; // angled descent settling upright
+        rocketTilt = (1 - ease) * 0.22;
       }
 
       if (st.rocketStatus !== "away" && pngLayers.rocket.loaded && pngLayers.rocket.img.naturalWidth > 0) {
@@ -1771,7 +1746,6 @@
         pCtx.restore();
       }
 
-      // 3. Render landing smoke clouds
       for (let i = st.smoke.length - 1; i >= 0; i--) {
         const sm = st.smoke[i];
         sm.x += sm.vx * dt;
@@ -1790,7 +1764,6 @@
 
       const astroScale = Math.min(w / 1280, h / 720) * 1.5;
 
-      // 4. Draw Other Astronauts in Same Planet Chatroom (e.g. Mahak) — WITHOUT their rocket on your screen
       Object.keys(st.remotePlayers).forEach((pid) => {
         const rp = st.remotePlayers[pid];
         const suitObj = SUITS[rp.suitIndex || 5] || SUITS[5];
@@ -1803,14 +1776,13 @@
       });
 
       if (st.demoPartnerActive && Object.keys(st.remotePlayers).length === 0) {
-        const partnerSuit = SUITS[5]; // Pink Suit preview for Mahak
+        const partnerSuit = SUITS[5];
         const px = w * 0.72;
         const py = h * 0.78;
         drawAstronautCharacter(pCtx, partnerSuit, px, py, astroScale, t + 1.2, false, true);
         drawChatBubble(pCtx, st.demoPartnerMsg, px, py - 72 * astroScale, true);
       }
 
-      // 5. Draw Your Floating Draggable Astronaut + Chat Bubble Above Head
       if (st.astronautOutside) {
         const targetAx = st.astroNx * w;
         const targetAy = st.astroNy * h;
