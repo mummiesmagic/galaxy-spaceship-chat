@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Launchpad v23</title>
+  <title>Galaxy Spaceship — Launchpad v24</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -37,7 +37,7 @@
     #scene1 {
       position: absolute;
       inset: 0;
-      z-index: 5;
+      z-index: 10;
     }
     .layer-1 {
       position: absolute;
@@ -90,11 +90,6 @@
       0%, 100% { transform: translate(-50%, 0px); }
       50% { transform: translate(-50%, -8px); }
     }
-    .crew-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-    }
     #danceCanvas {
       position: absolute;
       inset: 0;
@@ -109,7 +104,7 @@
       left: 50%;
       bottom: 4.5%;
       transform: translateX(-50%);
-      z-index: 30;
+      z-index: 99;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -147,7 +142,7 @@
       top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 10;
+      z-index: 20;
       background: rgba(8, 16, 40, 0.85);
       color: #ffe652;
       border: 1.5px solid rgba(255, 230, 82, 0.55);
@@ -164,7 +159,7 @@
       display: none;
       position: absolute;
       inset: 0;
-      z-index: 50;
+      z-index: 100;
       background: #071436;
     }
     .launch-sky-img {
@@ -189,7 +184,7 @@
       position: absolute;
       top: 12px;
       left: 14px;
-      z-index: 60;
+      z-index: 120;
       width: clamp(34px, 4.2vw, 46px);
       height: clamp(34px, 4.2vw, 46px);
       border-radius: 50%;
@@ -209,7 +204,7 @@
       top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 60;
+      z-index: 120;
       background: rgba(7, 17, 43, 0.9);
       color: #ffe652;
       border: 1.5px solid rgba(255, 230, 82, 0.75);
@@ -228,25 +223,23 @@
       <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
         <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-        <img src="layer1.png?v=23" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=24" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=23" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=24" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=23" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=24" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
-        <div class="crew-stage" id="crewStage">
-          <canvas id="danceCanvas"></canvas>
-          <button type="button" class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
-            <span>Start Journey</span>
-            <span class="play-tri"></span>
-          </button>
-        </div>
+        <canvas id="danceCanvas"></canvas>
+        <button type="button" class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
+          <span>Start Journey</span>
+          <span class="play-tri"></span>
+        </button>
       </div>
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=23" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=24" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="back-btn" id="backToCrewBtn" aria-label="Back">❮</button>
         <div class="launch-hint" id="launchHint">Tap the Rocket to Board & Launch!</div>
         <canvas id="launchCanvas"></canvas>
@@ -255,9 +248,9 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=23")) {
+    if (!window.location.search.includes("v=24")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "23");
+      url.searchParams.set("v", "24");
       window.location.replace(url.toString());
     }
 
@@ -299,9 +292,9 @@
     pngLayers.pad.img.onload = () => { pngLayers.pad.loaded = true; };
     pngLayers.rocket.img.onload = () => { pngLayers.rocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=23";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=23";
-    pngLayers.rocket.img.src = "rocket_body.png?v=23";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=24";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=24";
+    pngLayers.rocket.img.src = "rocket_body.png?v=24";
 
     function resizeAll() {
       const rect = stage.getBoundingClientRect();
@@ -417,29 +410,58 @@
       } catch (e) {}
     }
 
-    function openLaunchpad() {
+    function applySceneVisibility() {
+      if (activeScene === 2) {
+        scene1.style.setProperty("display", "none", "important");
+        scene2.style.setProperty("display", "block", "important");
+        resetLaunchState();
+        resizeAll();
+      } else {
+        scene2.style.setProperty("display", "none", "important");
+        scene1.style.setProperty("display", "block", "important");
+        resizeAll();
+      }
+    }
+
+    function openLaunchpad(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       const chosen = SUITS[selectedIndex];
       try {
         localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: chosen.name }));
-      } catch (e) {}
+      } catch (err) {}
 
       activeScene = 2;
-      resetLaunchState();
-      scene1.style.display = "none";
-      scene2.style.display = "block";
-      resizeAll();
+      if (window.location.hash !== "#launchpad") {
+        window.location.hash = "launchpad";
+      }
+      applySceneVisibility();
     }
 
-    function closeLaunchpad() {
+    function closeLaunchpad(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (err) {}
       activeScene = 1;
-      scene2.style.display = "none";
-      scene1.style.display = "block";
-      resizeAll();
+      if (window.location.hash === "#launchpad") {
+        window.location.hash = "";
+      }
+      applySceneVisibility();
     }
 
+    window.addEventListener("hashchange", () => {
+      activeScene = window.location.hash === "#launchpad" ? 2 : 1;
+      applySceneVisibility();
+    });
+
     startBtn.addEventListener("click", openLaunchpad);
+    startBtn.addEventListener("touchstart", openLaunchpad, { passive: false });
     backBtn.addEventListener("click", closeLaunchpad);
+    backBtn.addEventListener("touchstart", closeLaunchpad, { passive: false });
 
     launchCanvas.addEventListener("pointerdown", (e) => {
       if (activeScene !== 2 || launchState.phase !== "idle") return;
@@ -665,7 +687,6 @@
     function renderScene2(w, h, dt, t) {
       const st = launchState;
 
-      // Always paint a clean visible base sky so scene2 is never blank
       const bgGrad = lCtx.createLinearGradient(0, 0, 0, h);
       bgGrad.addColorStop(0, "#050d26");
       bgGrad.addColorStop(0.55, "#102a6b");
@@ -738,7 +759,6 @@
       const camY = Math.cos(st.orbitAngle) * h * 0.012;
       const earthDropY = Math.min(h * 0.55, st.rocketY * 0.42);
 
-      // 1. earth_dome.png layer
       if (pngLayers.earthDome.loaded && pngLayers.earthDome.img.naturalWidth > 0) {
         const domeW = w * 1.12;
         const domeH = h * 0.86;
@@ -746,7 +766,6 @@
         const domeY = h * 0.24 + camY + earthDropY;
         lCtx.drawImage(pngLayers.earthDome.img, domeX, domeY, domeW, domeH);
       } else {
-        // Fallback green dome if PNG still loading
         lCtx.fillStyle = "#48b038";
         lCtx.beginPath();
         lCtx.ellipse(w * 0.5 + camX, h * 1.15 + earthDropY, w * 0.85, h * 0.62, 0, 0, Math.PI * 2);
@@ -756,7 +775,6 @@
       const padCenterX = w * 0.5 + camX * 1.15;
       const padCenterY = h * 0.67 + camY * 1.15 + earthDropY;
 
-      // 2. launchpad_pad.png layer
       if (pngLayers.pad.loaded && pngLayers.pad.img.naturalWidth > 0) {
         const padW = w * 0.34;
         const padH = padW * (pngLayers.pad.img.naturalHeight / Math.max(1, pngLayers.pad.img.naturalWidth));
@@ -769,7 +787,6 @@
         lCtx.restore();
       }
 
-      // 3. Flames
       for (let i = st.flames.length - 1; i >= 0; i--) {
         const f = st.flames[i];
         f.x += f.vx * dt;
@@ -789,7 +806,6 @@
         lCtx.fill();
       }
 
-      // 4. rocket_body.png layer
       const shakeX =
         st.phase === "countdown" && st.countdownVal <= 3
           ? (Math.random() - 0.5) * 7
@@ -809,7 +825,6 @@
         lCtx.restore();
       }
 
-      // Boarding Astronaut
       if (st.astronautProgress < 1 && st.phase !== "liftoff" && st.phase !== "space") {
         const scale = Math.min(w / 1280, h / 720) * 1.1;
         const startX = padCenterX + w * 0.055;
@@ -822,7 +837,6 @@
         drawMiniCrewBoarder(lCtx, SUITS[selectedIndex], ax, ay, scale * (1 - p * 0.35), t, st.phase === "boarding");
       }
 
-      // 5. Smoke
       for (let i = st.smoke.length - 1; i >= 0; i--) {
         const sm = st.smoke[i];
         sm.x += sm.vx * dt;
@@ -839,7 +853,6 @@
         lCtx.fill();
       }
 
-      // 6. Countdown Numbers
       if (st.phase === "countdown" || (st.phase === "liftoff" && st.phaseTimer < 0.9)) {
         const label = st.phase === "liftoff" ? "GO!" : String(st.countdownVal);
         const pulse = 1 + 0.18 * Math.sin((st.phaseTimer % 1) * Math.PI);
@@ -878,6 +891,10 @@
       requestAnimationFrame(mainLoop);
     }
 
+    if (window.location.hash === "#launchpad") {
+      activeScene = 2;
+      applySceneVisibility();
+    }
     updateStatus();
     requestAnimationFrame(mainLoop);
   </script>
