@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — v36</title>
+  <title>Galaxy Spaceship — v37</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -100,77 +100,90 @@
       cursor: pointer;
     }
 
+    /* Single-line side-by-side bottom buttons: Left = Start Journey, Right = Login with Gmail */
     .home-bottom-actions {
       position: absolute;
       left: 50%;
-      bottom: 4%;
+      bottom: 3.5%;
       transform: translateX(-50%);
       z-index: 99;
       display: flex;
-      gap: 10px;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: clamp(8px, 1.4vw, 16px);
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
+      width: max-content;
+      max-width: 94%;
     }
     .start-btn-zone {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 24px;
+      gap: 6px;
+      padding: clamp(5px, 0.85vw, 10px) clamp(14px, 2.2vw, 26px);
       border-radius: 999px;
       cursor: pointer;
       touch-action: manipulation;
       background: linear-gradient(180deg, #ffef5a 0%, #ffcc00 55%, #f59e00 100%);
-      border: 3px solid #140c00;
-      box-shadow: 0 4px 0 #140c00, 0 8px 18px rgba(0, 0, 0, 0.55);
+      border: 2.5px solid #140c00;
+      box-shadow: 0 3px 0 #140c00, 0 6px 14px rgba(0, 0, 0, 0.55);
       color: #120a00;
-      font-size: clamp(12px, 1.6vw, 19px);
+      font-size: clamp(11px, 1.35vw, 16px);
       font-weight: 900;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .gmail-btn-zone {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 18px;
+      gap: 5px;
+      padding: clamp(5px, 0.85vw, 10px) clamp(12px, 2vw, 22px);
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
       background: linear-gradient(180deg, #ffffff 0%, #e7f5ff 100%);
-      border: 3px solid #140c00;
-      box-shadow: 0 4px 0 #140c00, 0 8px 18px rgba(0, 0, 0, 0.55);
+      border: 2.5px solid #140c00;
+      box-shadow: 0 3px 0 #140c00, 0 6px 14px rgba(0, 0, 0, 0.55);
       color: #0b2459;
-      font-size: clamp(11px, 1.45vw, 17px);
+      font-size: clamp(10.5px, 1.3vw, 15px);
       font-weight: 900;
       white-space: nowrap;
+      max-width: 44vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .start-btn-zone:active, .gmail-btn-zone:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #140c00;
     }
     .profile-top-btn {
       position: absolute;
-      top: 8px;
-      right: 12px;
+      top: 7px;
+      right: 10px;
       z-index: 99;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 2px solid #ffe652;
       background: rgba(11, 36, 89, 0.92);
       color: #ffe652;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
     .hud-pill {
       position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 7px;
+      left: 10px;
       z-index: 20;
       background: rgba(8, 16, 40, 0.85);
       color: #ffe652;
       border: 1.5px solid rgba(255, 230, 82, 0.55);
-      padding: 3px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       white-space: nowrap;
       pointer-events: none;
@@ -531,14 +544,14 @@
     <div class="stage" id="stage">
       <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
-        <div class="hud-pill" id="statusPill">v36 • Selected: Red Suit (1/9)</div>
+        <div class="hud-pill" id="statusPill">v37 • Red Suit (1/9)</div>
         <button type="button" class="profile-top-btn" onclick="openProfileModal()">👤 Profile & Friends</button>
-        <img src="layer1.png?v=36" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=37" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=36" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=37" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=36" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=37" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
         <div class="home-bottom-actions">
@@ -555,7 +568,7 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=36" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=37" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" onclick="window.goScene(1)" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" onclick="window.goScene(3)" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
@@ -564,17 +577,17 @@
 
       <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=36" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=37" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" onclick="window.goScene(2)" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">v36 • Tap Any Planet to Fly & Zoom Inside!</div>
+        <div class="top-pill" id="spaceHint">v37 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=36" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=37" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" onclick="window.goScene(3)" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">v36 • Rocket Landing on Planet Surface...</div>
+        <div class="top-pill" id="surfaceHint">v37 • Rocket Landing on Planet Surface...</div>
         <div class="surface-controls" id="surfaceControls"></div>
         <canvas id="surfaceCanvas"></canvas>
         <form class="chat-bar" id="chatForm" autocomplete="off">
@@ -593,11 +606,10 @@
         <button type="button" class="s-btn" onclick="closeProfileModal()">✕ Close</button>
       </div>
 
-      <!-- 5 Selected Profile Layouts -->
       <div class="theme-strip" id="themeStrip"></div>
 
       <div class="profile-frame-box">
-        <img id="profileThemeBg" src="profile_easter.png?v=36" alt="Profile Layout" class="profile-bg-preview" />
+        <img id="profileThemeBg" src="profile_easter.png?v=37" alt="Profile Layout" class="profile-bg-preview" />
         <div class="profile-content">
           <div class="avatar-pick-box" onclick="document.getElementById('galleryFileInput').click()">
             <img id="profileAvatarImg" style="display:none;" alt="Avatar" />
@@ -651,7 +663,6 @@
         </div>
       </div>
 
-      <!-- Username Search, Relation Tag (Husband/Wife/Brother/Sister/Mom/Dad/Friend) & Exclusive Engagement Lock -->
       <div class="section-box">
         <div class="p-label">Add Astronaut by Username & Select Relation :</div>
         <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
@@ -741,7 +752,6 @@
       localStorage.setItem("galaxy_player_id", playerId);
     } catch (e) {}
 
-    // friends entry format: { username: "Mahak", relation: "Wife", lockedByMe: true }
     var userAccount = {
       gmail: "",
       themeId: "easter",
@@ -773,7 +783,6 @@
       }
     } catch (e) {}
 
-    // Shared registry map { lowerUsername: { ownerId, relation, status } } so no other user can claim Wife/Husband/Engaged on a taken username until broken
     var claimedRelationsRegistry = {};
     try {
       var savedReg = localStorage.getItem("galaxy_claimed_relations");
@@ -847,7 +856,7 @@
       for (var tIdx = 0; tIdx < PROFILE_THEMES.length; tIdx++) {
         if (PROFILE_THEMES[tIdx].id === userAccount.themeId) curTheme = PROFILE_THEMES[tIdx];
       }
-      document.getElementById("profileThemeBg").src = curTheme.file + "?v=36";
+      document.getElementById("profileThemeBg").src = curTheme.file + "?v=37";
 
       var avImg = document.getElementById("profileAvatarImg");
       var avPh = document.getElementById("profileAvatarPlaceholder");
@@ -979,7 +988,6 @@
       var nextStatus = document.getElementById("pfEngageStatus").value;
       userAccount.engageStatus = nextStatus;
       if (nextStatus === "None") {
-        // Breaking engagement / marriage clears lock on partner relation
         for (var i = 0; i < userAccount.friends.length; i++) {
           var fr = userAccount.friends[i];
           if (fr.relation === "Wife" || fr.relation === "Husband") {
@@ -1031,13 +1039,11 @@
       var regKey = uname.toLowerCase();
       var isExclusiveRel = (rel === "Wife" || rel === "Husband");
 
-      // Check if another user already locked this username as Wife/Husband/Engaged
       if (isExclusiveRel && claimedRelationsRegistry[regKey] && claimedRelationsRegistry[regKey].ownerId !== playerId) {
         notice.textContent = "Locked: @" + uname + " is already claimed as " + claimedRelationsRegistry[regKey].relation + " (" + claimedRelationsRegistry[regKey].status + ")!";
         return;
       }
 
-      // Remove existing entry for same username before updating relation
       userAccount.friends = userAccount.friends.filter(function (x) {
         var xName = typeof x === "string" ? x : x.username;
         return xName.toLowerCase() !== regKey;
@@ -1112,10 +1118,10 @@
     pngLayers.rocket.img.onload = function () { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = function () { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=36";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=36";
-    pngLayers.rocket.img.src = "rocket_body.png?v=36";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=36";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=37";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=37";
+    pngLayers.rocket.img.src = "rocket_body.png?v=37";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=37";
 
     var planetSprites = {};
     for (var pi = 0; pi < PLANETS.length; pi++) {
@@ -1123,7 +1129,7 @@
         var im = new Image();
         var entry = { img: im, loaded: false };
         im.onload = function () { entry.loaded = true; };
-        im.src = pl.file + "?v=36";
+        im.src = pl.file + "?v=37";
         planetSprites[pl.id] = entry;
       })(PLANETS[pi]);
     }
@@ -1145,7 +1151,7 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = "v36 • Selected: " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
+      statusPill.textContent = "v37 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
     }
 
     danceCanvas.addEventListener("pointerdown", function (e) {
@@ -1242,7 +1248,7 @@
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "v36 • Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v37 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -1392,7 +1398,7 @@
 
     function resetSurfaceState() {
       var planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = planet.surface + "?v=36";
+      surfaceBgImg.src = planet.surface + "?v=37";
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
