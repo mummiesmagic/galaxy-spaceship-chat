@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Planet Surface & Chatroom v31</title>
+  <title>Galaxy Spaceship — Planet Surface & Chatroom v32</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -354,13 +354,13 @@
     <div class="stage" id="stage">
       <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
-        <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-        <img src="layer1.png?v=31" alt="Space Background" class="layer-1" />
+        <div class="hud-pill" id="statusPill">v32 • Selected: Red Suit (1/9)</div>
+        <img src="layer1.png?v=32" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=31" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=32" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=31" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=32" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
         <button type="button" class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
@@ -371,26 +371,26 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=31" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=32" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
         <canvas id="launchCanvas"></canvas>
       </div>
 
-      <!-- SCENE 3: SPACE ARC & 7 PLANETS -->
+      <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=31" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=32" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">Tap Any Planet to Fly & Zoom Inside!</div>
+        <div class="top-pill" id="spaceHint">v32 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=31" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=32" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">Rocket Landing on Planet Surface...</div>
+        <div class="top-pill" id="surfaceHint">v32 • Rocket Landing on Planet Surface...</div>
         <div class="surface-controls" id="surfaceControls"></div>
         <canvas id="surfaceCanvas"></canvas>
         <form class="chat-bar" id="chatForm" autocomplete="off">
@@ -437,6 +437,7 @@
     let selectedIndex = 0;
     let activeScene = 1;
     let currentPlanetIndex = 0;
+    let scene4Transitioned = false;
 
     const stage = document.getElementById("stage");
     const scene1 = document.getElementById("scene1");
@@ -482,17 +483,17 @@
     pngLayers.rocket.img.onload = () => { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = () => { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=31";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=31";
-    pngLayers.rocket.img.src = "rocket_body.png?v=31";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=31";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=32";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=32";
+    pngLayers.rocket.img.src = "rocket_body.png?v=32";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=32";
 
     const planetSprites = {};
     PLANETS.forEach((p) => {
       const im = new Image();
       const entry = { img: im, loaded: false };
       im.onload = () => { entry.loaded = true; };
-      im.src = `${p.file}?v=31`;
+      im.src = `${p.file}?v=32`;
       planetSprites[p.id] = entry;
     });
 
@@ -514,7 +515,7 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = `Selected: ${SUITS[selectedIndex].name} (${selectedIndex + 1}/9)`;
+      statusPill.textContent = `v32 • Selected: ${SUITS[selectedIndex].name} (${selectedIndex + 1}/9)`;
     }
 
     danceCanvas.addEventListener("pointerdown", (e) => {
@@ -601,11 +602,12 @@
     }
 
     function resetSpaceState() {
+      scene4Transitioned = false;
       spaceState.arcPhase = 0;
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v32 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -755,7 +757,7 @@
 
     function resetSurfaceState() {
       const planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = `${planet.surface}?v=31`;
+      surfaceBgImg.src = `${planet.surface}?v=32`;
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
@@ -794,23 +796,8 @@
         syncRoomState();
       }
       activeScene = num;
-      try {
-        if (hashTag && window.location.hash !== hashTag) {
-          window.location.hash = hashTag.replace("#", "");
-        } else if (!hashTag && window.location.hash) {
-          window.location.hash = "";
-        }
-      } catch (err) {}
       applySceneVisibility();
     }
-
-    window.addEventListener("hashchange", () => {
-      if (window.location.hash === "#surface") activeScene = 4;
-      else if (window.location.hash === "#space") activeScene = 3;
-      else if (window.location.hash === "#launchpad") activeScene = 2;
-      else activeScene = 1;
-      applySceneVisibility();
-    });
 
     startBtn.addEventListener("click", (e) => {
       const chosen = SUITS[selectedIndex];
@@ -1510,6 +1497,7 @@
     }
 
     function renderScene3(w, h, dt, t) {
+      if (scene4Transitioned) return;
       const sp = spaceState;
       const speed = sp.targetPlanetIndex === null ? 0.065 : 0.008;
       sp.arcPhase = (sp.arcPhase + dt * speed) % 1;
@@ -1599,7 +1587,7 @@
           boostFactor = 1.35;
           rocketScale = 1 - sp.flyProgress * 0.25;
         } else {
-          sp.zoomProgress = Math.min(1, sp.zoomProgress + dt * 1.25);
+          sp.zoomProgress = Math.min(1, sp.zoomProgress + dt * 1.35);
           rx = targetX;
           ry = targetY;
           const angleToTarget = Math.atan2(targetY - idleRy, targetX - idleRx);
@@ -1608,7 +1596,8 @@
           rocketScale = Math.max(0.05, 0.75 * (1 - sp.zoomProgress));
           rocketAlpha = Math.max(0, 1 - sp.zoomProgress * 1.15);
 
-          if (sp.zoomProgress >= 0.85) {
+          if (sp.zoomProgress >= 0.75 && !scene4Transitioned) {
+            scene4Transitioned = true;
             openScene(4, "#surface");
             return;
           }
@@ -1627,206 +1616,4 @@
 
         if (pngLayers.spaceRocket.loaded && pngLayers.spaceRocket.img.naturalWidth > 0) {
           sCtx.drawImage(pngLayers.spaceRocket.img, -rSize * 0.5, -rSize * 0.5, rSize, rSize);
-        } else if (pngLayers.rocket.loaded) {
-          sCtx.drawImage(pngLayers.rocket.img, -rSize * 0.4, -rSize * 0.5, rSize * 0.8, rSize);
         }
-
-        sCtx.restore();
-      }
-    }
-
-    function renderScene4(w, h, dt, t) {
-      const st = surfaceState;
-
-      if (st.myMessageTimer > 0) {
-        st.myMessageTimer -= dt;
-        if (st.myMessageTimer <= 0) {
-          st.myMessage = "";
-          syncRoomState();
-        }
-      }
-
-      if (st.rocketStatus === "descending") {
-        st.descentProgress = Math.min(1, st.descentProgress + dt * 0.62);
-        const landingX = w * 0.40;
-        const landingY = h * 0.80;
-        const startX = w * 0.22;
-        const startY = -h * 0.12;
-        const ease = 1 - Math.pow(1 - st.descentProgress, 2.2);
-        const curX = startX + (landingX - startX) * ease;
-        const curY = startY + (landingY - startY) * ease;
-
-        spawnFlameTo(st.flames, curX, curY + 6, 1.25);
-        if (st.descentProgress > 0.55) {
-          spawnSmokeTo(st.smoke, curX, landingY, (st.descentProgress - 0.55) * 2.4);
-        }
-
-        if (st.descentProgress >= 1) {
-          st.rocketStatus = "landed";
-          updateSurfaceControlsUI();
-        }
-      } else if (st.rocketStatus === "flying_away") {
-        st.rocketOffsetY += h * 0.58 * dt;
-        spawnFlameTo(st.flames, (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w, h * 0.80 - st.rocketOffsetY + 6, 1.3);
-        if (st.rocketOffsetY > h * 0.98) {
-          st.rocketStatus = "away";
-          updateSurfaceControlsUI();
-        }
-      } else if (st.rocketStatus === "returning") {
-        st.rocketOffsetY -= h * 0.52 * dt;
-        const rxNow = (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w;
-        const ryNow = h * 0.80 - st.rocketOffsetY;
-        spawnFlameTo(st.flames, rxNow, ryNow + 6, 1.2);
-        if (st.rocketOffsetY < h * 0.25) {
-          spawnSmokeTo(st.smoke, rxNow, h * 0.80, 1.0);
-        }
-        if (st.rocketOffsetY <= 0) {
-          st.rocketOffsetY = 0;
-          st.rocketStatus = "landed";
-          updateSurfaceControlsUI();
-        }
-      } else if (st.rocketStatus === "departing_earth") {
-        st.rocketOffsetY += h * 0.65 * dt;
-        spawnFlameTo(st.flames, w * 0.40, h * 0.80 - st.rocketOffsetY + 6, 1.4);
-        if (st.rocketOffsetY > h * 0.98) {
-          openScene(1, "");
-          return;
-        }
-      } else if (st.rocketStatus === "departing_space") {
-        st.rocketOffsetY += h * 0.65 * dt;
-        spawnFlameTo(st.flames, w * 0.40, h * 0.80 - st.rocketOffsetY + 6, 1.4);
-        if (st.rocketOffsetY > h * 0.98) {
-          openScene(3, "#space");
-          return;
-        }
-      }
-
-      if (st.astronautOutside && st.astronautExitAnim < 1) {
-        st.astronautExitAnim = Math.min(1, st.astronautExitAnim + dt * 1.6);
-      }
-
-      for (let i = st.flames.length - 1; i >= 0; i--) {
-        const f = st.flames[i];
-        f.x += f.vx * dt;
-        f.y += f.vy * dt;
-        f.life -= dt * 3.0;
-        if (f.life <= 0) {
-          st.flames.splice(i, 1);
-          continue;
-        }
-        const fGrad = pCtx.createRadialGradient(f.x, f.y, 1, f.x, f.y, f.r);
-        fGrad.addColorStop(0, `rgba(255, 255, 210, ${f.life})`);
-        fGrad.addColorStop(0.45, `rgba(255, 165, 0, ${f.life * 0.9})`);
-        fGrad.addColorStop(1, "rgba(230, 35, 0, 0)");
-        pCtx.fillStyle = fGrad;
-        pCtx.beginPath();
-        pCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        pCtx.fill();
-      }
-
-      const landingY = h * 0.80;
-      let rocketX = (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w;
-      let rocketY = landingY - st.rocketOffsetY;
-      let rocketTilt = 0;
-
-      if (st.rocketStatus === "descending") {
-        const ease = 1 - Math.pow(1 - st.descentProgress, 2.2);
-        rocketX = (w * 0.22) + (w * 0.40 - w * 0.22) * ease;
-        rocketY = (-h * 0.12) + (landingY - (-h * 0.12)) * ease;
-        rocketTilt = (1 - ease) * 0.22;
-      }
-
-      if (st.rocketStatus !== "away" && pngLayers.rocket.loaded && pngLayers.rocket.img.naturalWidth > 0) {
-        const rH = h * 0.50;
-        const rW = rH * (pngLayers.rocket.img.naturalWidth / Math.max(1, pngLayers.rocket.img.naturalHeight));
-        pCtx.save();
-        pCtx.translate(rocketX, rocketY);
-        pCtx.rotate(rocketTilt);
-        pCtx.drawImage(pngLayers.rocket.img, -rW * 0.5, -rH * 0.88, rW, rH);
-        pCtx.restore();
-      }
-
-      for (let i = st.smoke.length - 1; i >= 0; i--) {
-        const sm = st.smoke[i];
-        sm.x += sm.vx * dt;
-        sm.y += sm.vy * dt;
-        sm.r += 22 * dt;
-        sm.life -= dt * 0.78;
-        if (sm.life <= 0) {
-          st.smoke.splice(i, 1);
-          continue;
-        }
-        pCtx.fillStyle = `rgba(242, 246, 255, ${(sm.life * sm.alpha).toFixed(2)})`;
-        pCtx.beginPath();
-        pCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
-        pCtx.fill();
-      }
-
-      const astroScale = Math.min(w / 1280, h / 720) * 1.5;
-
-      Object.keys(st.remotePlayers).forEach((pid) => {
-        const rp = st.remotePlayers[pid];
-        const suitObj = SUITS[rp.suitIndex || 5] || SUITS[5];
-        const rx = (rp.nx || 0.68) * w;
-        const ry = (rp.ny || 0.78) * h;
-        drawAstronautCharacter(pCtx, suitObj, rx, ry, astroScale, t, false, true);
-        if (rp.msg) {
-          drawChatBubble(pCtx, rp.msg, rx, ry - 72 * astroScale, true);
-        }
-      });
-
-      if (st.demoPartnerActive && Object.keys(st.remotePlayers).length === 0) {
-        const partnerSuit = SUITS[5];
-        const px = w * 0.72;
-        const py = h * 0.78;
-        drawAstronautCharacter(pCtx, partnerSuit, px, py, astroScale, t + 1.2, false, true);
-        drawChatBubble(pCtx, st.demoPartnerMsg, px, py - 72 * astroScale, true);
-      }
-
-      if (st.astronautOutside) {
-        const targetAx = st.astroNx * w;
-        const targetAy = st.astroNy * h;
-        const p = st.astronautExitAnim;
-        const ax = rocketX + (targetAx - rocketX) * p;
-        const ay = (landingY - h * 0.05) + (targetAy - (landingY - h * 0.05)) * p;
-
-        drawAstronautCharacter(pCtx, SUITS[selectedIndex], ax, ay, astroScale, t, p < 1, true);
-
-        if (st.myMessageTimer > 0 && st.myMessage) {
-          drawChatBubble(pCtx, st.myMessage, ax, ay - 72 * astroScale, false);
-        }
-      }
-    }
-
-    let prevTime = performance.now();
-    function mainLoop(now) {
-      const dt = Math.min(0.05, (now - prevTime) / 1000);
-      prevTime = now;
-      const t = now * 0.001;
-      const rect = stage.getBoundingClientRect();
-
-      if (activeScene === 1) {
-        dCtx.clearRect(0, 0, rect.width, rect.height);
-        SUITS.forEach((suit, idx) => drawDancingAstronaut(suit, idx, rect.width, rect.height, t));
-      } else if (activeScene === 2) {
-        lCtx.clearRect(0, 0, rect.width, rect.height);
-        renderScene2(rect.width, rect.height, dt, t);
-      } else if (activeScene === 3) {
-        sCtx.clearRect(0, 0, rect.width, rect.height);
-        renderScene3(rect.width, rect.height, dt, t);
-      } else {
-        pCtx.clearRect(0, 0, rect.width, rect.height);
-        renderScene4(rect.width, rect.height, dt, t);
-      }
-      requestAnimationFrame(mainLoop);
-    }
-
-    if (window.location.hash === "#surface") activeScene = 4;
-    else if (window.location.hash === "#space") activeScene = 3;
-    else if (window.location.hash === "#launchpad") activeScene = 2;
-    applySceneVisibility();
-    updateStatus();
-    requestAnimationFrame(mainLoop);
-  </script>
-</body>
-</html>
