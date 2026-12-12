@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Dance Crew v12</title>
+  <title>Galaxy Spaceship — Clean Crew v15</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -134,12 +134,12 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=12" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=15" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=12" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=15" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=12" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=15" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
@@ -149,22 +149,22 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=12")) {
+    if (!window.location.search.includes("v=15")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "12");
+      url.searchParams.set("v", "15");
       window.location.replace(url.toString());
     }
 
     const SUITS = [
-      { name: "Red Suit",    suit: "#e62429", shade: "#9e1116", visor: "#243b6b", cx: 0.148 },
-      { name: "Blue Suit",   suit: "#1668e3", shade: "#0c4299", visor: "#1f355e", cx: 0.237 },
-      { name: "Green Suit",  suit: "#24a83b", shade: "#146e23", visor: "#1e3b28", cx: 0.326 },
-      { name: "White Suit",  suit: "#f3f5fa", shade: "#b8c1d1", visor: "#243652", cx: 0.415 },
-      { name: "Purple Suit", suit: "#7d2ae8", shade: "#4e149c", visor: "#291d47", cx: 0.504 },
-      { name: "Pink Suit",   suit: "#f05ba8", shade: "#ad2b6e", visor: "#421d33", cx: 0.593 },
-      { name: "Yellow Suit", suit: "#f7c616", shade: "#b88d04", visor: "#3d3314", cx: 0.682 },
-      { name: "Orange Suit", suit: "#f26b1d", shade: "#a84107", visor: "#422212", cx: 0.771 },
-      { name: "Cyan Suit",   suit: "#1bc5e8", shade: "#0c829c", visor: "#153945", cx: 0.860 }
+      { name: "Red Suit",    suit: "#e62429", shade: "#9e1116", cx: 0.148 },
+      { name: "Blue Suit",   suit: "#1668e3", shade: "#0c4299", cx: 0.237 },
+      { name: "Green Suit",  suit: "#24a83b", shade: "#146e23", cx: 0.326 },
+      { name: "White Suit",  suit: "#f3f5fa", shade: "#b8c1d1", cx: 0.415 },
+      { name: "Purple Suit", suit: "#7d2ae8", shade: "#4e149c", cx: 0.504 },
+      { name: "Pink Suit",   suit: "#f05ba8", shade: "#ad2b6e", cx: 0.593 },
+      { name: "Yellow Suit", suit: "#f7c616", shade: "#b88d04", cx: 0.682 },
+      { name: "Orange Suit", suit: "#f26b1d", shade: "#a84107", cx: 0.771 },
+      { name: "Cyan Suit",   suit: "#1bc5e8", shade: "#0c829c", cx: 0.860 }
     ];
 
     let selectedIndex = 0;
@@ -176,7 +176,7 @@
 
     const layer4Img = new Image();
     layer4Img.crossOrigin = "anonymous";
-    layer4Img.src = "layer4.png?v=12";
+    layer4Img.src = "layer4.png?v=15";
 
     const cleanFloorCanvas = document.createElement("canvas");
     const cleanFloorCtx = cleanFloorCanvas.getContext("2d");
@@ -189,14 +189,14 @@
       cleanFloorCtx.clearRect(0, 0, w, h);
       cleanFloorCtx.drawImage(layer4Img, 0, 0, w, h);
 
-      // Erase all 9 static characters completely so no static avatar wallpaper remains behind animated dancers
+      // Erase all 9 static Mr. Bean characters completely from layer4 so nothing remains behind animated dancers
       cleanFloorCtx.save();
       cleanFloorCtx.globalCompositeOperation = "destination-out";
       SUITS.forEach((s) => {
         const px = s.cx * w;
-        const boxW = w * 0.088;
-        const topY = h * 0.505;
-        const botY = h * 0.818;
+        const boxW = w * 0.092;
+        const topY = h * 0.495;
+        const botY = h * 0.825;
         cleanFloorCtx.beginPath();
         cleanFloorCtx.roundRect(px - boxW * 0.5, topY, boxW, botY - topY, boxW * 0.45);
         cleanFloorCtx.fill();
@@ -230,7 +230,7 @@
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
 
-      if (ny >= 0.49 && ny <= 0.83) {
+      if (ny >= 0.48 && ny <= 0.84) {
         let closest = 0;
         let minDist = Infinity;
         SUITS.forEach((s, idx) => {
@@ -240,7 +240,7 @@
             closest = idx;
           }
         });
-        if (minDist < 0.055) {
+        if (minDist < 0.056) {
           selectedIndex = closest;
           updateStatus();
         }
@@ -253,156 +253,145 @@
       statusPill.textContent = `Launching with ${chosen.name}!`;
     });
 
-    function drawCartoonDancer(c, idx, w, h, t) {
+    function drawDancingAstronaut(c, idx, w, h, t) {
       const isSelected = idx === selectedIndex;
       const tempo = isSelected ? 10.5 : 6.8;
       const phase = idx * 0.78;
       const beat = Math.sin(t * tempo + phase);
       const sway = Math.cos(t * tempo * 0.5 + phase);
 
-      const scale = Math.min(w / 1280, h / 720);
+      const scale = Math.min(w / 1280, h / 720) * 1.15;
       const groundY = h * 0.808;
-      const hopY = -Math.abs(beat) * (isSelected ? 11 : 5.5) * scale;
-      const swayX = sway * (isSelected ? 6 : 3) * scale;
-      const bodyLean = sway * (isSelected ? 0.12 : 0.06);
+      const hopY = -Math.abs(beat) * (isSelected ? 10 : 5) * scale;
+      const swayX = sway * (isSelected ? 5 : 2.5) * scale;
+      const bodyTilt = sway * (isSelected ? 0.11 : 0.06);
 
       ctx.save();
       ctx.translate(c.cx * w + swayX, groundY + hopY);
       ctx.scale(scale, scale);
-      ctx.rotate(bodyLean);
-
-      // Soft ground contact shadow
-      ctx.fillStyle = "rgba(10, 14, 32, 0.35)";
-      ctx.beginPath();
-      ctx.ellipse(0, -hopY / scale + 2, 24, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.rotate(bodyTilt);
 
       // Left Leg
       ctx.save();
-      ctx.translate(-11, -34);
-      ctx.rotate(beat * (isSelected ? 0.45 : 0.25));
+      ctx.translate(-9, -28);
+      ctx.rotate(beat * (isSelected ? 0.42 : 0.24));
       ctx.fillStyle = c.shade;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(-7, 0, 14, 28, 6);
+      ctx.roundRect(-5.5, 0, 11, 22, 5);
       ctx.fill();
       ctx.stroke();
-      // Boot
       ctx.fillStyle = c.suit;
       ctx.beginPath();
-      ctx.roundRect(-9, 22, 18, 10, 5);
+      ctx.roundRect(-7, 17, 14, 8, 4);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
 
       // Right Leg
       ctx.save();
-      ctx.translate(11, -34);
-      ctx.rotate(-beat * (isSelected ? 0.45 : 0.25));
+      ctx.translate(9, -28);
+      ctx.rotate(-beat * (isSelected ? 0.42 : 0.24));
       ctx.fillStyle = c.shade;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(-7, 0, 14, 28, 6);
+      ctx.roundRect(-5.5, 0, 11, 22, 5);
       ctx.fill();
       ctx.stroke();
-      // Boot
       ctx.fillStyle = c.suit;
       ctx.beginPath();
-      ctx.roundRect(-9, 22, 18, 10, 5);
+      ctx.roundRect(-7, 17, 14, 8, 4);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
 
-      // Backpack
+      // Jetpack / Backpack
       ctx.fillStyle = c.shade;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(-24, -72, 12, 34, 5);
+      ctx.roundRect(-19, -58, 9, 26, 4);
       ctx.fill();
       ctx.stroke();
 
-      // Left Arm (dancing)
+      // Left Arm
       ctx.save();
-      ctx.translate(-19, -66);
-      ctx.rotate((isSelected ? -0.75 : -0.3) + beat * (isSelected ? 0.72 : 0.38));
+      ctx.translate(-15, -53);
+      ctx.rotate((isSelected ? -0.7 : -0.28) + beat * (isSelected ? 0.68 : 0.36));
       ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(-16, -5, 18, 11, 5.5);
+      ctx.roundRect(-13, -4, 14, 9, 4.5);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = c.shade;
       ctx.beginPath();
-      ctx.arc(-18, 0.5, 6.5, 0, Math.PI * 2);
+      ctx.arc(-14.5, 0.5, 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
 
-      // Right Arm (dancing)
+      // Right Arm
       ctx.save();
-      ctx.translate(19, -66);
-      ctx.rotate((isSelected ? 0.75 : 0.3) - beat * (isSelected ? 0.72 : 0.38));
+      ctx.translate(15, -53);
+      ctx.rotate((isSelected ? 0.7 : 0.28) - beat * (isSelected ? 0.68 : 0.36));
       ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(-2, -5, 18, 11, 5.5);
+      ctx.roundRect(-1, -4, 14, 9, 4.5);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = c.shade;
       ctx.beginPath();
-      ctx.arc(18, 0.5, 6.5, 0, Math.PI * 2);
+      ctx.arc(14.5, 0.5, 5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
 
-      // Torso Suit
+      // Torso
       ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.roundRect(-18, -74, 36, 42, 13);
+      ctx.roundRect(-14, -60, 28, 34, 10);
       ctx.fill();
       ctx.stroke();
 
-      // Head & Helmet (nods & tilts with dance beat)
+      // Head & Helmet
       ctx.save();
-      ctx.translate(0, -98);
-      ctx.rotate(beat * (isSelected ? 0.22 : 0.12));
-      ctx.translate(0, beat * (isSelected ? 3 : 1.5));
+      ctx.translate(0, -80);
+      ctx.rotate(beat * (isSelected ? 0.2 : 0.11));
+      ctx.translate(0, beat * (isSelected ? 2.5 : 1.2));
 
-      // Helmet shell
       ctx.fillStyle = c.suit;
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(0, 0, 23, 0, Math.PI * 2);
+      ctx.arc(0, 0, 18.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Face / Visor opening
       ctx.fillStyle = "#f7c7a3";
       ctx.beginPath();
-      ctx.ellipse(0, 1, 16.5, 14.5, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 1, 13, 11.5, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // Cartoon Eyes & Smile
-      ctx.fillStyle = "#141414";
+      ctx.fillStyle = "#121212";
       ctx.beginPath();
-      ctx.arc(-6, -1, 2.8, 0, Math.PI * 2);
-      ctx.arc(6, -1, 2.8, 0, Math.PI * 2);
+      ctx.arc(-4.8, -1, 2.2, 0, Math.PI * 2);
+      ctx.arc(4.8, -1, 2.2, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = "#141414";
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "#121212";
+      ctx.lineWidth = 1.9;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.arc(0, 5, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.arc(0, 4, 4.8, 0.15 * Math.PI, 0.85 * Math.PI);
       ctx.stroke();
 
       ctx.restore();
@@ -418,7 +407,7 @@
         ctx.drawImage(cleanFloorCanvas, 0, 0, rect.width, rect.height);
       }
 
-      SUITS.forEach((suit, idx) => drawCartoonDancer(suit, idx, rect.width, rect.height, t));
+      SUITS.forEach((suit, idx) => drawDancingAstronaut(suit, idx, rect.width, rect.height, t));
       requestAnimationFrame(render);
     }
 
