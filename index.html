@@ -96,7 +96,7 @@
       pointer-events: none;
     }
 
-    /* Clean touch area over each character without any ring or box */
+    /* Pure invisible touch zone — no border, no ring, no box shadow */
     .char-slot {
       position: absolute;
       bottom: 18.5%;
@@ -107,9 +107,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      background: transparent;
-      border: none;
-      outline: none;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      outline: none !important;
       transition: transform 0.2s ease;
     }
     .limb-anim {
