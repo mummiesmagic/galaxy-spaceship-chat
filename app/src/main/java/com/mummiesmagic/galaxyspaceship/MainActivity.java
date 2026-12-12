@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String TARGET_URL = "https://mummiesmagic.github.io/Galaxy-Spaceship/?v=43";
+    private static final String TARGET_URL = "https://mummiesmagic.github.io/galaxy-spaceship-chat/";
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
