@@ -17,6 +17,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Cache Gradle Packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-agp873-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-agp873-
+
       - name: Setup Android SDK & Accept Licenses
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
@@ -119,12 +129,11 @@ jobs:
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          rm -rf ~/.gradle/caches/
           if [ -f "./gradlew" ]; then
             chmod +x ./gradlew
-            ./gradlew assembleDebug --no-daemon --rerun-tasks
+            ./gradlew :app:assembleDebug --no-daemon
           else
-            gradle assembleDebug --no-daemon --rerun-tasks
+            gradle :app:assembleDebug --no-daemon
           fi
 
       - name: Upload APK
