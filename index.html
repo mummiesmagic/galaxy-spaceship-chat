@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Pure Dance v8</title>
+  <title>Galaxy Spaceship — Dance Crew v9</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -134,12 +134,12 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=8" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=9" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=8" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=9" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=8" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=9" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
@@ -149,9 +149,9 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=8")) {
+    if (!window.location.search.includes("v=9")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "8");
+      url.searchParams.set("v", "9");
       window.location.replace(url.toString());
     }
 
@@ -176,7 +176,7 @@
 
     const spriteImg = new Image();
     spriteImg.crossOrigin = "anonymous";
-    spriteImg.src = "layer4.png?v=8";
+    spriteImg.src = "layer4.png?v=9";
 
     const cleanBgCanvas = document.createElement("canvas");
     const cleanBgCtx = cleanBgCanvas.getContext("2d");
@@ -207,21 +207,21 @@
       cleanBgCtx.clearRect(0, 0, w, h);
       cleanBgCtx.drawImage(spriteImg, 0, 0, w, h);
 
-      // Replace each static character spot with smooth floor/surface gradient so no static avatar shows behind
+      // Wider patch over each character so no static avatar edges or shadows show behind dancing limbs
       SUITS.forEach((s) => {
         const px = s.cx * w;
-        const boxW = w * 0.088;
-        const topY = h * 0.505;
+        const boxW = w * 0.092;
+        const topY = h * 0.50;
         const midY = h * 0.725;
-        const botY = h * 0.818;
+        const botY = h * 0.822;
 
-        const topCol = sampleAvgColor(cleanBgCanvas, px, topY - h * 0.01, 4);
-        const midCol = sampleAvgColor(cleanBgCanvas, px - boxW * 0.55, midY, 4);
-        const botCol = sampleAvgColor(cleanBgCanvas, px - boxW * 0.55, botY + h * 0.008, 4);
+        const topCol = sampleAvgColor(cleanBgCanvas, px, topY - h * 0.012, 4);
+        const midCol = sampleAvgColor(cleanBgCanvas, px - boxW * 0.58, midY, 4);
+        const botCol = sampleAvgColor(cleanBgCanvas, px - boxW * 0.58, botY + h * 0.01, 4);
 
         const grad = cleanBgCtx.createLinearGradient(0, topY, 0, botY);
         grad.addColorStop(0, topCol);
-        grad.addColorStop(0.68, midCol);
+        grad.addColorStop(0.66, midCol);
         grad.addColorStop(1, botCol);
 
         cleanBgCtx.fillStyle = grad;
@@ -282,8 +282,8 @@
       if (!spriteReady) return;
 
       const isSelected = idx === selectedIndex;
-      const tempo = isSelected ? 10.5 : 6.4;
-      const phase = idx * 0.78;
+      const tempo = isSelected ? 11.0 : 7.2;
+      const phase = idx * 0.82;
       const beat = Math.sin(t * tempo + phase);
       const groove = Math.cos(t * tempo * 0.5 + phase);
 
@@ -301,9 +301,9 @@
       const dstX = suit.cx * w;
       const dstY = h * 0.814;
 
-      const hopY = -Math.abs(beat) * (isSelected ? 14 : 7) * (h / 720);
-      const swayX = groove * (isSelected ? 7 : 3.5) * (w / 1280);
-      const bodyTilt = groove * (isSelected ? 0.13 : 0.07);
+      const hopY = -Math.abs(beat) * (isSelected ? 15 : 8) * (h / 720);
+      const swayX = groove * (isSelected ? 8 : 4) * (w / 1280);
+      const bodyTilt = groove * (isSelected ? 0.14 : 0.08);
 
       ctx.save();
       ctx.translate(dstX + swayX, dstY + hopY);
@@ -313,10 +313,10 @@
       const legH = dstH * 0.34;
       const halfLegW = dstW * 0.23;
 
-      // Left leg
+      // Left leg dance swing
       ctx.save();
       ctx.translate(-dstW * 0.14, legSplitY);
-      ctx.rotate(beat * (isSelected ? 0.45 : 0.25));
+      ctx.rotate(beat * (isSelected ? 0.48 : 0.28));
       ctx.drawImage(
         spriteImg,
         srcCenterX - srcW * 0.45, srcTop + srcH * 0.66, srcW * 0.45, srcH * 0.34,
@@ -324,10 +324,10 @@
       );
       ctx.restore();
 
-      // Right leg
+      // Right leg dance swing
       ctx.save();
       ctx.translate(dstW * 0.14, legSplitY);
-      ctx.rotate(-beat * (isSelected ? 0.45 : 0.25));
+      ctx.rotate(-beat * (isSelected ? 0.48 : 0.28));
       ctx.drawImage(
         spriteImg,
         srcCenterX, srcTop + srcH * 0.66, srcW * 0.45, srcH * 0.34,
@@ -345,8 +345,8 @@
       // Head nod & tilt
       ctx.save();
       ctx.translate(0, -dstH * 0.68);
-      ctx.rotate(beat * (isSelected ? 0.22 : 0.12));
-      ctx.translate(0, beat * (isSelected ? 3 : 1.5) * (h / 720));
+      ctx.rotate(beat * (isSelected ? 0.24 : 0.14));
+      ctx.translate(0, beat * (isSelected ? 3.5 : 1.8) * (h / 720));
       ctx.drawImage(
         spriteImg,
         srcCenterX - srcW * 0.5, srcTop, srcW, srcH * 0.36,
@@ -354,14 +354,14 @@
       );
       ctx.restore();
 
-      // Left arm
+      // Left arm dance wave
       const shoulderY = -dstH * 0.56;
       const armW = dstW * 0.25;
       const armH = dstH * 0.32;
 
       ctx.save();
       ctx.translate(-dstW * 0.29, shoulderY);
-      ctx.rotate((isSelected ? -0.75 : -0.3) + beat * (isSelected ? 0.72 : 0.38));
+      ctx.rotate((isSelected ? -0.78 : -0.32) + beat * (isSelected ? 0.75 : 0.42));
       ctx.drawImage(
         spriteImg,
         srcCenterX - srcW * 0.5, srcTop + srcH * 0.40, srcW * 0.25, srcH * 0.32,
@@ -369,10 +369,10 @@
       );
       ctx.restore();
 
-      // Right arm
+      // Right arm dance wave
       ctx.save();
       ctx.translate(dstW * 0.29, shoulderY);
-      ctx.rotate((isSelected ? 0.75 : 0.3) - beat * (isSelected ? 0.72 : 0.38));
+      ctx.rotate((isSelected ? 0.78 : 0.32) - beat * (isSelected ? 0.75 : 0.42));
       ctx.drawImage(
         spriteImg,
         srcCenterX + srcW * 0.25, srcTop + srcH * 0.40, srcW * 0.25, srcH * 0.32,
