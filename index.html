@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — v34</title>
+  <title>Galaxy Spaceship — v36</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -99,41 +99,65 @@
       touch-action: manipulation;
       cursor: pointer;
     }
-    .start-btn-zone {
+
+    .home-bottom-actions {
       position: absolute;
       left: 50%;
-      bottom: 4.5%;
+      bottom: 4%;
       transform: translateX(-50%);
       z-index: 99;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .start-btn-zone {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 1.2vw, 14px);
-      padding: clamp(7px, 1.1vw, 13px) clamp(22px, 3.4vw, 42px);
+      gap: 8px;
+      padding: 8px 24px;
       border-radius: 999px;
       cursor: pointer;
       touch-action: manipulation;
       background: linear-gradient(180deg, #ffef5a 0%, #ffcc00 55%, #f59e00 100%);
-      border: clamp(2.5px, 0.35vw, 4px) solid #140c00;
-      box-shadow:
-        inset 0 3px 0 rgba(255, 255, 255, 0.75),
-        inset 0 -3px 0 rgba(214, 114, 0, 0.65),
-        0 clamp(4px, 0.6vw, 7px) 0 #140c00,
-        0 10px 20px rgba(0, 0, 0, 0.55);
+      border: 3px solid #140c00;
+      box-shadow: 0 4px 0 #140c00, 0 8px 18px rgba(0, 0, 0, 0.55);
       color: #120a00;
-      font-size: clamp(13px, 1.9vw, 23px);
+      font-size: clamp(12px, 1.6vw, 19px);
       font-weight: 900;
-      letter-spacing: 0.3px;
       white-space: nowrap;
     }
-    .start-btn-zone * { pointer-events: none; }
-    .play-tri {
-      width: 0;
-      height: 0;
-      border-top: clamp(6px, 0.8vw, 10px) solid transparent;
-      border-bottom: clamp(6px, 0.8vw, 10px) solid transparent;
-      border-left: clamp(10px, 1.3vw, 16px) solid #120a00;
-      display: inline-block;
+    .gmail-btn-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #e7f5ff 100%);
+      border: 3px solid #140c00;
+      box-shadow: 0 4px 0 #140c00, 0 8px 18px rgba(0, 0, 0, 0.55);
+      color: #0b2459;
+      font-size: clamp(11px, 1.45vw, 17px);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .profile-top-btn {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      z-index: 99;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid #ffe652;
+      background: rgba(11, 36, 89, 0.92);
+      color: #ffe652;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
     .hud-pill {
       position: absolute;
@@ -347,6 +371,159 @@
       font-weight: 900;
       cursor: pointer;
     }
+
+    /* PROFILE, RELATIONS, FRIENDS, PRIVACY, BLOCK & FAVORITES MODAL */
+    .profile-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(3, 6, 18, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    .profile-card {
+      position: relative;
+      width: min(96vw, 450px);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 18px;
+      border: 3px solid #ffe652;
+      background: #0d193b;
+      color: #fff;
+      padding: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .theme-strip {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .theme-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      cursor: pointer;
+    }
+    .theme-chip.active {
+      background: #ffcc00;
+      color: #140c00;
+      border-color: #140c00;
+    }
+    .profile-frame-box {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 230, 82, 0.65);
+      background: #101d42;
+      padding: 10px;
+    }
+    .profile-bg-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .profile-content { position: relative; z-index: 2; }
+    .avatar-pick-box {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      border: 2.5px dashed #ffe652;
+      background: rgba(8, 16, 40, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      font-size: 11px;
+      text-align: center;
+      color: #ffe652;
+      font-weight: 700;
+    }
+    .avatar-pick-box img { width: 100%; height: 100%; object-fit: cover; }
+    .p-row { margin-bottom: 7px; }
+    .p-label { display: block; font-size: 11px; font-weight: 800; color: #ffe652; margin-bottom: 2px; }
+    .p-input {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(6, 12, 30, 0.88);
+      color: #fff;
+      font-size: 12px;
+      outline: none;
+    }
+    .p-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .heart-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #ff6b6b;
+      background: rgba(255, 107, 107, 0.16);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .heart-btn.active {
+      background: #e03131;
+      color: #fff;
+    }
+    .section-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+    }
+    .friend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin: 3px 4px 3px 0;
+      font-size: 11px;
+    }
+    .mini-del {
+      background: #e03131;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .status-banner {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(255, 230, 82, 0.14);
+      border: 1px solid rgba(255, 230, 82, 0.5);
+      color: #ffe652;
+      font-size: 11px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -354,24 +531,31 @@
     <div class="stage" id="stage">
       <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
-        <div class="hud-pill" id="statusPill">v34 • Selected: Red Suit (1/9)</div>
-        <img src="layer1.png?v=34" alt="Space Background" class="layer-1" />
+        <div class="hud-pill" id="statusPill">v36 • Selected: Red Suit (1/9)</div>
+        <button type="button" class="profile-top-btn" onclick="openProfileModal()">👤 Profile & Friends</button>
+        <img src="layer1.png?v=36" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=34" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=36" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=34" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=36" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
-        <button type="button" class="start-btn-zone" id="startJourneyBtn" onclick="window.goScene(2)" aria-label="Start Journey">
-          <span>Start Journey</span>
-          <span class="play-tri"></span>
-        </button>
+        <div class="home-bottom-actions">
+          <button type="button" class="start-btn-zone" id="startJourneyBtn" onclick="window.goScene(2)">
+            <span>Start Journey</span>
+            <span>▶</span>
+          </button>
+          <button type="button" class="gmail-btn-zone" id="gmailLoginBtn" onclick="loginWithGmailPrompt()">
+            <span>✉</span>
+            <span id="gmailBtnLabel">Login with Gmail</span>
+          </button>
+        </div>
       </div>
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=34" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=36" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" onclick="window.goScene(1)" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" onclick="window.goScene(3)" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
@@ -380,23 +564,124 @@
 
       <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=34" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=36" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" onclick="window.goScene(2)" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">v34 • Tap Any Planet to Fly & Zoom Inside!</div>
+        <div class="top-pill" id="spaceHint">v36 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=34" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=36" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" onclick="window.goScene(3)" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">v34 • Rocket Landing on Planet Surface...</div>
+        <div class="top-pill" id="surfaceHint">v36 • Rocket Landing on Planet Surface...</div>
         <div class="surface-controls" id="surfaceControls"></div>
         <canvas id="surfaceCanvas"></canvas>
         <form class="chat-bar" id="chatForm" autocomplete="off">
           <input type="text" class="chat-input" id="chatInput" maxlength="90" placeholder="Type message above astronaut..." />
           <button type="submit" class="chat-send-btn">Send</button>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE, RELATIONS, FRIENDS, PRIVACY, BLOCK & FAVORITES MODAL -->
+  <div class="profile-modal" id="profileModal">
+    <div class="profile-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#ffe652;font-size:14px;">Astronaut Profile & Relations</strong>
+        <button type="button" class="s-btn" onclick="closeProfileModal()">✕ Close</button>
+      </div>
+
+      <!-- 5 Selected Profile Layouts -->
+      <div class="theme-strip" id="themeStrip"></div>
+
+      <div class="profile-frame-box">
+        <img id="profileThemeBg" src="profile_easter.png?v=36" alt="Profile Layout" class="profile-bg-preview" />
+        <div class="profile-content">
+          <div class="avatar-pick-box" onclick="document.getElementById('galleryFileInput').click()">
+            <img id="profileAvatarImg" style="display:none;" alt="Avatar" />
+            <span id="profileAvatarPlaceholder">Tap to Pick Photo</span>
+          </div>
+          <input type="file" id="galleryFileInput" accept="image/*" style="display:none;" onchange="handleGalleryPhoto(event)" />
+
+          <div id="lockedNotice" style="display:none;background:rgba(224,49,49,0.28);border:1px solid #ff8787;border-radius:8px;padding:8px;margin-bottom:8px;font-size:11px;">
+            🔒 Profile Locked: Only friends can view full details.
+          </div>
+
+          <div id="profileFieldsWrap">
+            <div class="p-row">
+              <label class="p-label">Astronaut name :</label>
+              <input type="text" class="p-input" id="pfName" placeholder="Astronaut name" />
+            </div>
+            <div class="p-row">
+              <label class="p-label">Astronaut age :</label>
+              <input type="text" class="p-input" id="pfAge" placeholder="Astronaut age" />
+            </div>
+            <div class="p-row">
+              <label class="p-label">Astronaut Gender :</label>
+              <input type="text" class="p-input" id="pfGender" placeholder="Astronaut Gender" />
+            </div>
+            <div class="p-row">
+              <label class="p-label">Astronaut city :</label>
+              <input type="text" class="p-input" id="pfCity" placeholder="Astronaut city" />
+            </div>
+            <div class="p-row">
+              <label class="p-label">Astronaut Bio :</label>
+              <input type="text" class="p-input" id="pfBio" placeholder="Astronaut Bio" />
+            </div>
+            <div class="p-row">
+              <label class="p-label">Engagement / Marriage Status :</label>
+              <select class="p-input" id="pfEngageStatus" onchange="saveEngagementStatus()">
+                <option value="None">None (Blank)</option>
+                <option value="Engaged">Engaged</option>
+                <option value="Married">Married</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="engagementBadgeBox" class="status-banner">Status: Blank (None)</div>
+
+          <div class="p-actions">
+            <button type="button" class="s-btn" onclick="saveProfileData()">Save Profile</button>
+            <button type="button" class="s-btn blue" id="lockProfileBtn" onclick="toggleProfileLock()">🔓 Unlocked</button>
+            <button type="button" class="heart-btn" id="favHeartBtn" onclick="toggleFavoriteHeart()">♡ Favorite</button>
+            <button type="button" class="s-btn pink" id="blockUserBtn" onclick="toggleBlockUser()">🚫 Block User</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Username Search, Relation Tag (Husband/Wife/Brother/Sister/Mom/Dad/Friend) & Exclusive Engagement Lock -->
+      <div class="section-box">
+        <div class="p-label">Add Astronaut by Username & Select Relation :</div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+          <input type="text" class="p-input" id="friendSearchInput" placeholder="Username (e.g. Mahak)" style="flex:1;min-width:130px;" />
+          <select class="p-input" id="relationTypeSelect" style="width:120px;">
+            <option value="Wife">Wife</option>
+            <option value="Husband">Husband</option>
+            <option value="Brother">Brother</option>
+            <option value="Sister">Sister</option>
+            <option value="Mom">Mom</option>
+            <option value="Dad">Dad</option>
+            <option value="Friend">Friend</option>
+          </select>
+          <button type="button" class="s-btn" onclick="addFriendWithRelation()">Add</button>
+        </div>
+
+        <div id="relationNoticeMsg" style="color:#ff8787;font-size:11px;font-weight:700;margin-bottom:6px;"></div>
+
+        <div class="p-label">Who can view my friends :</div>
+        <select class="p-input" id="friendsPrivacySelect" onchange="saveFriendsPrivacy()" style="margin-bottom:8px;">
+          <option value="Only friends">Only friends</option>
+          <option value="Everyone">Everyone</option>
+          <option value="Nobody">Nobody</option>
+        </select>
+
+        <div class="p-label">Added Astronauts & Relations :</div>
+        <div id="friendsListContainer" style="margin-bottom:6px;">None yet</div>
+
+        <div class="p-label" style="color:#ff8787;">Blocked Users :</div>
+        <div id="blockedListContainer">None</div>
       </div>
     </div>
   </div>
@@ -431,6 +716,14 @@
       { id: "gold",    name: "Gold Planet",    file: "planet_gold.png",    surface: "surface_gold.png",    color: "#ffd43b" }
     ];
 
+    var PROFILE_THEMES = [
+      { id: "easter",    label: "Easter",    file: "profile_easter.png" },
+      { id: "diwali",    label: "Diwali",    file: "profile_diwali.png" },
+      { id: "christmas", label: "Christmas", file: "profile_christmas.png" },
+      { id: "halloween", label: "Halloween", file: "profile_halloween.png" },
+      { id: "newyear",   label: "New Year",  file: "profile_newyear.png" }
+    ];
+
     function drawBox(ctx, x, y, w, h, r) {
       var rad = Math.min(r || 0, w * 0.5, h * 0.5);
       ctx.beginPath();
@@ -447,6 +740,334 @@
       playerId = localStorage.getItem("galaxy_player_id") || ("astro_" + Math.random().toString(36).slice(2, 9));
       localStorage.setItem("galaxy_player_id", playerId);
     } catch (e) {}
+
+    // friends entry format: { username: "Mahak", relation: "Wife", lockedByMe: true }
+    var userAccount = {
+      gmail: "",
+      themeId: "easter",
+      avatarDataUrl: "",
+      name: "",
+      age: "",
+      gender: "",
+      city: "",
+      bio: "",
+      engageStatus: "None",
+      locked: false,
+      friendsPrivacy: "Only friends",
+      friends: [],
+      blocked: [],
+      favorite: false
+    };
+
+    try {
+      var savedAcc = localStorage.getItem("galaxy_user_account");
+      if (savedAcc) {
+        var parsed = JSON.parse(savedAcc);
+        if (parsed && typeof parsed === "object") {
+          for (var key in parsed) {
+            if (Object.prototype.hasOwnProperty.call(userAccount, key)) {
+              userAccount[key] = parsed[key];
+            }
+          }
+        }
+      }
+    } catch (e) {}
+
+    // Shared registry map { lowerUsername: { ownerId, relation, status } } so no other user can claim Wife/Husband/Engaged on a taken username until broken
+    var claimedRelationsRegistry = {};
+    try {
+      var savedReg = localStorage.getItem("galaxy_claimed_relations");
+      if (savedReg) claimedRelationsRegistry = JSON.parse(savedReg) || {};
+    } catch (e) {}
+
+    function persistAccount() {
+      try {
+        localStorage.setItem("galaxy_user_account", JSON.stringify(userAccount));
+        localStorage.setItem("galaxy_claimed_relations", JSON.stringify(claimedRelationsRegistry));
+      } catch (e) {}
+      updateGmailButtonUI();
+    }
+
+    function updateGmailButtonUI() {
+      var lbl = document.getElementById("gmailBtnLabel");
+      if (!lbl) return;
+      lbl.textContent = userAccount.gmail ? userAccount.gmail : "Login with Gmail";
+    }
+
+    function loginWithGmailPrompt() {
+      var entered = window.prompt("Enter your Gmail address to link your Astronaut ID:", userAccount.gmail || "");
+      if (entered !== null) {
+        var clean = entered.trim();
+        if (clean) {
+          userAccount.gmail = clean;
+          persistAccount();
+        }
+      }
+    }
+
+    function openProfileModal() {
+      document.getElementById("relationNoticeMsg").textContent = "";
+      document.getElementById("profileModal").style.display = "flex";
+      renderProfileModalUI();
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").style.display = "none";
+    }
+
+    function getActivePartnerRelation() {
+      for (var i = 0; i < userAccount.friends.length; i++) {
+        var fr = userAccount.friends[i];
+        if (fr.relation === "Wife" || fr.relation === "Husband") {
+          return fr;
+        }
+      }
+      return null;
+    }
+
+    function renderProfileModalUI() {
+      var strip = document.getElementById("themeStrip");
+      strip.innerHTML = "";
+      for (var i = 0; i < PROFILE_THEMES.length; i++) {
+        (function (th) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "theme-chip" + (userAccount.themeId === th.id ? " active" : "");
+          b.textContent = th.label;
+          b.onclick = function () {
+            userAccount.themeId = th.id;
+            persistAccount();
+            renderProfileModalUI();
+          };
+          strip.appendChild(b);
+        })(PROFILE_THEMES[i]);
+      }
+
+      var curTheme = PROFILE_THEMES[0];
+      for (var tIdx = 0; tIdx < PROFILE_THEMES.length; tIdx++) {
+        if (PROFILE_THEMES[tIdx].id === userAccount.themeId) curTheme = PROFILE_THEMES[tIdx];
+      }
+      document.getElementById("profileThemeBg").src = curTheme.file + "?v=36";
+
+      var avImg = document.getElementById("profileAvatarImg");
+      var avPh = document.getElementById("profileAvatarPlaceholder");
+      if (userAccount.avatarDataUrl) {
+        avImg.src = userAccount.avatarDataUrl;
+        avImg.style.display = "block";
+        avPh.style.display = "none";
+      } else {
+        avImg.style.display = "none";
+        avPh.style.display = "block";
+      }
+
+      var isLocked = !!userAccount.locked;
+      document.getElementById("lockedNotice").style.display = isLocked ? "block" : "none";
+      document.getElementById("profileFieldsWrap").style.display = isLocked ? "none" : "block";
+      document.getElementById("lockProfileBtn").textContent = isLocked ? "🔒 Locked" : "🔓 Unlocked";
+
+      document.getElementById("pfName").value = userAccount.name || "";
+      document.getElementById("pfAge").value = userAccount.age || "";
+      document.getElementById("pfGender").value = userAccount.gender || "";
+      document.getElementById("pfCity").value = userAccount.city || "";
+      document.getElementById("pfBio").value = userAccount.bio || "";
+      document.getElementById("pfEngageStatus").value = userAccount.engageStatus || "None";
+
+      var partner = getActivePartnerRelation();
+      var badge = document.getElementById("engagementBadgeBox");
+      if (userAccount.engageStatus === "None" && !partner) {
+        badge.textContent = "Status: Blank (None)";
+      } else if (partner) {
+        var stLabel = userAccount.engageStatus !== "None" ? userAccount.engageStatus : "Linked";
+        badge.textContent = stLabel + " • " + partner.relation + " of @" + partner.username + " (Locked)";
+      } else {
+        badge.textContent = "Status: " + userAccount.engageStatus;
+      }
+
+      var favBtn = document.getElementById("favHeartBtn");
+      favBtn.className = "heart-btn" + (userAccount.favorite ? " active" : "");
+      favBtn.textContent = (userAccount.favorite ? "♥" : "♡") + " Favorite";
+
+      document.getElementById("friendsPrivacySelect").value = userAccount.friendsPrivacy || "Only friends";
+
+      var fBox = document.getElementById("friendsListContainer");
+      if (!userAccount.friends || userAccount.friends.length === 0) {
+        fBox.textContent = "None yet";
+      } else {
+        fBox.innerHTML = "";
+        for (var fi = 0; fi < userAccount.friends.length; fi++) {
+          (function (frObj) {
+            var uname = typeof frObj === "string" ? frObj : frObj.username;
+            var rel = typeof frObj === "string" ? "Friend" : (frObj.relation || "Friend");
+            var pill = document.createElement("span");
+            pill.className = "friend-pill";
+            pill.innerHTML = "<span>@" + uname + " (" + rel + ")</span>";
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "mini-del";
+            rm.textContent = (rel === "Wife" || rel === "Husband") ? "Break" : "Remove";
+            rm.onclick = function () {
+              userAccount.friends = userAccount.friends.filter(function (x) {
+                var xName = typeof x === "string" ? x : x.username;
+                return xName !== uname;
+              });
+              var regKey = uname.toLowerCase();
+              if (claimedRelationsRegistry[regKey] && claimedRelationsRegistry[regKey].ownerId === playerId) {
+                delete claimedRelationsRegistry[regKey];
+              }
+              if (rel === "Wife" || rel === "Husband") {
+                userAccount.engageStatus = "None";
+              }
+              persistAccount();
+              renderProfileModalUI();
+            };
+            pill.appendChild(rm);
+            fBox.appendChild(pill);
+          })(userAccount.friends[fi]);
+        }
+      }
+
+      var bBox = document.getElementById("blockedListContainer");
+      if (!userAccount.blocked || userAccount.blocked.length === 0) {
+        bBox.textContent = "None";
+      } else {
+        bBox.innerHTML = "";
+        for (var bi = 0; bi < userAccount.blocked.length; bi++) {
+          (function (bname) {
+            var pill = document.createElement("span");
+            pill.className = "friend-pill";
+            pill.innerHTML = "<span>@" + bname + "</span>";
+            var unb = document.createElement("button");
+            unb.type = "button";
+            unb.className = "mini-del";
+            unb.textContent = "Unblock";
+            unb.onclick = function () {
+              userAccount.blocked = userAccount.blocked.filter(function (x) { return x !== bname; });
+              persistAccount();
+              renderProfileModalUI();
+            };
+            pill.appendChild(unb);
+            bBox.appendChild(pill);
+          })(userAccount.blocked[bi]);
+        }
+      }
+    }
+
+    function handleGalleryPhoto(ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        userAccount.avatarDataUrl = e.target.result;
+        persistAccount();
+        renderProfileModalUI();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileData() {
+      userAccount.name = document.getElementById("pfName").value.trim();
+      userAccount.age = document.getElementById("pfAge").value.trim();
+      userAccount.gender = document.getElementById("pfGender").value.trim();
+      userAccount.city = document.getElementById("pfCity").value.trim();
+      userAccount.bio = document.getElementById("pfBio").value.trim();
+      userAccount.engageStatus = document.getElementById("pfEngageStatus").value;
+      persistAccount();
+      renderProfileModalUI();
+    }
+
+    function saveEngagementStatus() {
+      var nextStatus = document.getElementById("pfEngageStatus").value;
+      userAccount.engageStatus = nextStatus;
+      if (nextStatus === "None") {
+        // Breaking engagement / marriage clears lock on partner relation
+        for (var i = 0; i < userAccount.friends.length; i++) {
+          var fr = userAccount.friends[i];
+          if (fr.relation === "Wife" || fr.relation === "Husband") {
+            var k = fr.username.toLowerCase();
+            if (claimedRelationsRegistry[k] && claimedRelationsRegistry[k].ownerId === playerId) {
+              delete claimedRelationsRegistry[k];
+            }
+          }
+        }
+      }
+      persistAccount();
+      renderProfileModalUI();
+    }
+
+    function toggleProfileLock() {
+      userAccount.locked = !userAccount.locked;
+      persistAccount();
+      renderProfileModalUI();
+    }
+
+    function toggleFavoriteHeart() {
+      userAccount.favorite = !userAccount.favorite;
+      persistAccount();
+      renderProfileModalUI();
+    }
+
+    function toggleBlockUser() {
+      var target = document.getElementById("friendSearchInput").value.trim() || userAccount.name || "Partner";
+      var idx = userAccount.blocked.indexOf(target);
+      if (idx === -1) {
+        userAccount.blocked.push(target);
+      } else {
+        userAccount.blocked.splice(idx, 1);
+      }
+      persistAccount();
+      renderProfileModalUI();
+    }
+
+    function addFriendWithRelation() {
+      var inp = document.getElementById("friendSearchInput");
+      var relSel = document.getElementById("relationTypeSelect");
+      var notice = document.getElementById("relationNoticeMsg");
+      var uname = inp.value.trim();
+      var rel = relSel.value;
+      notice.textContent = "";
+
+      if (!uname) return;
+
+      var regKey = uname.toLowerCase();
+      var isExclusiveRel = (rel === "Wife" || rel === "Husband");
+
+      // Check if another user already locked this username as Wife/Husband/Engaged
+      if (isExclusiveRel && claimedRelationsRegistry[regKey] && claimedRelationsRegistry[regKey].ownerId !== playerId) {
+        notice.textContent = "Locked: @" + uname + " is already claimed as " + claimedRelationsRegistry[regKey].relation + " (" + claimedRelationsRegistry[regKey].status + ")!";
+        return;
+      }
+
+      // Remove existing entry for same username before updating relation
+      userAccount.friends = userAccount.friends.filter(function (x) {
+        var xName = typeof x === "string" ? x : x.username;
+        return xName.toLowerCase() !== regKey;
+      });
+
+      userAccount.friends.push({
+        username: uname,
+        relation: rel
+      });
+
+      if (isExclusiveRel) {
+        if (userAccount.engageStatus === "None") {
+          userAccount.engageStatus = "Engaged";
+        }
+        claimedRelationsRegistry[regKey] = {
+          ownerId: playerId,
+          relation: rel,
+          status: userAccount.engageStatus
+        };
+      }
+
+      inp.value = "";
+      persistAccount();
+      renderProfileModalUI();
+    }
+
+    function saveFriendsPrivacy() {
+      userAccount.friendsPrivacy = document.getElementById("friendsPrivacySelect").value;
+      persistAccount();
+    }
 
     var selectedIndex = 0;
     var activeScene = 1;
@@ -491,10 +1112,10 @@
     pngLayers.rocket.img.onload = function () { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = function () { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=34";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=34";
-    pngLayers.rocket.img.src = "rocket_body.png?v=34";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=34";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=36";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=36";
+    pngLayers.rocket.img.src = "rocket_body.png?v=36";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=36";
 
     var planetSprites = {};
     for (var pi = 0; pi < PLANETS.length; pi++) {
@@ -502,7 +1123,7 @@
         var im = new Image();
         var entry = { img: im, loaded: false };
         im.onload = function () { entry.loaded = true; };
-        im.src = pl.file + "?v=34";
+        im.src = pl.file + "?v=36";
         planetSprites[pl.id] = entry;
       })(PLANETS[pi]);
     }
@@ -524,7 +1145,7 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = "v34 • Selected: " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
+      statusPill.textContent = "v36 • Selected: " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
     }
 
     danceCanvas.addEventListener("pointerdown", function (e) {
@@ -584,10 +1205,12 @@
       rocketStatus: "descending",
       descentProgress: 0,
       rocketOffsetY: 0,
+      parkedRocketNx: 0.38,
+      parkedRocketNy: 0.80,
       astronautOutside: false,
       astronautExitAnim: 0,
-      astroNx: 0.54,
-      astroNy: 0.78,
+      astroNx: 0.56,
+      astroNy: 0.79,
       isDraggingAstro: false,
       doorMenuOpen: false,
       boardedChoiceOpen: false,
@@ -619,7 +1242,7 @@
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "v34 • Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v36 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -769,14 +1392,16 @@
 
     function resetSurfaceState() {
       var planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = planet.surface + "?v=34";
+      surfaceBgImg.src = planet.surface + "?v=36";
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
+      surfaceState.parkedRocketNx = 0.38;
+      surfaceState.parkedRocketNy = 0.80;
       surfaceState.astronautOutside = false;
       surfaceState.astronautExitAnim = 0;
-      surfaceState.astroNx = 0.54;
-      surfaceState.astroNy = 0.78;
+      surfaceState.astroNx = 0.56;
+      surfaceState.astroNy = 0.79;
       surfaceState.isDraggingAstro = false;
       surfaceState.doorMenuOpen = false;
       surfaceState.boardedChoiceOpen = false;
@@ -817,6 +1442,7 @@
       e.preventDefault();
       var txt = chatInput.value.trim();
       if (!txt) return;
+      if (userAccount.blocked && userAccount.blocked.indexOf(txt) !== -1) return;
       surfaceState.myMessage = txt;
       surfaceState.myMessageTimer = 14;
       chatInput.value = "";
@@ -911,20 +1537,19 @@
 
       if (st.astronautOutside) {
         var distAstro = Math.hypot(nx - st.astroNx, ny - (st.astroNy - 0.06));
-        if (distAstro < 0.09) {
+        if (distAstro < 0.095) {
           st.isDraggingAstro = true;
           return;
         }
       }
 
       if (st.rocketStatus === "landed") {
-        var rCenterNx = st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40;
-        if (Math.abs(nx - rCenterNx) <= 0.12 && ny >= 0.25 && ny <= 0.85) {
+        if (Math.abs(nx - st.parkedRocketNx) <= 0.11 && ny >= 0.25 && ny <= 0.85) {
           if (!st.astronautOutside && !st.boardedChoiceOpen) {
             st.astronautOutside = true;
             st.astronautExitAnim = 0.01;
-            st.astroNx = rCenterNx + 0.14;
-            st.astroNy = 0.78;
+            st.astroNx = Math.min(0.86, st.parkedRocketNx + 0.18);
+            st.astroNy = st.parkedRocketNy;
             st.doorMenuOpen = false;
             syncRoomState();
             updateSurfaceControlsUI();
@@ -941,7 +1566,7 @@
       var rect = surfaceCanvas.getBoundingClientRect();
       var nx = (e.clientX - rect.left) / rect.width;
       var ny = (e.clientY - rect.top) / rect.height;
-      surfaceState.astroNx = Math.min(0.90, Math.max(0.10, nx));
+      surfaceState.astroNx = Math.min(0.92, Math.max(0.08, nx));
       surfaceState.astroNy = Math.min(0.90, Math.max(0.32, ny + 0.05));
     });
 
@@ -1566,14 +2191,15 @@
         }
       }
 
+      var parkedX = st.parkedRocketNx * w;
+      var landingY = st.parkedRocketNy * h;
+
       if (st.rocketStatus === "descending") {
         st.descentProgress = Math.min(1, st.descentProgress + dt * 0.62);
-        var landingX = w * 0.40;
-        var landingY = h * 0.80;
         var startX = w * 0.22;
         var startY = -h * 0.12;
         var ease = 1 - Math.pow(1 - st.descentProgress, 2.2);
-        var curX = startX + (landingX - startX) * ease;
+        var curX = startX + (parkedX - startX) * ease;
         var curY = startY + (landingY - startY) * ease;
 
         spawnFlameTo(st.flames, curX, curY + 6, 1.25);
@@ -1587,18 +2213,17 @@
         }
       } else if (st.rocketStatus === "flying_away") {
         st.rocketOffsetY += h * 0.58 * dt;
-        spawnFlameTo(st.flames, (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w, h * 0.80 - st.rocketOffsetY + 6, 1.3);
+        spawnFlameTo(st.flames, parkedX, landingY - st.rocketOffsetY + 6, 1.3);
         if (st.rocketOffsetY > h * 0.98) {
           st.rocketStatus = "away";
           updateSurfaceControlsUI();
         }
       } else if (st.rocketStatus === "returning") {
         st.rocketOffsetY -= h * 0.52 * dt;
-        var rxNow = (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w;
-        var ryNow = h * 0.80 - st.rocketOffsetY;
-        spawnFlameTo(st.flames, rxNow, ryNow + 6, 1.2);
+        var ryNow = landingY - st.rocketOffsetY;
+        spawnFlameTo(st.flames, parkedX, ryNow + 6, 1.2);
         if (st.rocketOffsetY < h * 0.25) {
-          spawnSmokeTo(st.smoke, rxNow, h * 0.80, 1.0);
+          spawnSmokeTo(st.smoke, parkedX, landingY, 1.0);
         }
         if (st.rocketOffsetY <= 0) {
           st.rocketOffsetY = 0;
@@ -1607,14 +2232,14 @@
         }
       } else if (st.rocketStatus === "departing_earth") {
         st.rocketOffsetY += h * 0.65 * dt;
-        spawnFlameTo(st.flames, w * 0.40, h * 0.80 - st.rocketOffsetY + 6, 1.4);
+        spawnFlameTo(st.flames, parkedX, landingY - st.rocketOffsetY + 6, 1.4);
         if (st.rocketOffsetY > h * 0.98) {
           window.goScene(1);
           return;
         }
       } else if (st.rocketStatus === "departing_space") {
         st.rocketOffsetY += h * 0.65 * dt;
-        spawnFlameTo(st.flames, w * 0.40, h * 0.80 - st.rocketOffsetY + 6, 1.4);
+        spawnFlameTo(st.flames, parkedX, landingY - st.rocketOffsetY + 6, 1.4);
         if (st.rocketOffsetY > h * 0.98) {
           window.goScene(3);
           return;
@@ -1642,14 +2267,13 @@
         pCtx.beginPath(); pCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); pCtx.fill();
       }
 
-      var landingY = h * 0.80;
-      var rocketX = (st.astronautOutside ? Math.max(0.18, st.astroNx - 0.14) : 0.40) * w;
+      var rocketX = parkedX;
       var rocketY = landingY - st.rocketOffsetY;
       var rocketTilt = 0;
 
       if (st.rocketStatus === "descending") {
         var ease = 1 - Math.pow(1 - st.descentProgress, 2.2);
-        rocketX = (w * 0.22) + (w * 0.40 - w * 0.22) * ease;
+        rocketX = (w * 0.22) + (parkedX - w * 0.22) * ease;
         rocketY = (-h * 0.12) + (landingY - (-h * 0.12)) * ease;
         rocketTilt = (1 - ease) * 0.22;
       }
@@ -1704,7 +2328,7 @@
         var targetAx = st.astroNx * w;
         var targetAy = st.astroNy * h;
         var p = st.astronautExitAnim;
-        var ax = rocketX + (targetAx - rocketX) * p;
+        var ax = parkedX + (targetAx - parkedX) * p;
         var ay = (landingY - h * 0.05) + (targetAy - (landingY - h * 0.05)) * p;
 
         drawAstronautCharacter(pCtx, SUITS[selectedIndex], ax, ay, astroScale, t, p < 1, true);
@@ -1740,6 +2364,7 @@
       requestAnimationFrame(mainLoop);
     }
 
+    updateGmailButtonUI();
     applySceneVisibility();
     updateStatus();
     requestAnimationFrame(mainLoop);
