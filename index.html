@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Clean Crew v15</title>
+  <title>Galaxy Spaceship — Dance Crew v16</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -105,12 +105,18 @@
       height: 15.8%;
       border-radius: 999px;
       cursor: pointer;
-      background: transparent;
-      border: none;
+      background: linear-gradient(180deg, #ffe95c 0%, #f5a600 100%);
+      border: 3px solid #231300;
+      box-shadow: 0 6px 0 #8a4b00, 0 10px 20px rgba(0, 0, 0, 0.45);
+      color: #160d00;
+      font-size: clamp(14px, 2vw, 24px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
       z-index: 6;
     }
     .start-btn-zone:active {
-      transform: scale(0.97);
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 3px 0 #8a4b00;
     }
     .hud-pill {
       position: absolute;
@@ -134,24 +140,24 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=15" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=16" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=15" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=16" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=15" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=16" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
-        <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey"></button>
+        <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">Start Journey ▶</button>
       </div>
     </div>
   </div>
 
   <script>
-    if (!window.location.search.includes("v=15")) {
+    if (!window.location.search.includes("v=16")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "15");
+      url.searchParams.set("v", "16");
       window.location.replace(url.toString());
     }
 
@@ -174,49 +180,12 @@
     const statusPill = document.getElementById("statusPill");
     const startBtn = document.getElementById("startJourneyBtn");
 
-    const layer4Img = new Image();
-    layer4Img.crossOrigin = "anonymous";
-    layer4Img.src = "layer4.png?v=15";
-
-    const cleanFloorCanvas = document.createElement("canvas");
-    const cleanFloorCtx = cleanFloorCanvas.getContext("2d");
-    let layer4Ready = false;
-
-    function rebuildCleanFloor(w, h) {
-      if (!layer4Ready || w < 1 || h < 1) return;
-      cleanFloorCanvas.width = w;
-      cleanFloorCanvas.height = h;
-      cleanFloorCtx.clearRect(0, 0, w, h);
-      cleanFloorCtx.drawImage(layer4Img, 0, 0, w, h);
-
-      // Erase all 9 static Mr. Bean characters completely from layer4 so nothing remains behind animated dancers
-      cleanFloorCtx.save();
-      cleanFloorCtx.globalCompositeOperation = "destination-out";
-      SUITS.forEach((s) => {
-        const px = s.cx * w;
-        const boxW = w * 0.092;
-        const topY = h * 0.495;
-        const botY = h * 0.825;
-        cleanFloorCtx.beginPath();
-        cleanFloorCtx.roundRect(px - boxW * 0.5, topY, boxW, botY - topY, boxW * 0.45);
-        cleanFloorCtx.fill();
-      });
-      cleanFloorCtx.restore();
-    }
-
-    layer4Img.onload = () => {
-      layer4Ready = true;
-      const rect = stage.getBoundingClientRect();
-      rebuildCleanFloor(rect.width, rect.height);
-    };
-
     function resizeCanvas() {
       const rect = stage.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rebuildCleanFloor(rect.width, rect.height);
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
@@ -253,6 +222,16 @@
       statusPill.textContent = `Launching with ${chosen.name}!`;
     });
 
+    function drawCleanFloorDeck(w, h) {
+      const deckTop = h * 0.75;
+      const grad = ctx.createLinearGradient(0, deckTop, 0, h);
+      grad.addColorStop(0, "rgba(128, 116, 185, 0.25)");
+      grad.addColorStop(0.35, "rgba(155, 145, 210, 0.85)");
+      grad.addColorStop(1, "rgba(62, 54, 112, 0.96)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, deckTop, w, h - deckTop);
+    }
+
     function drawDancingAstronaut(c, idx, w, h, t) {
       const isSelected = idx === selectedIndex;
       const tempo = isSelected ? 10.5 : 6.8;
@@ -260,7 +239,7 @@
       const beat = Math.sin(t * tempo + phase);
       const sway = Math.cos(t * tempo * 0.5 + phase);
 
-      const scale = Math.min(w / 1280, h / 720) * 1.15;
+      const scale = Math.min(w / 1280, h / 720) * 1.18;
       const groundY = h * 0.808;
       const hopY = -Math.abs(beat) * (isSelected ? 10 : 5) * scale;
       const swayX = sway * (isSelected ? 5 : 2.5) * scale;
@@ -402,11 +381,7 @@
       const t = now * 0.001;
       const rect = stage.getBoundingClientRect();
       ctx.clearRect(0, 0, rect.width, rect.height);
-
-      if (layer4Ready && cleanFloorCanvas.width > 0) {
-        ctx.drawImage(cleanFloorCanvas, 0, 0, rect.width, rect.height);
-      }
-
+      drawCleanFloorDeck(rect.width, rect.height);
       SUITS.forEach((suit, idx) => drawDancingAstronaut(suit, idx, rect.width, rect.height, t));
       requestAnimationFrame(render);
     }
