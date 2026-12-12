@@ -30,6 +30,91 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
           yes | sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Generate Rocket Launcher Icons
+        run: |
+          python3 -m pip install --break-system-packages pillow
+          python3 - <<'EOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          for folder, sz in sizes.items():
+              out_dir = os.path.join("app", "src", "main", "res", folder)
+              os.makedirs(out_dir, exist_ok=True)
+
+              img = Image.new("RGBA", (sz, sz), (10, 26, 74, 255))
+              draw = ImageDraw.Draw(img)
+
+              pad = max(2, sz // 16)
+              draw.ellipse(
+                  [pad, pad, sz - pad, sz - pad],
+                  fill=(16, 48, 122, 255),
+                  outline=(255, 214, 51, 255),
+                  width=max(2, sz // 32),
+              )
+
+              cx, cy = sz * 0.5, sz * 0.52
+              s = sz / 192.0
+
+              flame = [
+                  (cx - 12 * s, cy + 32 * s),
+                  (cx, cy + 68 * s),
+                  (cx + 12 * s, cy + 32 * s),
+              ]
+              draw.polygon(flame, fill=(255, 145, 0, 255))
+
+              inner_flame = [
+                  (cx - 6 * s, cy + 32 * s),
+                  (cx, cy + 54 * s),
+                  (cx + 6 * s, cy + 32 * s),
+              ]
+              draw.polygon(inner_flame, fill=(255, 238, 90, 255))
+
+              draw.polygon([
+                  (cx - 18 * s, cy + 12 * s),
+                  (cx - 38 * s, cy + 36 * s),
+                  (cx - 16 * s, cy + 32 * s),
+              ], fill=(255, 204, 0, 255), outline=(20, 12, 0, 255))
+
+              draw.polygon([
+                  (cx + 18 * s, cy + 12 * s),
+                  (cx + 38 * s, cy + 36 * s),
+                  (cx + 16 * s, cy + 32 * s),
+              ], fill=(255, 204, 0, 255), outline=(20, 12, 0, 255))
+
+              draw.rounded_rectangle(
+                  [cx - 18 * s, cy - 34 * s, cx + 18 * s, cy + 32 * s],
+                  radius=max(4, int(10 * s)),
+                  fill=(235, 38, 48, 255),
+                  outline=(20, 12, 0, 255),
+                  width=max(1, int(2.5 * s)),
+              )
+
+              draw.polygon([
+                  (cx - 18 * s, cy - 30 * s),
+                  (cx, cy - 64 * s),
+                  (cx + 18 * s, cy - 30 * s),
+              ], fill=(255, 214, 51, 255), outline=(20, 12, 0, 255))
+
+              r_win = 8 * s
+              draw.ellipse(
+                  [cx - r_win, cy - 12 * s - r_win, cx + r_win, cy - 12 * s + r_win],
+                  fill=(130, 224, 255, 255),
+                  outline=(20, 12, 0, 255),
+                  width=max(1, int(2 * s)),
+              )
+
+              img.save(os.path.join(out_dir, "ic_launcher.png"))
+              img.save(os.path.join(out_dir, "ic_launcher_round.png"))
+          EOF
+
       - name: Build Debug APK
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
