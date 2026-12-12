@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Dance Crew v17</title>
+  <title>Galaxy Spaceship — Dance Crew v18</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -98,32 +98,59 @@
       cursor: pointer;
     }
 
-    /* Clickable Start Journey button below characters in the middle */
+    /* Custom Cartoon Glossy Yellow Start Journey Button (No PNG Required) */
     .start-btn-zone {
       position: absolute;
       left: 50%;
       bottom: 4.5%;
-      width: 34%;
-      max-width: 360px;
-      height: auto;
       transform: translateX(-50%);
-      cursor: pointer;
-      background: transparent;
-      border: none;
-      padding: 0;
       z-index: 6;
-      transition: transform 0.14s ease;
-    }
-    .start-btn-img {
-      width: 100%;
-      height: auto;
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 1.2vw, 14px);
+      padding: clamp(7px, 1.1vw, 13px) clamp(22px, 3.4vw, 42px);
       border-radius: 999px;
-      mix-blend-mode: multiply;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffef5a 0%, #ffcc00 55%, #f59e00 100%);
+      border: clamp(2.5px, 0.35vw, 4px) solid #140c00;
+      box-shadow:
+        inset 0 3px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -3px 0 rgba(214, 114, 0, 0.65),
+        0 clamp(4px, 0.6vw, 7px) 0 #140c00,
+        0 10px 20px rgba(0, 0, 0, 0.55);
+      color: #120a00;
+      font-size: clamp(13px, 1.9vw, 23px);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .start-btn-zone::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 10%;
+      right: 10%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .play-tri {
+      width: 0;
+      height: 0;
+      border-top: clamp(6px, 0.8vw, 10px) solid transparent;
+      border-bottom: clamp(6px, 0.8vw, 10px) solid transparent;
+      border-left: clamp(10px, 1.3vw, 16px) solid #120a00;
+      display: inline-block;
     }
     .start-btn-zone:active {
-      transform: translateX(-50%) scale(0.95);
+      transform: translateX(-50%) translateY(3px);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.65),
+        0 2px 0 #140c00,
+        0 5px 12px rgba(0, 0, 0, 0.45);
     }
 
     .hud-pill {
@@ -148,26 +175,27 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=17" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=18" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=17" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=18" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=17" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=18" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
         <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
-          <img src="start-journey.png?v=17" alt="Start Journey" class="start-btn-img" />
+          <span>Start Journey</span>
+          <span class="play-tri"></span>
         </button>
       </div>
     </div>
   </div>
 
   <script>
-    if (!window.location.search.includes("v=17")) {
+    if (!window.location.search.includes("v=18")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "17");
+      url.searchParams.set("v", "18");
       window.location.replace(url.toString());
     }
 
@@ -209,7 +237,7 @@
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
 
-      if (ny >= 0.48 && ny <= 0.84) {
+      if (ny >= 0.46 && ny <= 0.82) {
         let closest = 0;
         let minDist = Infinity;
         SUITS.forEach((s, idx) => {
@@ -240,7 +268,7 @@
       const sway = Math.cos(t * tempo * 0.5 + phase);
 
       const scale = Math.min(w / 1280, h / 720) * 1.18;
-      const groundY = h * 0.775;
+      const groundY = h * 0.765;
       const hopY = -Math.abs(beat) * (isSelected ? 10 : 5) * scale;
       const swayX = sway * (isSelected ? 5 : 2.5) * scale;
       const bodyTilt = sway * (isSelected ? 0.11 : 0.06);
