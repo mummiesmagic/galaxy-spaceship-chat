@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Dance Crew v10</title>
+  <title>Galaxy Spaceship — Dance Crew v11</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -134,12 +134,12 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=10" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=11" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=10" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=11" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=10" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=11" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
@@ -149,9 +149,9 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=10")) {
+    if (!window.location.search.includes("v=11")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "10");
+      url.searchParams.set("v", "11");
       window.location.replace(url.toString());
     }
 
@@ -176,29 +176,11 @@
 
     const spriteImg = new Image();
     spriteImg.crossOrigin = "anonymous";
-    spriteImg.src = "layer4.png?v=10";
+    spriteImg.src = "layer4.png?v=11";
 
     const cleanBgCanvas = document.createElement("canvas");
     const cleanBgCtx = cleanBgCanvas.getContext("2d");
     let spriteReady = false;
-
-    function sampleAvgColor(imgCanvas, x, y, r) {
-      const sx = Math.max(0, Math.floor(x - r));
-      const sy = Math.max(0, Math.floor(y - r));
-      const sw = Math.min(imgCanvas.width - sx, Math.ceil(r * 2));
-      const sh = Math.min(imgCanvas.height - sy, Math.ceil(r * 2));
-      if (sw <= 0 || sh <= 0) return "rgb(140, 130, 190)";
-      const data = imgCanvas.getContext("2d").getImageData(sx, sy, sw, sh).data;
-      let rr = 0, gg = 0, bb = 0, count = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        rr += data[i];
-        gg += data[i + 1];
-        bb += data[i + 2];
-        count++;
-      }
-      if (!count) return "rgb(140, 130, 190)";
-      return `rgb(${Math.round(rr / count)}, ${Math.round(gg / count)}, ${Math.round(bb / count)})`;
-    }
 
     function buildCleanFloor(w, h) {
       if (!spriteReady || w < 1 || h < 1) return;
@@ -207,36 +189,19 @@
       cleanBgCtx.clearRect(0, 0, w, h);
       cleanBgCtx.drawImage(spriteImg, 0, 0, w, h);
 
-      // Erase full static character footprint (including arms, boots & shadow) so no static character wallpaper remains
-      SUITS.forEach((s, idx) => {
+      // Erase static character silhouettes cleanly using destination-out so no static character shows behind
+      cleanBgCtx.save();
+      cleanBgCtx.globalCompositeOperation = "destination-out";
+      SUITS.forEach((s) => {
         const px = s.cx * w;
-        const boxW = w * 0.105;
-        const topY = h * 0.495;
-        const midY = h * 0.725;
-        const botY = h * 0.825;
-
-        const leftRefX = idx === 0 ? px + boxW * 0.62 : px - boxW * 0.62;
-        const rightRefX = idx === SUITS.length - 1 ? px - boxW * 0.62 : px + boxW * 0.62;
-
-        const topCol = sampleAvgColor(cleanBgCanvas, px, topY - h * 0.012, 4);
-        const midLeft = sampleAvgColor(cleanBgCanvas, leftRefX, midY, 4);
-        const midRight = sampleAvgColor(cleanBgCanvas, rightRefX, midY, 4);
-        const botLeft = sampleAvgColor(cleanBgCanvas, leftRefX, botY + h * 0.01, 4);
-        const botRight = sampleAvgColor(cleanBgCanvas, rightRefX, botY + h * 0.01, 4);
-
-        const grad = cleanBgCtx.createLinearGradient(px - boxW * 0.5, topY, px + boxW * 0.5, botY);
-        grad.addColorStop(0, topCol);
-        grad.addColorStop(0.55, midLeft);
-        grad.addColorStop(0.8, midRight);
-        grad.addColorStop(1, botLeft);
-
-        cleanBgCtx.fillStyle = grad;
-        cleanBgCtx.fillRect(px - boxW * 0.5, topY, boxW, botY - topY);
-
-        // Soft floor blend at base
-        cleanBgCtx.fillStyle = botRight;
-        cleanBgCtx.fillRect(px - boxW * 0.45, botY - h * 0.012, boxW * 0.9, h * 0.018);
+        const boxW = w * 0.082;
+        const topY = h * 0.508;
+        const botY = h * 0.816;
+        cleanBgCtx.beginPath();
+        cleanBgCtx.roundRect(px - boxW * 0.5, topY, boxW, botY - topY, boxW * 0.35);
+        cleanBgCtx.fill();
       });
+      cleanBgCtx.restore();
     }
 
     spriteImg.onload = () => {
@@ -292,8 +257,8 @@
       if (!spriteReady) return;
 
       const isSelected = idx === selectedIndex;
-      const tempo = isSelected ? 11.0 : 7.2;
-      const phase = idx * 0.82;
+      const tempo = isSelected ? 10.5 : 6.8;
+      const phase = idx * 0.8;
       const beat = Math.sin(t * tempo + phase);
       const groove = Math.cos(t * tempo * 0.5 + phase);
 
@@ -301,19 +266,19 @@
       const ih = spriteImg.naturalHeight;
 
       const srcCenterX = suit.cx * iw;
-      const srcW = iw * 0.088;
+      const srcW = iw * 0.082;
       const srcTop = ih * 0.512;
       const srcBot = ih * 0.814;
       const srcH = srcBot - srcTop;
 
-      const dstW = w * 0.088;
+      const dstW = w * 0.082;
       const dstH = h * (0.814 - 0.512);
       const dstX = suit.cx * w;
       const dstY = h * 0.814;
 
-      const hopY = -Math.abs(beat) * (isSelected ? 15 : 8) * (h / 720);
-      const swayX = groove * (isSelected ? 8 : 4) * (w / 1280);
-      const bodyTilt = groove * (isSelected ? 0.14 : 0.08);
+      const hopY = -Math.abs(beat) * (isSelected ? 13 : 6.5) * (h / 720);
+      const swayX = groove * (isSelected ? 7 : 3.5) * (w / 1280);
+      const bodyTilt = groove * (isSelected ? 0.13 : 0.07);
 
       ctx.save();
       ctx.translate(dstX + swayX, dstY + hopY);
@@ -321,15 +286,15 @@
 
       const legSplitY = -dstH * 0.34;
       const legH = dstH * 0.34;
-      const halfLegW = dstW * 0.24;
+      const halfLegW = dstW * 0.23;
 
       // Left leg
       ctx.save();
       ctx.translate(-dstW * 0.14, legSplitY);
-      ctx.rotate(beat * (isSelected ? 0.48 : 0.28));
+      ctx.rotate(beat * (isSelected ? 0.45 : 0.25));
       ctx.drawImage(
         spriteImg,
-        srcCenterX - srcW * 0.46, srcTop + srcH * 0.66, srcW * 0.46, srcH * 0.34,
+        srcCenterX - srcW * 0.45, srcTop + srcH * 0.66, srcW * 0.45, srcH * 0.34,
         -halfLegW * 0.85, 0, halfLegW, legH
       );
       ctx.restore();
@@ -337,10 +302,10 @@
       // Right leg
       ctx.save();
       ctx.translate(dstW * 0.14, legSplitY);
-      ctx.rotate(-beat * (isSelected ? 0.48 : 0.28));
+      ctx.rotate(-beat * (isSelected ? 0.45 : 0.25));
       ctx.drawImage(
         spriteImg,
-        srcCenterX, srcTop + srcH * 0.66, srcW * 0.46, srcH * 0.34,
+        srcCenterX, srcTop + srcH * 0.66, srcW * 0.45, srcH * 0.34,
         -halfLegW * 0.15, 0, halfLegW, legH
       );
       ctx.restore();
@@ -355,8 +320,8 @@
       // Head nod & tilt
       ctx.save();
       ctx.translate(0, -dstH * 0.68);
-      ctx.rotate(beat * (isSelected ? 0.24 : 0.14));
-      ctx.translate(0, beat * (isSelected ? 3.5 : 1.8) * (h / 720));
+      ctx.rotate(beat * (isSelected ? 0.22 : 0.12));
+      ctx.translate(0, beat * (isSelected ? 3 : 1.5) * (h / 720));
       ctx.drawImage(
         spriteImg,
         srcCenterX - srcW * 0.5, srcTop, srcW, srcH * 0.36,
@@ -366,15 +331,15 @@
 
       // Left arm
       const shoulderY = -dstH * 0.56;
-      const armW = dstW * 0.26;
+      const armW = dstW * 0.25;
       const armH = dstH * 0.32;
 
       ctx.save();
       ctx.translate(-dstW * 0.29, shoulderY);
-      ctx.rotate((isSelected ? -0.78 : -0.32) + beat * (isSelected ? 0.75 : 0.42));
+      ctx.rotate((isSelected ? -0.75 : -0.3) + beat * (isSelected ? 0.72 : 0.38));
       ctx.drawImage(
         spriteImg,
-        srcCenterX - srcW * 0.5, srcTop + srcH * 0.40, srcW * 0.26, srcH * 0.32,
+        srcCenterX - srcW * 0.5, srcTop + srcH * 0.40, srcW * 0.25, srcH * 0.32,
         -armW * 0.75, -armH * 0.15, armW, armH
       );
       ctx.restore();
@@ -382,10 +347,10 @@
       // Right arm
       ctx.save();
       ctx.translate(dstW * 0.29, shoulderY);
-      ctx.rotate((isSelected ? 0.78 : 0.32) - beat * (isSelected ? 0.75 : 0.42));
+      ctx.rotate((isSelected ? 0.75 : 0.3) - beat * (isSelected ? 0.72 : 0.38));
       ctx.drawImage(
         spriteImg,
-        srcCenterX + srcW * 0.24, srcTop + srcH * 0.40, srcW * 0.26, srcH * 0.32,
+        srcCenterX + srcW * 0.25, srcTop + srcH * 0.40, srcW * 0.25, srcH * 0.32,
         -armW * 0.25, -armH * 0.15, armW, armH
       );
       ctx.restore();
