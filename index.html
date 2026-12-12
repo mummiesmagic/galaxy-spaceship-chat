@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Galaxy Spaceship</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #050918;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0c1738 0%, #040712 100%);
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 177.78vh;
+      max-height: 56.25vw;
+      overflow: hidden;
+      background: #07112b;
+    }
+    .layer-1 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .earth-wrap {
+      position: absolute;
+      left: 50%;
+      top: 63%;
+      width: 44%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .layer-2-earth {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      animation: slowEarthSpin 55s linear infinite;
+    }
+    @keyframes slowEarthSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .title-wrap {
+      position: absolute;
+      left: 50%;
+      top: 4%;
+      width: 46%;
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+      animation: logoBob 3.2s ease-in-out infinite;
+    }
+    .layer-3-logo {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @keyframes logoBob {
+      0%, 100% { transform: translate(-50%, 0px); }
+      50% { transform: translate(-50%, -10px); }
+    }
+    .crew-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+    .layer-4-base {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      pointer-events: none;
+    }
+    .char-slot {
+      position: absolute;
+      bottom: 18%;
+      width: 8.2%;
+      height: 43%;
+      border-radius: 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .char-slot.selected {
+      box-shadow: 0 0 0 3px #ffe652, 0 0 22px rgba(255, 230, 82, 0.85);
+      background: rgba(255, 230, 82, 0.12);
+      transform: translateY(-6px);
+    }
+    .limb-anim {
+      animation: limbWave 1.6s ease-in-out infinite;
+    }
+    @keyframes limbWave {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-3px) rotate(-1.5deg); }
+      75% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+    .emotion-badge {
+      margin-top: -26px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(10, 18, 45, 0.9);
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: clamp(10px, 1.15vw, 15px);
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .start-btn-zone {
+      position: absolute;
+      left: 26.5%;
+      bottom: 2.5%;
+      width: 47%;
+      height: 15.5%;
+      border-radius: 999px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+    }
+    .hud-pill {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(8, 16, 40, 0.82);
+      color: #ffe652;
+      border: 1.5px solid rgba(255, 230, 82, 0.55);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="stage" id="stage">
+      <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9) • Tap any Astronaut</div>
+      <img src="layer1.png" alt="Space Background" class="layer-1" />
+      <div class="earth-wrap">
+        <img src="layer2.png" alt="Rotating Earth" class="layer-2-earth" />
+      </div>
+      <div class="title-wrap">
+        <img src="layer3.png" alt="Galaxy Spaceship" class="layer-3-logo" />
+      </div>
+      <div class="crew-stage" id="crewStage">
+        <img src="layer4.png" alt="9 Astronauts and Start Journey" class="layer-4-base" />
+        <button class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey"></button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const SUITS = [
+      { name: "Red Suit", left: "13.2%" },
+      { name: "Blue Suit", left: "22.2%" },
+      { name: "Green Suit", left: "31.2%" },
+      { name: "White Suit", left: "40.2%" },
+      { name: "Purple Suit", left: "49.1%" },
+      { name: "Pink Suit", left: "58.1%" },
+      { name: "Yellow Suit", left: "67.0%" },
+      { name: "Orange Suit", left: "75.9%" },
+      { name: "Cyan Suit", left: "84.9%" }
+    ];
+    const EMOTIONS = [
+      "😄 Laughing", "😠 Angry", "😴 Sleeping Zzz", "🤔 Curious Thinking",
+      "👋 Waving", "😮 Surprised", "😉 Winking", "😊 Shy", "😎 Cool"
+    ];
+    let selectedIndex = 0;
+    const crewStage = document.getElementById("crewStage");
+    const statusPill = document.getElementById("statusPill");
+    const startBtn = document.getElementById("startJourneyBtn");
+    const badges = [];
+
+    function updateStatus() {
+      const suit = SUITS[selectedIndex];
+      statusPill.textContent = `Selected: ${suit.name} (${selectedIndex + 1}/9) • Tap any Astronaut`;
+    }
+
+    SUITS.forEach((suit, idx) => {
+      const slot = document.createElement("div");
+      slot.className = "char-slot limb-anim" + (idx === 0 ? " selected" : "");
+      slot.style.left = suit.left;
+      slot.style.animationDelay = `${(idx * 0.18).toFixed(2)}s`;
+
+      const badge = document.createElement("div");
+      badge.className = "emotion-badge";
+      badge.textContent = EMOTIONS[idx % EMOTIONS.length];
+      badges.push(badge);
+
+      slot.appendChild(badge);
+      slot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".char-slot").forEach((el) => el.classList.remove("selected"));
+        slot.classList.add("selected");
+        selectedIndex = idx;
+        badge.textContent = EMOTIONS[Math.floor(Math.random() * EMOTIONS.length)];
+        updateStatus();
+      });
+      crewStage.appendChild(slot);
+    });
+
+    setInterval(() => {
+      badges.forEach((badge) => {
+        if (Math.random() < 0.45) {
+          badge.textContent = EMOTIONS[Math.floor(Math.random() * EMOTIONS.length)];
+        }
+      });
+    }, 2200);
+
+    startBtn.addEventListener("click", () => {
+      const chosen = SUITS[selectedIndex];
+      localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, ...chosen }));
+      statusPill.textContent = `Launching with ${chosen.name}! Next: Rotating Earth & Launchpad`;
+    });
+
+    updateStatus();
+  </script>
+</body>
+</html>
