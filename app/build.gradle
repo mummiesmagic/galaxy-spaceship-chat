@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mummiesmagic.galaxyspaceship'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mummiesmagic.galaxyspaceship"
+        minSdk 24
+        targetSdk 34
+        versionCode 43
+        versionName "43.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
