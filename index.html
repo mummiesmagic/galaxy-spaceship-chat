@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Dance Crew v7</title>
+  <title>Galaxy Spaceship — Pure Dance v8</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -134,12 +134,12 @@
   <div class="viewport">
     <div class="stage" id="stage">
       <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-      <img src="layer1.png?v=7" alt="Space Background" class="layer-1" />
+      <img src="layer1.png?v=8" alt="Space Background" class="layer-1" />
       <div class="earth-wrap">
-        <img src="layer2.png?v=7" alt="Rotating Earth" class="layer-2-earth" />
+        <img src="layer2.png?v=8" alt="Rotating Earth" class="layer-2-earth" />
       </div>
       <div class="title-wrap">
-        <img src="layer3.png?v=7" alt="Galaxy Spaceship" class="layer-3-logo" />
+        <img src="layer3.png?v=8" alt="Galaxy Spaceship" class="layer-3-logo" />
       </div>
       <div class="crew-stage" id="crewStage">
         <canvas id="danceCanvas"></canvas>
@@ -149,9 +149,9 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=7")) {
+    if (!window.location.search.includes("v=8")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "7");
+      url.searchParams.set("v", "8");
       window.location.replace(url.toString());
     }
 
@@ -176,11 +176,29 @@
 
     const spriteImg = new Image();
     spriteImg.crossOrigin = "anonymous";
-    spriteImg.src = "layer4.png?v=7";
+    spriteImg.src = "layer4.png?v=8";
 
     const cleanBgCanvas = document.createElement("canvas");
     const cleanBgCtx = cleanBgCanvas.getContext("2d");
     let spriteReady = false;
+
+    function sampleAvgColor(imgCanvas, x, y, r) {
+      const sx = Math.max(0, Math.floor(x - r));
+      const sy = Math.max(0, Math.floor(y - r));
+      const sw = Math.min(imgCanvas.width - sx, Math.ceil(r * 2));
+      const sh = Math.min(imgCanvas.height - sy, Math.ceil(r * 2));
+      if (sw <= 0 || sh <= 0) return "rgb(140, 130, 190)";
+      const data = imgCanvas.getContext("2d").getImageData(sx, sy, sw, sh).data;
+      let rr = 0, gg = 0, bb = 0, count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        rr += data[i];
+        gg += data[i + 1];
+        bb += data[i + 2];
+        count++;
+      }
+      if (!count) return "rgb(140, 130, 190)";
+      return `rgb(${Math.round(rr / count)}, ${Math.round(gg / count)}, ${Math.round(bb / count)})`;
+    }
 
     function buildCleanFloor(w, h) {
       if (!spriteReady || w < 1 || h < 1) return;
@@ -189,23 +207,25 @@
       cleanBgCtx.clearRect(0, 0, w, h);
       cleanBgCtx.drawImage(spriteImg, 0, 0, w, h);
 
-      // Paint over static characters using horizontal floor strips beside each character so no static avatar shows behind
+      // Replace each static character spot with smooth floor/surface gradient so no static avatar shows behind
       SUITS.forEach((s) => {
         const px = s.cx * w;
         const boxW = w * 0.088;
         const topY = h * 0.505;
+        const midY = h * 0.725;
         const botY = h * 0.818;
-        const leftSampleX = Math.max(0, px - boxW * 0.65);
-        const rightSampleX = Math.min(w - 2, px + boxW * 0.65);
 
-        // Upper space/earth area behind head & torso
-        const midY = h * 0.66;
-        cleanBgCtx.drawImage(spriteImg, leftSampleX, topY, 2, midY - topY, px - boxW * 0.5, topY, boxW * 0.5, midY - topY);
-        cleanBgCtx.drawImage(spriteImg, rightSampleX, topY, 2, midY - topY, px, topY, boxW * 0.5, midY - topY);
+        const topCol = sampleAvgColor(cleanBgCanvas, px, topY - h * 0.01, 4);
+        const midCol = sampleAvgColor(cleanBgCanvas, px - boxW * 0.55, midY, 4);
+        const botCol = sampleAvgColor(cleanBgCanvas, px - boxW * 0.55, botY + h * 0.008, 4);
 
-        // Lower floor area behind legs & feet
-        cleanBgCtx.drawImage(spriteImg, leftSampleX, midY, 2, botY - midY, px - boxW * 0.5, midY, boxW * 0.5, botY - midY);
-        cleanBgCtx.drawImage(spriteImg, rightSampleX, midY, 2, botY - midY, px, midY, boxW * 0.5, botY - midY);
+        const grad = cleanBgCtx.createLinearGradient(0, topY, 0, botY);
+        grad.addColorStop(0, topCol);
+        grad.addColorStop(0.68, midCol);
+        grad.addColorStop(1, botCol);
+
+        cleanBgCtx.fillStyle = grad;
+        cleanBgCtx.fillRect(px - boxW * 0.5, topY, boxW, botY - topY);
       });
     }
 
