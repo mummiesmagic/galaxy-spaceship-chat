@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — v42</title>
+  <title>Galaxy Spaceship — v43</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -35,8 +35,9 @@
 
     /* SCENE 1: CREW SELECTION (EARTH HOMEPAGE) */
     #scene1 {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      width: 100%;
+      height: 100%;
       z-index: 10;
     }
     .layer-1 {
@@ -96,15 +97,14 @@
       width: 100%;
       height: 100%;
       z-index: 5;
-      touch-action: manipulation;
-      cursor: pointer;
+      pointer-events: none;
     }
 
     .top-left-MF {
       position: absolute;
       top: 7px;
       left: 10px;
-      z-index: 99;
+      z-index: 120;
       display: flex;
       gap: 5px;
       align-items: center;
@@ -113,7 +113,7 @@
       padding: 4px 9px;
       border-radius: 999px;
       border: 2px solid #ffe652;
-      background: rgba(11, 36, 89, 0.94);
+      background: rgba(11, 36, 89, 0.96);
       color: #ffe652;
       font-size: 10.5px;
       font-weight: 900;
@@ -125,8 +125,8 @@
       top: 7px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 20;
-      background: rgba(8, 16, 40, 0.85);
+      z-index: 80;
+      background: rgba(8, 16, 40, 0.88);
       color: #ffe652;
       border: 1.5px solid rgba(255, 230, 82, 0.55);
       padding: 3px 10px;
@@ -140,11 +140,11 @@
       position: absolute;
       top: 7px;
       right: 10px;
-      z-index: 99;
+      z-index: 120;
       padding: 4px 10px;
       border-radius: 999px;
       border: 2px solid #ffe652;
-      background: rgba(11, 36, 89, 0.92);
+      background: rgba(11, 36, 89, 0.96);
       color: #ffe652;
       font-size: 10px;
       font-weight: 800;
@@ -157,7 +157,7 @@
       left: 50%;
       bottom: 3.5%;
       transform: translateX(-50%);
-      z-index: 99;
+      z-index: 120;
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
@@ -766,16 +766,16 @@
           <button type="button" class="mf-circle-btn" onclick="stopMusicPlayback()" title="Stop Song">CM</button>
           <button type="button" class="mf-circle-btn" onclick="openFriendsListModal()" title="Saved Friends List">F</button>
         </div>
-        <div class="hud-pill" id="statusPill">v42 • Red Suit (1/9)</div>
+        <div class="hud-pill" id="statusPill">v43 • Red Suit (1/9)</div>
         <button type="button" class="profile-top-btn" onclick="openProfileModal(userAccount.name || 'My Profile', true)">👤 Profile & Friends</button>
         <input type="file" id="musicFileInput" accept="audio/*" style="display:none;" onchange="handleMusicFile(event)" />
 
-        <img src="layer1.png?v=42" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=43" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=42" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=43" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=42" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=43" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
 
@@ -793,7 +793,7 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=42" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <img src="launch_sky.png?v=43" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToCrewBtn" onclick="window.goScene(1)" aria-label="Back">❮</button>
         <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" onclick="window.goScene(3)" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
@@ -802,17 +802,17 @@
 
       <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=42" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <img src="space_arc_bg.png?v=43" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
         <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" onclick="window.goScene(2)" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">v42 • Tap Any Planet to Fly & Zoom Inside!</div>
+        <div class="top-pill" id="spaceHint">v43 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=42" alt="Planet Surface" class="planet-surface-bg" />
+        <img id="surfaceBgImg" src="surface_moon.png?v=43" alt="Planet Surface" class="planet-surface-bg" />
         <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" onclick="window.goScene(3)" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">v42 • Rocket Landing on Planet Surface...</div>
+        <div class="top-pill" id="surfaceHint">v43 • Rocket Landing on Planet Surface...</div>
 
         <button type="button" class="weather-top-btn" id="weatherTopBtn" onclick="toggleWeatherMenu()">W</button>
         <button type="button" class="planet-info-i-btn" id="planetInfoIBtn" onclick="openPlanetLocatorModal()">I</button>
@@ -895,7 +895,7 @@
       <div class="theme-strip" id="themeStrip"></div>
 
       <div class="profile-frame-box">
-        <img id="profileThemeBg" src="profile_easter.png?v=42" alt="Profile Layout" class="profile-bg-preview" />
+        <img id="profileThemeBg" src="profile_easter.png?v=43" alt="Profile Layout" class="profile-bg-preview" />
         <div class="profile-content">
           <div class="avatar-pick-box" onclick="document.getElementById('galleryFileInput').click()">
             <img id="profileAvatarImg" style="display:none;" alt="Avatar" />
@@ -1054,7 +1054,7 @@
         var im = new Image();
         var ent = { img: im, loaded: false };
         im.onload = function () { ent.loaded = true; };
-        im.src = dc.file + "?v=42";
+        im.src = dc.file + "?v=43";
         decoSprites[dc.id] = ent;
       })(DECORATIONS[di]);
     }
@@ -1111,15 +1111,9 @@
           }
         }
       }
-      if (typeof userAccount.profileSoundOn !== "boolean") {
-        userAccount.profileSoundOn = true;
-      }
-      if (!userAccount.favorites || typeof userAccount.favorites !== "object") {
-        userAccount.favorites = {};
-      }
-      if (userAccount.apiKeyUrl) {
-        FIREBASE_DB_URL = userAccount.apiKeyUrl;
-      }
+      if (typeof userAccount.profileSoundOn !== "boolean") userAccount.profileSoundOn = true;
+      if (!userAccount.favorites || typeof userAccount.favorites !== "object") userAccount.favorites = {};
+      if (userAccount.apiKeyUrl) FIREBASE_DB_URL = userAccount.apiKeyUrl;
     } catch (e) {}
 
     var claimedRelationsRegistry = {};
@@ -1155,9 +1149,7 @@
 
     function playSavedSong(srcUrl) {
       if (!srcUrl || !userAccount.profileSoundOn) return;
-      if (bgAudio.src !== srcUrl) {
-        bgAudio.src = srcUrl;
-      }
+      if (bgAudio.src !== srcUrl) bgAudio.src = srcUrl;
       bgAudio.play().catch(function () {});
     }
 
@@ -1327,11 +1319,8 @@
           var myKey = (userAccount.name || playerId).toLowerCase();
           fetch(FIREBASE_DB_URL.replace(/\/$/, "") + "/invites/" + encodeURIComponent(myKey) + ".json", { method: "DELETE" }).catch(function () {});
         }
-        if (activeScene !== 4) {
-          window.goScene(4);
-        } else {
-          resetSurfaceState();
-        }
+        if (activeScene !== 4) window.goScene(4);
+        else resetSurfaceState();
       };
 
       var noBtn = document.createElement("button");
@@ -1642,9 +1631,7 @@
     function getActivePartnerRelation() {
       for (var i = 0; i < userAccount.friends.length; i++) {
         var fr = userAccount.friends[i];
-        if (fr.relation === "Wife" || fr.relation === "Husband") {
-          return fr;
-        }
+        if (fr.relation === "Wife" || fr.relation === "Husband") return fr;
       }
       return null;
     }
@@ -1667,7 +1654,6 @@
         })(PROFILE_THEMES[i]);
       }
 
-      // ON / OFF profile sound button right after New Year
       var soundBtn = document.createElement("button");
       soundBtn.type = "button";
       var isSoundOn = !!userAccount.profileSoundOn;
@@ -1680,7 +1666,7 @@
       for (var tIdx = 0; tIdx < PROFILE_THEMES.length; tIdx++) {
         if (PROFILE_THEMES[tIdx].id === userAccount.themeId) curTheme = PROFILE_THEMES[tIdx];
       }
-      document.getElementById("profileThemeBg").src = curTheme.file + "?v=42";
+      document.getElementById("profileThemeBg").src = curTheme.file + "?v=43";
 
       var avImg = document.getElementById("profileAvatarImg");
       var avPh = document.getElementById("profileAvatarPlaceholder");
@@ -1840,11 +1826,8 @@
       if (isViewingOwnProfile) return;
       var target = activeInspectUsername || "Partner";
       var idx = userAccount.blocked.indexOf(target);
-      if (idx === -1) {
-        userAccount.blocked.push(target);
-      } else {
-        userAccount.blocked.splice(idx, 1);
-      }
+      if (idx === -1) userAccount.blocked.push(target);
+      else userAccount.blocked.splice(idx, 1);
       persistAccount();
       renderProfileModalUI();
     }
@@ -1872,28 +1855,15 @@
         return xName.toLowerCase() !== regKey;
       });
 
-      userAccount.friends.push({
-        username: uname,
-        relation: rel
-      });
+      userAccount.friends.push({ username: uname, relation: rel });
 
       if (!livePresenceMap[regKey]) {
-        livePresenceMap[regKey] = {
-          online: true,
-          planetIndex: currentPlanetIndex,
-          lastSeen: Date.now()
-        };
+        livePresenceMap[regKey] = { online: true, planetIndex: currentPlanetIndex, lastSeen: Date.now() };
       }
 
       if (isExclusiveRel) {
-        if (userAccount.engageStatus === "None") {
-          userAccount.engageStatus = "Engaged";
-        }
-        claimedRelationsRegistry[regKey] = {
-          ownerId: playerId,
-          relation: rel,
-          status: userAccount.engageStatus
-        };
+        if (userAccount.engageStatus === "None") userAccount.engageStatus = "Engaged";
+        claimedRelationsRegistry[regKey] = { ownerId: playerId, relation: rel, status: userAccount.engageStatus };
       }
 
       inp.value = "";
@@ -1954,10 +1924,10 @@
     pngLayers.rocket.img.onload = function () { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = function () { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=42";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=42";
-    pngLayers.rocket.img.src = "rocket_body.png?v=42";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=42";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=43";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=43";
+    pngLayers.rocket.img.src = "rocket_body.png?v=43";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=43";
 
     var planetSprites = {};
     for (var pi = 0; pi < PLANETS.length; pi++) {
@@ -1965,7 +1935,7 @@
         var im = new Image();
         var entry = { img: im, loaded: false };
         im.onload = function () { entry.loaded = true; };
-        im.src = pl.file + "?v=42";
+        im.src = pl.file + "?v=43";
         planetSprites[pl.id] = entry;
       })(PLANETS[pi]);
     }
@@ -1987,12 +1957,13 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = "v42 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
+      statusPill.textContent = "v43 • " + SUITS[selectedIndex].name + " (" + (selectedIndex + 1) + "/9)";
     }
 
-    danceCanvas.addEventListener("pointerdown", function (e) {
+    stage.addEventListener("pointerdown", function (e) {
       if (activeScene !== 1) return;
-      var rect = danceCanvas.getBoundingClientRect();
+      if (e.target.closest("button") || e.target.closest(".modal-backdrop")) return;
+      var rect = stage.getBoundingClientRect();
       var nx = (e.clientX - rect.left) / rect.width;
       var ny = (e.clientY - rect.top) / rect.height;
 
@@ -2091,9 +2062,7 @@
       var modes = ["snow", "lightning", "fog", "rainbow", "clear"];
       for (var i = 0; i < modes.length; i++) {
         var el = document.getElementById("w-" + modes[i]);
-        if (el) {
-          el.className = "w-opt-btn" + (modes[i] === mode ? " active" : "");
-        }
+        if (el) el.className = "w-opt-btn" + (modes[i] === mode ? " active" : "");
       }
     }
 
@@ -2117,12 +2086,7 @@
           btn.className = "deco-chip";
           btn.textContent = item.label;
           btn.onclick = function () {
-            surfaceState.draftDeco = {
-              id: item.id,
-              nx: 0.65,
-              ny: 0.76,
-              scale: 1.0
-            };
+            surfaceState.draftDeco = { id: item.id, nx: 0.65, ny: 0.76, scale: 1.0 };
           };
           decoItemsRow.appendChild(btn);
         })(DECORATIONS[i]);
@@ -2140,12 +2104,7 @@
       if (!draft) return;
       var pid = PLANETS[currentPlanetIndex].id;
       if (!lockedPlanetDecos[pid]) lockedPlanetDecos[pid] = [];
-      lockedPlanetDecos[pid].push({
-        id: draft.id,
-        nx: draft.nx,
-        ny: draft.ny,
-        scale: draft.scale
-      });
+      lockedPlanetDecos[pid].push({ id: draft.id, nx: draft.nx, ny: draft.ny, scale: draft.scale });
       surfaceState.draftDeco = null;
       decoTray.style.display = "none";
       persistAccount();
@@ -2170,7 +2129,7 @@
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "v42 • Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v43 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -2325,7 +2284,7 @@
 
     function resetSurfaceState() {
       var planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = planet.surface + "?v=42";
+      surfaceBgImg.src = planet.surface + "?v=43";
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
@@ -2541,9 +2500,7 @@
       var nx = x / rect.width;
       var ny = y / rect.height;
 
-      if (st.activePointers[e.pointerId]) {
-        st.activePointers[e.pointerId] = { x: x, y: y };
-      }
+      if (st.activePointers[e.pointerId]) st.activePointers[e.pointerId] = { x: x, y: y };
 
       if (st.draftDeco) {
         var ptrKeys = Object.keys(st.activePointers);
@@ -2571,9 +2528,7 @@
     function handleSurfacePointerEnd(e) {
       var st = surfaceState;
       delete st.activePointers[e.pointerId];
-      if (Object.keys(st.activePointers).length < 2) {
-        st._pinchStartDist = null;
-      }
+      if (Object.keys(st.activePointers).length < 2) st._pinchStartDist = null;
       if (st.isDraggingAstro) {
         st.isDraggingAstro = false;
         syncRoomState();
@@ -2681,9 +2636,7 @@
         ctx.fillStyle = fogGrad;
         ctx.fillRect(0, 0, w, h);
       } else if (mode === "lightning") {
-        if (Math.random() < dt * 1.45) {
-          surfaceState.lightningFlashTimer = 0.14;
-        }
+        if (Math.random() < dt * 1.45) surfaceState.lightningFlashTimer = 0.14;
         if (surfaceState.lightningFlashTimer > 0) {
           surfaceState.lightningFlashTimer -= dt;
           ctx.fillStyle = "rgba(235, 248, 255, 0.52)";
@@ -3334,9 +3287,7 @@
         var curY = startY + (landingY - startY) * ease;
 
         spawnFlameTo(st.flames, curX, curY + 6, 1.25);
-        if (st.descentProgress > 0.55) {
-          spawnSmokeTo(st.smoke, curX, landingY, (st.descentProgress - 0.55) * 2.4);
-        }
+        if (st.descentProgress > 0.55) spawnSmokeTo(st.smoke, curX, landingY, (st.descentProgress - 0.55) * 2.4);
 
         if (st.descentProgress >= 1) {
           st.rocketStatus = "landed";
@@ -3353,9 +3304,7 @@
         st.rocketOffsetY -= h * 0.52 * dt;
         var ryNow = landingY - st.rocketOffsetY;
         spawnFlameTo(st.flames, parkedX, ryNow + 6, 1.2);
-        if (st.rocketOffsetY < h * 0.25) {
-          spawnSmokeTo(st.smoke, parkedX, landingY, 1.0);
-        }
+        if (st.rocketOffsetY < h * 0.25) spawnSmokeTo(st.smoke, parkedX, landingY, 1.0);
         if (st.rocketOffsetY <= 0) {
           st.rocketOffsetY = 0;
           st.rocketStatus = "landed";
@@ -3421,13 +3370,8 @@
 
       var curPlanetId = PLANETS[currentPlanetIndex].id;
       var savedList = lockedPlanetDecos[curPlanetId] || [];
-      for (var li = 0; li < savedList.length; li++) {
-        drawDecorationItem(pCtx, savedList[li], w, h, t);
-      }
-
-      if (st.draftDeco) {
-        drawDecorationItem(pCtx, st.draftDeco, w, h, t);
-      }
+      for (var li = 0; li < savedList.length; li++) drawDecorationItem(pCtx, savedList[li], w, h, t);
+      if (st.draftDeco) drawDecorationItem(pCtx, st.draftDeco, w, h, t);
 
       for (var smi = st.smoke.length - 1; smi >= 0; smi--) {
         var sm = st.smoke[smi];
@@ -3452,9 +3396,7 @@
         var rx = (rp.nx || 0.68) * w;
         var ry = (rp.ny || 0.78) * h;
         drawAstronautCharacter(pCtx, suitObj, rx, ry, astroScale, t, false, true);
-        if (rp.msg) {
-          drawChatBubble(pCtx, rp.msg, rx, ry - 72 * astroScale, true);
-        }
+        if (rp.msg) drawChatBubble(pCtx, rp.msg, rx, ry - 72 * astroScale, true);
       }
 
       if (st.demoPartnerActive && remoteKeys.length === 0) {
@@ -3473,10 +3415,7 @@
         var ay = (landingY - h * 0.05) + (targetAy - (landingY - h * 0.05)) * p;
 
         drawAstronautCharacter(pCtx, SUITS[selectedIndex], ax, ay, astroScale, t, p < 1, true);
-
-        if (st.myMessageTimer > 0 && st.myMessage) {
-          drawChatBubble(pCtx, st.myMessage, ax, ay - 72 * astroScale, false);
-        }
+        if (st.myMessageTimer > 0 && st.myMessage) drawChatBubble(pCtx, st.myMessage, ax, ay - 72 * astroScale, false);
       }
 
       renderWeatherOverlay(pCtx, w, h, dt, t, st.weatherMode);
@@ -3490,4 +3429,27 @@
       var rect = stage.getBoundingClientRect();
 
       if (activeScene === 1) {
-        dCtx.clearRect(0, 0
+        dCtx.clearRect(0, 0, rect.width, rect.height);
+        for (var i = 0; i < SUITS.length; i++) drawDancingAstronaut(SUITS[i], i, rect.width, rect.height, t);
+      } else if (activeScene === 2) {
+        lCtx.clearRect(0, 0, rect.width, rect.height);
+        renderScene2(rect.width, rect.height, dt, t);
+      } else if (activeScene === 3 && !scene4Transitioned) {
+        sCtx.clearRect(0, 0, rect.width, rect.height);
+        renderScene3(rect.width, rect.height, dt, t);
+      } else if (activeScene === 4) {
+        pCtx.clearRect(0, 0, rect.width, rect.height);
+        renderScene4(rect.width, rect.height, dt, t);
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    updateGmailButtonUI();
+    publishMyPresence();
+    applySceneVisibility();
+    updateStatus();
+    if (userAccount.songDataUrl && userAccount.profileSoundOn) playSavedSong(userAccount.songDataUrl);
+    requestAnimationFrame(mainLoop);
+  </script>
+</body>
+</html>
