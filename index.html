@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Launchpad v21</title>
+  <title>Galaxy Spaceship — Launchpad v22</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -38,12 +38,6 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      transition: opacity 0.45s ease, transform 0.55s ease;
-    }
-    #scene1.zoom-out {
-      opacity: 0;
-      transform: scale(1.65);
-      pointer-events: none;
     }
     .layer-1 {
       position: absolute;
@@ -115,7 +109,7 @@
       left: 50%;
       bottom: 4.5%;
       transform: translateX(-50%);
-      z-index: 15;
+      z-index: 30;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -136,17 +130,8 @@
       font-weight: 900;
       letter-spacing: 0.3px;
       white-space: nowrap;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .start-btn-zone::before {
-      content: "";
-      position: absolute;
-      top: 4px;
-      left: 10%;
-      right: 10%;
-      height: 36%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+    .start-btn-zone * {
       pointer-events: none;
     }
     .play-tri {
@@ -156,13 +141,6 @@
       border-bottom: clamp(6px, 0.8vw, 10px) solid transparent;
       border-left: clamp(10px, 1.3vw, 16px) solid #120a00;
       display: inline-block;
-    }
-    .start-btn-zone:active {
-      transform: translateX(-50%) translateY(3px);
-      box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.65),
-        0 2px 0 #140c00,
-        0 5px 12px rgba(0, 0, 0, 0.45);
     }
     .hud-pill {
       position: absolute;
@@ -183,16 +161,11 @@
 
     /* SCENE 2: PNG LAYERED 360 LAUNCHPAD */
     #scene2 {
+      display: none;
       position: absolute;
       inset: 0;
-      z-index: 20;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-    #scene2.active {
-      opacity: 1;
-      pointer-events: auto;
+      z-index: 40;
+      background: #061029;
     }
     .launch-sky-img {
       position: absolute;
@@ -216,7 +189,7 @@
       position: absolute;
       top: 12px;
       left: 14px;
-      z-index: 25;
+      z-index: 50;
       width: clamp(34px, 4.2vw, 46px);
       height: clamp(34px, 4.2vw, 46px);
       border-radius: 50%;
@@ -231,15 +204,12 @@
       justify-content: center;
       cursor: pointer;
     }
-    .back-btn:active {
-      transform: scale(0.92);
-    }
     .launch-hint {
       position: absolute;
       top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 25;
+      z-index: 50;
       background: rgba(7, 17, 43, 0.84);
       color: #ffe652;
       border: 1.5px solid rgba(255, 230, 82, 0.65);
@@ -258,12 +228,12 @@
       <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
         <div class="hud-pill" id="statusPill">Selected: Red Suit (1/9)</div>
-        <img src="layer1.png?v=21" alt="Space Background" class="layer-1" />
+        <img src="layer1.png?v=22" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=21" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=22" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=21" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=22" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <div class="crew-stage" id="crewStage">
           <canvas id="danceCanvas"></canvas>
@@ -276,7 +246,7 @@
 
       <!-- SCENE 2: PNG LAYERS (launch_sky.png, earth_dome.png, launchpad_pad.png, rocket_body.png) -->
       <div id="scene2">
-        <img src="launch_sky.png?v=21" alt="Launch Sky" class="launch-sky-img" />
+        <img src="launch_sky.png?v=22" alt="Launch Sky" class="launch-sky-img" />
         <button type="button" class="back-btn" id="backToCrewBtn" aria-label="Back">❮</button>
         <div class="launch-hint" id="launchHint">Tap the Rocket to Board & Launch!</div>
         <canvas id="launchCanvas"></canvas>
@@ -285,9 +255,9 @@
   </div>
 
   <script>
-    if (!window.location.search.includes("v=21")) {
+    if (!window.location.search.includes("v=22")) {
       const url = new URL(window.location.href);
-      url.searchParams.set("v", "21");
+      url.searchParams.set("v", "22");
       window.location.replace(url.toString());
     }
 
@@ -305,7 +275,7 @@
 
     let selectedIndex = 0;
     let activeScene = 1;
-    let isTransitioning = false;
+    let lastSwitchTime = 0;
 
     const stage = document.getElementById("stage");
     const scene1 = document.getElementById("scene1");
@@ -330,9 +300,9 @@
     pngLayers.pad.img.onload = () => { pngLayers.pad.loaded = true; };
     pngLayers.rocket.img.onload = () => { pngLayers.rocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=21";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=21";
-    pngLayers.rocket.img.src = "rocket_body.png?v=21";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=22";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=22";
+    pngLayers.rocket.img.src = "rocket_body.png?v=22";
 
     function resizeAll() {
       const rect = stage.getBoundingClientRect();
@@ -352,7 +322,7 @@
     }
 
     danceCanvas.addEventListener("pointerdown", (e) => {
-      if (activeScene !== 1 || isTransitioning) return;
+      if (activeScene !== 1) return;
       const rect = danceCanvas.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
@@ -446,41 +416,46 @@
       } catch (e) {}
     }
 
-    function openScene2() {
-      if (isTransitioning || activeScene === 2) return;
-      isTransitioning = true;
+    function goToLaunchpad() {
+      const now = Date.now();
+      if (now - lastSwitchTime < 300) return;
+      lastSwitchTime = now;
+
       const chosen = SUITS[selectedIndex];
       try {
         localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: chosen.name }));
       } catch (e) {}
 
-      resetLaunchState();
-      resizeAll();
-      scene1.classList.add("zoom-out");
       activeScene = 2;
-      scene2.classList.add("active");
-      setTimeout(() => {
-        isTransitioning = false;
-      }, 450);
+      resetLaunchState();
+      scene1.style.display = "none";
+      scene2.style.display = "block";
+      resizeAll();
     }
 
-    startBtn.addEventListener("pointerdown", (e) => {
-      e.stopPropagation();
-      openScene2();
-    });
-    startBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openScene2();
-    });
+    function goBackToCrew() {
+      const now = Date.now();
+      if (now - lastSwitchTime < 300) return;
+      lastSwitchTime = now;
 
-    backBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (err) {}
       activeScene = 1;
-      isTransitioning = false;
-      scene2.classList.remove("active");
-      scene1.classList.remove("zoom-out");
-    });
+      scene2.style.display = "none";
+      scene1.style.display = "block";
+      resizeAll();
+    }
+
+    startBtn.addEventListener("click", goToLaunchpad);
+    startBtn.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      goToLaunchpad();
+    }, { passive: false });
+
+    backBtn.addEventListener("click", goBackToCrew);
+    backBtn.addEventListener("touchend", (e) => {
+      e.preventDefault();
+      goBackToCrew();
+    }, { passive: false });
 
     launchCanvas.addEventListener("pointerdown", (e) => {
       if (activeScene !== 2 || launchState.phase !== "idle") return;
@@ -488,7 +463,7 @@
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
 
-      if (nx >= 0.30 && nx <= 0.70 && ny >= 0.10 && ny <= 0.85) {
+      if (nx >= 0.25 && nx <= 0.75 && ny >= 0.10 && ny <= 0.88) {
         launchState.phase = "boarding";
         launchState.phaseTimer = 0;
         launchHint.textContent = `${SUITS[selectedIndex].name} Boarding Rocket...`;
