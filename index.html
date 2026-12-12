@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>Galaxy Spaceship — Planet Surface & Chatroom v32</title>
+  <title>Galaxy Spaceship — v33</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
@@ -354,16 +354,16 @@
     <div class="stage" id="stage">
       <!-- SCENE 1: CREW SELECTION -->
       <div id="scene1">
-        <div class="hud-pill" id="statusPill">v32 • Selected: Red Suit (1/9)</div>
-        <img src="layer1.png?v=32" alt="Space Background" class="layer-1" />
+        <div class="hud-pill" id="statusPill">v33 • Selected: Red Suit (1/9)</div>
+        <img src="layer1.png?v=33" alt="Space Background" class="layer-1" />
         <div class="earth-wrap">
-          <img src="layer2.png?v=32" alt="Rotating Earth" class="layer-2-earth" />
+          <img src="layer2.png?v=33" alt="Rotating Earth" class="layer-2-earth" />
         </div>
         <div class="title-wrap">
-          <img src="layer3.png?v=32" alt="Galaxy Spaceship" class="layer-3-logo" />
+          <img src="layer3.png?v=33" alt="Galaxy Spaceship" class="layer-3-logo" />
         </div>
         <canvas id="danceCanvas"></canvas>
-        <button type="button" class="start-btn-zone" id="startJourneyBtn" aria-label="Start Journey">
+        <button type="button" class="start-btn-zone" id="startJourneyBtn" onclick="window.goScene && window.goScene(2)" aria-label="Start Journey">
           <span>Start Journey</span>
           <span class="play-tri"></span>
         </button>
@@ -371,26 +371,26 @@
 
       <!-- SCENE 2: LAUNCHPAD -->
       <div id="scene2">
-        <img src="launch_sky.png?v=32" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
-        <button type="button" class="nav-circle-btn left" id="backToCrewBtn" aria-label="Back">❮</button>
-        <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" aria-label="Next to Space">❯</button>
+        <img src="launch_sky.png?v=33" alt="Launch Sky" class="launch-sky-img" onerror="this.style.display='none'" />
+        <button type="button" class="nav-circle-btn left" id="backToCrewBtn" onclick="window.goScene && window.goScene(1)" aria-label="Back">❮</button>
+        <button type="button" class="nav-circle-btn right" id="nextToSpaceBtn" onclick="window.goScene && window.goScene(3)" aria-label="Next to Space">❯</button>
         <div class="top-pill" id="launchHint">Tap the Rocket to Board & Launch!</div>
         <canvas id="launchCanvas"></canvas>
       </div>
 
       <!-- SCENE 3: SPACE ARC & PLANETS -->
       <div id="scene3">
-        <img src="space_arc_bg.png?v=32" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
-        <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" aria-label="Back to Launchpad">❮</button>
-        <div class="top-pill" id="spaceHint">v32 • Tap Any Planet to Fly & Zoom Inside!</div>
+        <img src="space_arc_bg.png?v=33" alt="Deep Space Arc" class="space-arc-bg" onerror="this.style.display='none'" />
+        <button type="button" class="nav-circle-btn left" id="backToLaunchBtn" onclick="window.goScene && window.goScene(2)" aria-label="Back to Launchpad">❮</button>
+        <div class="top-pill" id="spaceHint">v33 • Tap Any Planet to Fly & Zoom Inside!</div>
         <canvas id="spaceCanvas"></canvas>
       </div>
 
       <!-- SCENE 4: PLANET SURFACE & CHATROOM -->
       <div id="scene4">
-        <img id="surfaceBgImg" src="surface_moon.png?v=32" alt="Planet Surface" class="planet-surface-bg" />
-        <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" aria-label="Back to Orbit">❮</button>
-        <div class="top-pill" id="surfaceHint">v32 • Rocket Landing on Planet Surface...</div>
+        <img id="surfaceBgImg" src="surface_moon.png?v=33" alt="Planet Surface" class="planet-surface-bg" />
+        <button type="button" class="nav-circle-btn left" id="backToSpaceBtn" onclick="window.goScene && window.goScene(3)" aria-label="Back to Orbit">❮</button>
+        <div class="top-pill" id="surfaceHint">v33 • Rocket Landing on Planet Surface...</div>
         <div class="surface-controls" id="surfaceControls"></div>
         <canvas id="surfaceCanvas"></canvas>
         <form class="chat-bar" id="chatForm" autocomplete="off">
@@ -402,6 +402,25 @@
   </div>
 
   <script>
+    // Safe polyfill for CanvasRenderingContext2D.prototype.roundRect on all Android browsers
+    if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        if (typeof r === "number") r = { tl: r, tr: r, br: r, bl: r };
+        else r = Object.assign({ tl: 0, tr: 0, br: 0, bl: 0 }, r);
+        this.moveTo(x + r.tl, y);
+        this.lineTo(x + w - r.tr, y);
+        this.quadraticCurveTo(x + w, y, x + w, y + r.tr);
+        this.lineTo(x + w, y + h - r.br);
+        this.quadraticCurveTo(x + w, y + h, x + w - r.br, y + h);
+        this.lineTo(x + r.bl, y + h);
+        this.quadraticCurveTo(x, y + h, x, y + h - r.bl);
+        this.lineTo(x, y + r.tl);
+        this.quadraticCurveTo(x, y, x + r.tl, y);
+        this.closePath();
+        return this;
+      };
+    }
+
     const FIREBASE_DB_URL = "";
 
     const SUITS = [
@@ -447,12 +466,6 @@
 
     const surfaceBgImg = document.getElementById("surfaceBgImg");
     const statusPill = document.getElementById("statusPill");
-    const startBtn = document.getElementById("startJourneyBtn");
-    const backToCrewBtn = document.getElementById("backToCrewBtn");
-    const nextToSpaceBtn = document.getElementById("nextToSpaceBtn");
-    const backToLaunchBtn = document.getElementById("backToLaunchBtn");
-    const backToSpaceBtn = document.getElementById("backToSpaceBtn");
-
     const launchHint = document.getElementById("launchHint");
     const spaceHint = document.getElementById("spaceHint");
     const surfaceHint = document.getElementById("surfaceHint");
@@ -483,17 +496,17 @@
     pngLayers.rocket.img.onload = () => { pngLayers.rocket.loaded = true; };
     pngLayers.spaceRocket.img.onload = () => { pngLayers.spaceRocket.loaded = true; };
 
-    pngLayers.earthDome.img.src = "earth_dome.png?v=32";
-    pngLayers.pad.img.src = "launchpad_pad.png?v=32";
-    pngLayers.rocket.img.src = "rocket_body.png?v=32";
-    pngLayers.spaceRocket.img.src = "space_rocket.png?v=32";
+    pngLayers.earthDome.img.src = "earth_dome.png?v=33";
+    pngLayers.pad.img.src = "launchpad_pad.png?v=33";
+    pngLayers.rocket.img.src = "rocket_body.png?v=33";
+    pngLayers.spaceRocket.img.src = "space_rocket.png?v=33";
 
     const planetSprites = {};
     PLANETS.forEach((p) => {
       const im = new Image();
       const entry = { img: im, loaded: false };
       im.onload = () => { entry.loaded = true; };
-      im.src = `${p.file}?v=32`;
+      im.src = `${p.file}?v=33`;
       planetSprites[p.id] = entry;
     });
 
@@ -515,7 +528,7 @@
     resizeAll();
 
     function updateStatus() {
-      statusPill.textContent = `v32 • Selected: ${SUITS[selectedIndex].name} (${selectedIndex + 1}/9)`;
+      statusPill.textContent = `v33 • Selected: ${SUITS[selectedIndex].name} (${selectedIndex + 1}/9)`;
     }
 
     danceCanvas.addEventListener("pointerdown", (e) => {
@@ -607,7 +620,7 @@
       spaceState.targetPlanetIndex = null;
       spaceState.flyProgress = 0;
       spaceState.zoomProgress = 0;
-      spaceHint.textContent = "v32 • Tap Any Planet to Fly & Zoom Inside!";
+      spaceHint.textContent = "v33 • Tap Any Planet to Fly & Zoom Inside!";
     }
 
     function syncRoomState() {
@@ -757,7 +770,7 @@
 
     function resetSurfaceState() {
       const planet = PLANETS[currentPlanetIndex];
-      surfaceBgImg.src = `${planet.surface}?v=32`;
+      surfaceBgImg.src = `${planet.surface}?v=33`;
       surfaceState.rocketStatus = "descending";
       surfaceState.descentProgress = 0;
       surfaceState.rocketOffsetY = 0;
@@ -786,10 +799,12 @@
       resizeAll();
     }
 
-    function openScene(num, hashTag, e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
+    window.goScene = function (num) {
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (err) {}
+      if (num === 2) {
+        try {
+          localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: SUITS[selectedIndex].name }));
+        } catch (err) {}
       }
       if (activeScene === 4 && num !== 4) {
         surfaceState.astronautOutside = false;
@@ -797,33 +812,7 @@
       }
       activeScene = num;
       applySceneVisibility();
-    }
-
-    startBtn.addEventListener("click", (e) => {
-      const chosen = SUITS[selectedIndex];
-      try {
-        localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: chosen.name }));
-      } catch (err) {}
-      openScene(2, "#launchpad", e);
-    });
-    startBtn.addEventListener("touchstart", (e) => {
-      const chosen = SUITS[selectedIndex];
-      try {
-        localStorage.setItem("galaxy_selected_suit", JSON.stringify({ index: selectedIndex, name: chosen.name }));
-      } catch (err) {}
-      openScene(2, "#launchpad", e);
-    }, { passive: false });
-
-    backToCrewBtn.addEventListener("click", (e) => {
-      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (err) {}
-      openScene(1, "", e);
-    });
-    nextToSpaceBtn.addEventListener("click", (e) => {
-      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (err) {}
-      openScene(3, "#space", e);
-    });
-    backToLaunchBtn.addEventListener("click", (e) => openScene(2, "#launchpad", e));
-    backToSpaceBtn.addEventListener("click", (e) => openScene(3, "#space", e));
+    };
 
     chatForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1312,7 +1301,7 @@
 
         if (screenRocketBaseY < -h * 0.15 || st.phaseTimer >= 2.2) {
           st.phase = "space";
-          openScene(3, "#space");
+          window.goScene(3);
           return;
         }
       }
@@ -1598,7 +1587,7 @@
 
           if (sp.zoomProgress >= 0.75 && !scene4Transitioned) {
             scene4Transitioned = true;
-            openScene(4, "#surface");
+            window.goScene(4);
             return;
           }
         }
@@ -1616,4 +1605,29 @@
 
         if (pngLayers.spaceRocket.loaded && pngLayers.spaceRocket.img.naturalWidth > 0) {
           sCtx.drawImage(pngLayers.spaceRocket.img, -rSize * 0.5, -rSize * 0.5, rSize, rSize);
+        } else if (pngLayers.rocket.loaded) {
+          sCtx.drawImage(pngLayers.rocket.img, -rSize * 0.4, -rSize * 0.5, rSize * 0.8, rSize);
         }
+
+        sCtx.restore();
+      }
+    }
+
+    function renderScene4(w, h, dt, t) {
+      const st = surfaceState;
+
+      if (st.myMessageTimer > 0) {
+        st.myMessageTimer -= dt;
+        if (st.myMessageTimer <= 0) {
+          st.myMessage = "";
+          syncRoomState();
+        }
+      }
+
+      if (st.rocketStatus === "descending") {
+        st.descentProgress = Math.min(1, st.descentProgress + dt * 0.62);
+        const landingX = w * 0.40;
+        const landingY = h * 0.80;
+        const startX = w * 0.22;
+        const startY = -h * 0.12;
+        const ease = 1 - Math.pow(1 - st.descentProgress,
